@@ -18,12 +18,12 @@ sources:
   - title: "All-Rank Minimum-Size Bounds, 3-Uniform Cases Through n = 14, and Single-Block Extremality for Erdos-Faber-Lovasz"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n"
+    id: "https://doi.org/10.5281/zenodo.24735033"
     type: paper
-    location: "https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n"
+    location: "https://doi.org/10.5281/zenodo.24735033"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states the compared statements of this package, and this Lean 4 formalization proves all 15 proved main results (20 compared theorems) unconditionally in the pure kernel. Conjecture 1 (unrestricted EFL for 13 <= n < N_0) remains open and is not claimed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states the compared statements of this package, and this Lean 4 formalization proves all 15 proved main results (20 compared theorems) unconditionally in the pure kernel. Conjecture 1 (unrestricted EFL for 13 <= n < N_0) remains open and is not claimed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n."
 
 related_formalizations: []
 

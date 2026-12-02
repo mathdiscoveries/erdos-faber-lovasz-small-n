@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosFaberLovasz.minRankR_colorable_le",
+    "ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq",
+    "ErdosFaberLovasz.minRankFour_colorable_le_18",
+    "ErdosFaberLovasz.threeUniform_colorable_le_10",
+    "ErdosFaberLovasz.threeUniform_colorable_11_to_14",
+    "ErdosFaberLovasz.threeUniform_colorable_le_14",
+    "ErdosFaberLovasz.chiPrime_Hnk_spec",
+    "ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec",
+    "ErdosFaberLovasz.odd_block_extremality_bound",
+    "ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec",
+    "ErdosFaberLovasz.chiPrime_H19_4cap4_spec",
+    "ErdosFaberLovasz.chiPrime_H19_4disj4_spec",
+    "ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec",
+    "ErdosFaberLovasz.h13_ag_two_stage_barrier",
+    "ErdosFaberLovasz.fournier10_cyclic_core_barrier",
+    "ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank",
+    "ErdosFaberLovasz.affinePlane_chiPrime",
+    "ErdosFaberLovasz.fano_sum_lineDegree_le",
+    "ErdosFaberLovasz.fano_subplane_degree_obstruction_n13",
+    "ErdosFaberLovasz.no_critical_hypergraph_on_succ"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

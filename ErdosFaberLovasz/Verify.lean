@@ -1,0 +1,973 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import ErdosFaberLovasz
+
+/-!
+# Kernel Type and Axiom Verification Audit for `ErdosFaberLovasz`
+
+Verifies via `#check` and `#print axioms` that every public structure, definition, lemma,
+headline theorem, finite barrier certificate, pure-spec wrapper, and sanity/non-vacuity test
+across all 11 modules of `ErdosFaberLovasz` compiles cleanly and depends ONLY on Lean 4's
+three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — never `sorryAx`,
+`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+
+Generated and checked by AI systems.
+-/
+
+-- 1. Defs.lean (34 declarations)
+#check @ErdosFaberLovasz.LinearHypergraph
+#check @ErdosFaberLovasz.LinearHypergraph.restrict
+#check @ErdosFaberLovasz.LinearHypergraph.largeEdges
+#check @ErdosFaberLovasz.LinearHypergraph.oddLargeEdges
+#check @ErdosFaberLovasz.LinearHypergraph.twoEdges
+#check @ErdosFaberLovasz.LinearHypergraph.twoEdgeShadow
+#check @ErdosFaberLovasz.LinearHypergraph.largeSubhypergraph
+#check @ErdosFaberLovasz.LinearHypergraph.lineDegree
+#check @ErdosFaberLovasz.LinearHypergraph.IsPairCovering
+#check @ErdosFaberLovasz.uncoveredPairs
+#check @ErdosFaberLovasz.IsSubtypeEdgeColoring
+#check @ErdosFaberLovasz.EdgeColorable
+#check @ErdosFaberLovasz.chiPrime
+#check @ErdosFaberLovasz.IsListEdgeColoring
+#check @ErdosFaberLovasz.ListEdgeColorable
+#check @ErdosFaberLovasz.IsFanoSubplane
+#check @ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring
+#check @ErdosFaberLovasz.blockFinset
+#check @ErdosFaberLovasz.hnkTwoEdges
+#check @ErdosFaberLovasz.IsHnk
+#check @ErdosFaberLovasz.hnkChiPrimeFormula
+#check @ErdosFaberLovasz.disjoint4BlockEdges
+#check @ErdosFaberLovasz.IsDisjoint4BlocksSpace
+#check @ErdosFaberLovasz.h19_4cap4BlockEdges
+#check @ErdosFaberLovasz.IsH19_4cap4
+#check @ErdosFaberLovasz.ag23Blocks
+#check @ErdosFaberLovasz.ag23Color
+#check @ErdosFaberLovasz.IsH13AG
+#check @ErdosFaberLovasz.ag23AvailColors
+#check @ErdosFaberLovasz.fournier10Block
+#check @ErdosFaberLovasz.fournier10Blocks
+#check @ErdosFaberLovasz.fournier10Aug
+#check @ErdosFaberLovasz.IsFournier10Space
+#check @ErdosFaberLovasz.fournier10ResEdges
+
+#print axioms ErdosFaberLovasz.LinearHypergraph
+#print axioms ErdosFaberLovasz.LinearHypergraph.restrict
+#print axioms ErdosFaberLovasz.LinearHypergraph.largeEdges
+#print axioms ErdosFaberLovasz.LinearHypergraph.oddLargeEdges
+#print axioms ErdosFaberLovasz.LinearHypergraph.twoEdges
+#print axioms ErdosFaberLovasz.LinearHypergraph.twoEdgeShadow
+#print axioms ErdosFaberLovasz.LinearHypergraph.largeSubhypergraph
+#print axioms ErdosFaberLovasz.LinearHypergraph.lineDegree
+#print axioms ErdosFaberLovasz.LinearHypergraph.IsPairCovering
+#print axioms ErdosFaberLovasz.uncoveredPairs
+#print axioms ErdosFaberLovasz.IsSubtypeEdgeColoring
+#print axioms ErdosFaberLovasz.EdgeColorable
+#print axioms ErdosFaberLovasz.chiPrime
+#print axioms ErdosFaberLovasz.IsListEdgeColoring
+#print axioms ErdosFaberLovasz.ListEdgeColorable
+#print axioms ErdosFaberLovasz.IsFanoSubplane
+#print axioms ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring
+#print axioms ErdosFaberLovasz.blockFinset
+#print axioms ErdosFaberLovasz.hnkTwoEdges
+#print axioms ErdosFaberLovasz.IsHnk
+#print axioms ErdosFaberLovasz.hnkChiPrimeFormula
+#print axioms ErdosFaberLovasz.disjoint4BlockEdges
+#print axioms ErdosFaberLovasz.IsDisjoint4BlocksSpace
+#print axioms ErdosFaberLovasz.h19_4cap4BlockEdges
+#print axioms ErdosFaberLovasz.IsH19_4cap4
+#print axioms ErdosFaberLovasz.ag23Blocks
+#print axioms ErdosFaberLovasz.ag23Color
+#print axioms ErdosFaberLovasz.IsH13AG
+#print axioms ErdosFaberLovasz.ag23AvailColors
+#print axioms ErdosFaberLovasz.fournier10Block
+#print axioms ErdosFaberLovasz.fournier10Blocks
+#print axioms ErdosFaberLovasz.fournier10Aug
+#print axioms ErdosFaberLovasz.IsFournier10Space
+#print axioms ErdosFaberLovasz.fournier10ResEdges
+
+-- 2. Basic.lean (66 declarations)
+#check @ErdosFaberLovasz.LinearHypergraph.ext
+#check @ErdosFaberLovasz.LinearHypergraph.unique_edge_of_pair
+#check @ErdosFaberLovasz.LinearHypergraph.disjoint_powersetCard_two
+#check @ErdosFaberLovasz.LinearHypergraph.sum_choose_two_le
+#check @ErdosFaberLovasz.LinearHypergraph.isPairCovering_iff_sum_choose_two_eq
+#check @ErdosFaberLovasz.mem_uncoveredPairs
+#check @ErdosFaberLovasz.completeLinearSpace
+#check @ErdosFaberLovasz.completeLinearSpace_isPairCovering
+#check @ErdosFaberLovasz.completeLinearSpace_largeEdges
+#check @ErdosFaberLovasz.completeLinearSpace_oddLargeEdges
+#check @ErdosFaberLovasz.IsEdgeColoring
+#check @ErdosFaberLovasz.IsEdgeColoring.edgeColorable
+#check @ErdosFaberLovasz.edgeColorable_iff_exists_isEdgeColoring
+#check @ErdosFaberLovasz.edgeColorable_zero_iff
+#check @ErdosFaberLovasz.edgeColorable_mono
+#check @ErdosFaberLovasz.edgeColorable_restrict
+#check @ErdosFaberLovasz.edgeColorable_card_edges
+#check @ErdosFaberLovasz.edgeColorable_chiPrime
+#check @ErdosFaberLovasz.chiPrime_le_iff
+#check @ErdosFaberLovasz.lt_chiPrime_iff
+#check @ErdosFaberLovasz.chiPrime_eq_of_upper_and_lower
+#check @ErdosFaberLovasz.card_le_of_pairwise_intersecting
+#check @ErdosFaberLovasz.card_le_chiPrime_of_pairwise_intersecting
+#check @ErdosFaberLovasz.checkLinearList
+#check @ErdosFaberLovasz.card_inter_toFinset_le_of_filter
+#check @ErdosFaberLovasz.mkOfList
+#check @ErdosFaberLovasz.mkOfList_nodup_toFinset
+#check @ErdosFaberLovasz.mkOfList_card_edges
+#check @ErdosFaberLovasz.checkColoringList
+#check @ErdosFaberLovasz.edgeColorable_mkOfList_of_check
+#check @ErdosFaberLovasz.LinearHypergraph.lineGraph
+#check @ErdosFaberLovasz.edgeColorable_iff_lineGraph_colorable
+#check @ErdosFaberLovasz.chiPrime_eq_lineGraph_chromaticNumber
+#check @ErdosFaberLovasz.edgeCliqueGraph
+#check @ErdosFaberLovasz.instDecidableRelEdgeCliqueGraph
+#check @ErdosFaberLovasz.LinearHypergraph.shadowGraph
+#check @ErdosFaberLovasz.instDecidableRelShadowGraph
+#check @ErdosFaberLovasz.isClique_edgeCliqueGraph
+#check @ErdosFaberLovasz.isClique_shadowGraph_of_mem
+#check @ErdosFaberLovasz.shadowGraph_eq_sup
+#check @ErdosFaberLovasz.disjoint_edgeCliqueGraph_edgeFinset
+#check @ErdosFaberLovasz.shadowGraph_edgeFinset_eq_biUnion
+#check @ErdosFaberLovasz.card_edgeCliqueGraph_edgeFinset
+#check @ErdosFaberLovasz.card_shadowGraph_edgeFinset
+#check @ErdosFaberLovasz.isPairCovering_iff_shadowGraph_eq_top
+#check @ErdosFaberLovasz.fanoRaw
+#check @ErdosFaberLovasz.checkLinearList_fanoRaw
+#check @ErdosFaberLovasz.fanoHypergraph
+#check @ErdosFaberLovasz.fanoHypergraph_card_edges
+#check @ErdosFaberLovasz.fanoHypergraph_threeUniform
+#check @ErdosFaberLovasz.fanoHypergraph_isPairCovering
+#check @ErdosFaberLovasz.edgeColorable_fanoHypergraph_7
+#check @ErdosFaberLovasz.fanoHypergraph_pairwise_intersecting
+#check @ErdosFaberLovasz.not_edgeColorable_fanoHypergraph_6
+#check @ErdosFaberLovasz.chiPrime_fanoHypergraph
+#check @ErdosFaberLovasz.H11_delta12_raw
+#check @ErdosFaberLovasz.checkLinearList_H11_delta12
+#check @ErdosFaberLovasz.H11_delta12
+#check @ErdosFaberLovasz.H11_delta12_card_edges
+#check @ErdosFaberLovasz.H11_delta12_threeUniform
+#check @ErdosFaberLovasz.H11_delta12_lineDegree_hub
+#check @ErdosFaberLovasz.H11_delta12_cols
+#check @ErdosFaberLovasz.checkColoringList_H11_delta12
+#check @ErdosFaberLovasz.edgeColorable_H11_delta12_6
+#check @ErdosFaberLovasz.chiPrime_H11_delta12_le_6
+#check @ErdosFaberLovasz.chiPrime_H11_delta12_le_11
+
+#print axioms ErdosFaberLovasz.LinearHypergraph.ext
+#print axioms ErdosFaberLovasz.LinearHypergraph.unique_edge_of_pair
+#print axioms ErdosFaberLovasz.LinearHypergraph.disjoint_powersetCard_two
+#print axioms ErdosFaberLovasz.LinearHypergraph.sum_choose_two_le
+#print axioms ErdosFaberLovasz.LinearHypergraph.isPairCovering_iff_sum_choose_two_eq
+#print axioms ErdosFaberLovasz.mem_uncoveredPairs
+#print axioms ErdosFaberLovasz.completeLinearSpace
+#print axioms ErdosFaberLovasz.completeLinearSpace_isPairCovering
+#print axioms ErdosFaberLovasz.completeLinearSpace_largeEdges
+#print axioms ErdosFaberLovasz.completeLinearSpace_oddLargeEdges
+#print axioms ErdosFaberLovasz.IsEdgeColoring
+#print axioms ErdosFaberLovasz.IsEdgeColoring.edgeColorable
+#print axioms ErdosFaberLovasz.edgeColorable_iff_exists_isEdgeColoring
+#print axioms ErdosFaberLovasz.edgeColorable_zero_iff
+#print axioms ErdosFaberLovasz.edgeColorable_mono
+#print axioms ErdosFaberLovasz.edgeColorable_restrict
+#print axioms ErdosFaberLovasz.edgeColorable_card_edges
+#print axioms ErdosFaberLovasz.edgeColorable_chiPrime
+#print axioms ErdosFaberLovasz.chiPrime_le_iff
+#print axioms ErdosFaberLovasz.lt_chiPrime_iff
+#print axioms ErdosFaberLovasz.chiPrime_eq_of_upper_and_lower
+#print axioms ErdosFaberLovasz.card_le_of_pairwise_intersecting
+#print axioms ErdosFaberLovasz.card_le_chiPrime_of_pairwise_intersecting
+#print axioms ErdosFaberLovasz.checkLinearList
+#print axioms ErdosFaberLovasz.card_inter_toFinset_le_of_filter
+#print axioms ErdosFaberLovasz.mkOfList
+#print axioms ErdosFaberLovasz.mkOfList_nodup_toFinset
+#print axioms ErdosFaberLovasz.mkOfList_card_edges
+#print axioms ErdosFaberLovasz.checkColoringList
+#print axioms ErdosFaberLovasz.edgeColorable_mkOfList_of_check
+#print axioms ErdosFaberLovasz.LinearHypergraph.lineGraph
+#print axioms ErdosFaberLovasz.edgeColorable_iff_lineGraph_colorable
+#print axioms ErdosFaberLovasz.chiPrime_eq_lineGraph_chromaticNumber
+#print axioms ErdosFaberLovasz.edgeCliqueGraph
+#print axioms ErdosFaberLovasz.instDecidableRelEdgeCliqueGraph
+#print axioms ErdosFaberLovasz.LinearHypergraph.shadowGraph
+#print axioms ErdosFaberLovasz.instDecidableRelShadowGraph
+#print axioms ErdosFaberLovasz.isClique_edgeCliqueGraph
+#print axioms ErdosFaberLovasz.isClique_shadowGraph_of_mem
+#print axioms ErdosFaberLovasz.shadowGraph_eq_sup
+#print axioms ErdosFaberLovasz.disjoint_edgeCliqueGraph_edgeFinset
+#print axioms ErdosFaberLovasz.shadowGraph_edgeFinset_eq_biUnion
+#print axioms ErdosFaberLovasz.card_edgeCliqueGraph_edgeFinset
+#print axioms ErdosFaberLovasz.card_shadowGraph_edgeFinset
+#print axioms ErdosFaberLovasz.isPairCovering_iff_shadowGraph_eq_top
+#print axioms ErdosFaberLovasz.fanoRaw
+#print axioms ErdosFaberLovasz.checkLinearList_fanoRaw
+#print axioms ErdosFaberLovasz.fanoHypergraph
+#print axioms ErdosFaberLovasz.fanoHypergraph_card_edges
+#print axioms ErdosFaberLovasz.fanoHypergraph_threeUniform
+#print axioms ErdosFaberLovasz.fanoHypergraph_isPairCovering
+#print axioms ErdosFaberLovasz.edgeColorable_fanoHypergraph_7
+#print axioms ErdosFaberLovasz.fanoHypergraph_pairwise_intersecting
+#print axioms ErdosFaberLovasz.not_edgeColorable_fanoHypergraph_6
+#print axioms ErdosFaberLovasz.chiPrime_fanoHypergraph
+#print axioms ErdosFaberLovasz.H11_delta12_raw
+#print axioms ErdosFaberLovasz.checkLinearList_H11_delta12
+#print axioms ErdosFaberLovasz.H11_delta12
+#print axioms ErdosFaberLovasz.H11_delta12_card_edges
+#print axioms ErdosFaberLovasz.H11_delta12_threeUniform
+#print axioms ErdosFaberLovasz.H11_delta12_lineDegree_hub
+#print axioms ErdosFaberLovasz.H11_delta12_cols
+#print axioms ErdosFaberLovasz.checkColoringList_H11_delta12
+#print axioms ErdosFaberLovasz.edgeColorable_H11_delta12_6
+#print axioms ErdosFaberLovasz.chiPrime_H11_delta12_le_6
+#print axioms ErdosFaberLovasz.chiPrime_H11_delta12_le_11
+
+-- 3. MatchingCapacity.lean (47 declarations)
+#check @ErdosFaberLovasz.subtypeColorClass
+#check @ErdosFaberLovasz.subtypeColorClass_subset
+#check @ErdosFaberLovasz.mem_subtypeColorClass_iff
+#check @ErdosFaberLovasz.pairwiseDisjoint_subtypeColorClass
+#check @ErdosFaberLovasz.disjoint_subtypeColorClass_of_ne
+#check @ErdosFaberLovasz.biUnion_subtypeColorClass
+#check @ErdosFaberLovasz.sum_card_le_fintype_card
+#check @ErdosFaberLovasz.even_card_of_mem_edges_of_notMem_oddLarge
+#check @ErdosFaberLovasz.even_sum_card_of_disjoint_oddLarge
+#check @ErdosFaberLovasz.sum_card_le_pred_of_odd_disjoint_oddLarge
+#check @ErdosFaberLovasz.matchingBlockCap
+#check @ErdosFaberLovasz.single_colorClass_pair_capacity
+#check @ErdosFaberLovasz.matching_partition_capacity_bound
+#check @ErdosFaberLovasz.two_mul_choose_two_eq_bonus_add
+#check @ErdosFaberLovasz.two_mul_colorClass_pairs_le
+#check @ErdosFaberLovasz.odd_block_extremality_bound
+#check @ErdosFaberLovasz.chiPrime_ge_of_odd_block_bound
+#check @ErdosFaberLovasz.odd_block_strictly_dominates_kps18
+#check @ErdosFaberLovasz.checkLargeBlocks
+#check @ErdosFaberLovasz.checkLinearList_of_checkLargeBlocks
+#check @ErdosFaberLovasz.mkOfList_rank_ge_three_of_checkLargeBlocks
+#check @ErdosFaberLovasz.spaceOfLargeBlocks
+#check @ErdosFaberLovasz.spaceOfLargeBlocks_isPairCovering
+#check @ErdosFaberLovasz.spaceOfLargeBlocks_largeEdges
+#check @ErdosFaberLovasz.spaceOfLargeBlocks_bonus_sum
+#check @ErdosFaberLovasz.spaceOfLargeBlocks_oddLarge_empty
+#check @ErdosFaberLovasz.checkSpaceMatrixColoring
+#check @ErdosFaberLovasz.injOn_of_nodup_map
+#check @ErdosFaberLovasz.edgeColorable_spaceOfLargeBlocks_of_matrix
+#check @ErdosFaberLovasz.H19_4cap4_blocks
+#check @ErdosFaberLovasz.checkLargeBlocks_H19_4cap4
+#check @ErdosFaberLovasz.H19_4cap4
+#check @ErdosFaberLovasz.H19_4disj4_blocks
+#check @ErdosFaberLovasz.checkLargeBlocks_H19_4disj4
+#check @ErdosFaberLovasz.H19_4disj4
+#check @ErdosFaberLovasz.not_edgeColorable_H19_4cap4_18
+#check @ErdosFaberLovasz.not_edgeColorable_H19_4disj4_18
+#check @ErdosFaberLovasz.H19_4cap4_blockCols
+#check @ErdosFaberLovasz.H19_4cap4_mat
+#check @ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4cap4
+#check @ErdosFaberLovasz.edgeColorable_H19_4cap4_19
+#check @ErdosFaberLovasz.chiPrime_H19_4cap4
+#check @ErdosFaberLovasz.H19_4disj4_blockCols
+#check @ErdosFaberLovasz.H19_4disj4_mat
+#check @ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4disj4
+#check @ErdosFaberLovasz.edgeColorable_H19_4disj4_19
+#check @ErdosFaberLovasz.chiPrime_H19_4disj4
+
+#print axioms ErdosFaberLovasz.subtypeColorClass
+#print axioms ErdosFaberLovasz.subtypeColorClass_subset
+#print axioms ErdosFaberLovasz.mem_subtypeColorClass_iff
+#print axioms ErdosFaberLovasz.pairwiseDisjoint_subtypeColorClass
+#print axioms ErdosFaberLovasz.disjoint_subtypeColorClass_of_ne
+#print axioms ErdosFaberLovasz.biUnion_subtypeColorClass
+#print axioms ErdosFaberLovasz.sum_card_le_fintype_card
+#print axioms ErdosFaberLovasz.even_card_of_mem_edges_of_notMem_oddLarge
+#print axioms ErdosFaberLovasz.even_sum_card_of_disjoint_oddLarge
+#print axioms ErdosFaberLovasz.sum_card_le_pred_of_odd_disjoint_oddLarge
+#print axioms ErdosFaberLovasz.matchingBlockCap
+#print axioms ErdosFaberLovasz.single_colorClass_pair_capacity
+#print axioms ErdosFaberLovasz.matching_partition_capacity_bound
+#print axioms ErdosFaberLovasz.two_mul_choose_two_eq_bonus_add
+#print axioms ErdosFaberLovasz.two_mul_colorClass_pairs_le
+#print axioms ErdosFaberLovasz.odd_block_extremality_bound
+#print axioms ErdosFaberLovasz.chiPrime_ge_of_odd_block_bound
+#print axioms ErdosFaberLovasz.odd_block_strictly_dominates_kps18
+#print axioms ErdosFaberLovasz.checkLargeBlocks
+#print axioms ErdosFaberLovasz.checkLinearList_of_checkLargeBlocks
+#print axioms ErdosFaberLovasz.mkOfList_rank_ge_three_of_checkLargeBlocks
+#print axioms ErdosFaberLovasz.spaceOfLargeBlocks
+#print axioms ErdosFaberLovasz.spaceOfLargeBlocks_isPairCovering
+#print axioms ErdosFaberLovasz.spaceOfLargeBlocks_largeEdges
+#print axioms ErdosFaberLovasz.spaceOfLargeBlocks_bonus_sum
+#print axioms ErdosFaberLovasz.spaceOfLargeBlocks_oddLarge_empty
+#print axioms ErdosFaberLovasz.checkSpaceMatrixColoring
+#print axioms ErdosFaberLovasz.injOn_of_nodup_map
+#print axioms ErdosFaberLovasz.edgeColorable_spaceOfLargeBlocks_of_matrix
+#print axioms ErdosFaberLovasz.H19_4cap4_blocks
+#print axioms ErdosFaberLovasz.checkLargeBlocks_H19_4cap4
+#print axioms ErdosFaberLovasz.H19_4cap4
+#print axioms ErdosFaberLovasz.H19_4disj4_blocks
+#print axioms ErdosFaberLovasz.checkLargeBlocks_H19_4disj4
+#print axioms ErdosFaberLovasz.H19_4disj4
+#print axioms ErdosFaberLovasz.not_edgeColorable_H19_4cap4_18
+#print axioms ErdosFaberLovasz.not_edgeColorable_H19_4disj4_18
+#print axioms ErdosFaberLovasz.H19_4cap4_blockCols
+#print axioms ErdosFaberLovasz.H19_4cap4_mat
+#print axioms ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4cap4
+#print axioms ErdosFaberLovasz.edgeColorable_H19_4cap4_19
+#print axioms ErdosFaberLovasz.chiPrime_H19_4cap4
+#print axioms ErdosFaberLovasz.H19_4disj4_blockCols
+#print axioms ErdosFaberLovasz.H19_4disj4_mat
+#print axioms ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4disj4
+#print axioms ErdosFaberLovasz.edgeColorable_H19_4disj4_19
+#print axioms ErdosFaberLovasz.chiPrime_H19_4disj4
+
+-- 4. SingleBlockHnk.lean (32 declarations)
+#check @ErdosFaberLovasz.card_blockFinset
+#check @ErdosFaberLovasz.card_univ_sdiff
+#check @ErdosFaberLovasz.Hnk
+#check @ErdosFaberLovasz.hnk_isPairCovering
+#check @ErdosFaberLovasz.block_notMem_hnkTwoEdges
+#check @ErdosFaberLovasz.card_hnkTwoEdges
+#check @ErdosFaberLovasz.hnk_largeEdges_of_ge_three
+#check @ErdosFaberLovasz.hnk_oddLargeEdges_of_odd
+#check @ErdosFaberLovasz.hnk_twoEdges_of_ge_three
+#check @ErdosFaberLovasz.two_mul_invZMod
+#check @ErdosFaberLovasz.mateZMod
+#check @ErdosFaberLovasz.mateZMod_involutive
+#check @ErdosFaberLovasz.mateZMod_ne_self
+#check @ErdosFaberLovasz.existsUnique_mateZMod
+#check @ErdosFaberLovasz.exists_perfect_matching_factorization
+#check @ErdosFaberLovasz.exists_component_parts
+#check @ErdosFaberLovasz.kempe_two_matching_step
+#check @ErdosFaberLovasz.exists_equitable_matching_partition
+#check @ErdosFaberLovasz.birkhoff_von_neumann_nat
+#check @ErdosFaberLovasz.konig_bipartite_edge_coloring
+#check @ErdosFaberLovasz.chiPrime_Hnk_self
+#check @ErdosFaberLovasz.hnk_pred_le_chiPrime
+#check @ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_sub
+#check @ErdosFaberLovasz.edgeColorable_hnk_pred_of_even_sub
+#check @ErdosFaberLovasz.edgeColorable_hnk_n
+#check @ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_gt_quad
+#check @ErdosFaberLovasz.chiPrime_Hnk
+#check @ErdosFaberLovasz.chiPrime_Hnk_11_5
+#check @ErdosFaberLovasz.chiPrime_Hnk_13_5
+#check @ErdosFaberLovasz.chiPrime_Hnk_15_5
+#check @ErdosFaberLovasz.chiPrime_Hnk_17_5
+#check @ErdosFaberLovasz.chiPrime_Hnk_19_5
+
+#print axioms ErdosFaberLovasz.card_blockFinset
+#print axioms ErdosFaberLovasz.card_univ_sdiff
+#print axioms ErdosFaberLovasz.Hnk
+#print axioms ErdosFaberLovasz.hnk_isPairCovering
+#print axioms ErdosFaberLovasz.block_notMem_hnkTwoEdges
+#print axioms ErdosFaberLovasz.card_hnkTwoEdges
+#print axioms ErdosFaberLovasz.hnk_largeEdges_of_ge_three
+#print axioms ErdosFaberLovasz.hnk_oddLargeEdges_of_odd
+#print axioms ErdosFaberLovasz.hnk_twoEdges_of_ge_three
+#print axioms ErdosFaberLovasz.two_mul_invZMod
+#print axioms ErdosFaberLovasz.mateZMod
+#print axioms ErdosFaberLovasz.mateZMod_involutive
+#print axioms ErdosFaberLovasz.mateZMod_ne_self
+#print axioms ErdosFaberLovasz.existsUnique_mateZMod
+#print axioms ErdosFaberLovasz.exists_perfect_matching_factorization
+#print axioms ErdosFaberLovasz.exists_component_parts
+#print axioms ErdosFaberLovasz.kempe_two_matching_step
+#print axioms ErdosFaberLovasz.exists_equitable_matching_partition
+#print axioms ErdosFaberLovasz.birkhoff_von_neumann_nat
+#print axioms ErdosFaberLovasz.konig_bipartite_edge_coloring
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_self
+#print axioms ErdosFaberLovasz.hnk_pred_le_chiPrime
+#print axioms ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_sub
+#print axioms ErdosFaberLovasz.edgeColorable_hnk_pred_of_even_sub
+#print axioms ErdosFaberLovasz.edgeColorable_hnk_n
+#print axioms ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_gt_quad
+#print axioms ErdosFaberLovasz.chiPrime_Hnk
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_11_5
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_13_5
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_15_5
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_17_5
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_19_5
+
+-- 5. MinRankFour.lean (14 declarations)
+#check @ErdosFaberLovasz.card_compl_finset
+#check @ErdosFaberLovasz.intersecting_edges_through_vertex_le
+#check @ErdosFaberLovasz.intersecting_edges_le
+#check @ErdosFaberLovasz.lineDegree_le_of_minRank
+#check @ErdosFaberLovasz.intersecting_edges_le_choose_compl_div_three
+#check @ErdosFaberLovasz.ListEdgeColorable.edgeColorable
+#check @ErdosFaberLovasz.listEdgeColorable_of_backward_lt
+#check @ErdosFaberLovasz.minRankFour_backDegree_lt_n
+#check @ErdosFaberLovasz.minRankFour_listEdgeColorable
+#check @ErdosFaberLovasz.minRankFour_degeneracy_colorable
+#check @ErdosFaberLovasz.pairwiseDisjoint_of_card_biUnion_eq_sum
+#check @ErdosFaberLovasz.minRankFour_colorable_16
+#check @ErdosFaberLovasz.minRankFour_colorable_le_18
+#check @ErdosFaberLovasz.minRankFour_chiPrime_le_18
+
+#print axioms ErdosFaberLovasz.card_compl_finset
+#print axioms ErdosFaberLovasz.intersecting_edges_through_vertex_le
+#print axioms ErdosFaberLovasz.intersecting_edges_le
+#print axioms ErdosFaberLovasz.lineDegree_le_of_minRank
+#print axioms ErdosFaberLovasz.intersecting_edges_le_choose_compl_div_three
+#print axioms ErdosFaberLovasz.ListEdgeColorable.edgeColorable
+#print axioms ErdosFaberLovasz.listEdgeColorable_of_backward_lt
+#print axioms ErdosFaberLovasz.minRankFour_backDegree_lt_n
+#print axioms ErdosFaberLovasz.minRankFour_listEdgeColorable
+#print axioms ErdosFaberLovasz.minRankFour_degeneracy_colorable
+#print axioms ErdosFaberLovasz.pairwiseDisjoint_of_card_biUnion_eq_sum
+#print axioms ErdosFaberLovasz.minRankFour_colorable_16
+#print axioms ErdosFaberLovasz.minRankFour_colorable_le_18
+#print axioms ErdosFaberLovasz.minRankFour_chiPrime_le_18
+
+-- 6. ThreeUniform.lean (26 declarations)
+#check @ErdosFaberLovasz.threeUniform_lineDegree_le
+#check @ErdosFaberLovasz.threeUniform_colorable_small_greedy
+#check @ErdosFaberLovasz.IsFanoSubplane.covers_pairs
+#check @ErdosFaberLovasz.IsFanoSubplane.outside_inter_le_one
+#check @ErdosFaberLovasz.IsFanoSubplane.vertex_degree_three
+#check @ErdosFaberLovasz.threeUniform_clique_le_max_seven
+#check @ErdosFaberLovasz.threeUniform_seven_clique_isFanoSubplane
+#check @ErdosFaberLovasz.exists_fano_triple_lineDegree_le_12
+#check @ErdosFaberLovasz.exists_fano_triple_degree_le_9_of_outside_minDeg_13
+#check @ErdosFaberLovasz.fano_subplane_degree_obstruction_n13
+#check @ErdosFaberLovasz.no_seven_clique_in_minDeg_13_n13
+#check @ErdosFaberLovasz.kn_minus_k3_overfull
+#check @ErdosFaberLovasz.twoUniform_edgeColorable_card_le
+#check @ErdosFaberLovasz.not_edgeColorable_hnk3_twoEdgeShadow_pred
+#check @ErdosFaberLovasz.chiPrime_hnk3_twoEdgeShadow_eq_n
+#check @ErdosFaberLovasz.chiPrime_add_le_of_paletteDisjoint
+#check @ErdosFaberLovasz.two_stage_palette_disjoint_obstruction
+#check @ErdosFaberLovasz.hnk73_blocks
+#check @ErdosFaberLovasz.checkLargeBlocks_hnk73
+#check @ErdosFaberLovasz.hnk73_blockCols
+#check @ErdosFaberLovasz.hnk73_mat
+#check @ErdosFaberLovasz.hnk73_twoRaw
+#check @ErdosFaberLovasz.hnk73_twoCols
+#check @ErdosFaberLovasz.checkLinearList_hnk73_twoRaw
+#check @ErdosFaberLovasz.checkColoringList_hnk73_two
+#check @ErdosFaberLovasz.chiPrime_hnk73_twoEdgeShadow_eq_6
+
+#print axioms ErdosFaberLovasz.threeUniform_lineDegree_le
+#print axioms ErdosFaberLovasz.threeUniform_colorable_small_greedy
+#print axioms ErdosFaberLovasz.IsFanoSubplane.covers_pairs
+#print axioms ErdosFaberLovasz.IsFanoSubplane.outside_inter_le_one
+#print axioms ErdosFaberLovasz.IsFanoSubplane.vertex_degree_three
+#print axioms ErdosFaberLovasz.threeUniform_clique_le_max_seven
+#print axioms ErdosFaberLovasz.threeUniform_seven_clique_isFanoSubplane
+#print axioms ErdosFaberLovasz.exists_fano_triple_lineDegree_le_12
+#print axioms ErdosFaberLovasz.exists_fano_triple_degree_le_9_of_outside_minDeg_13
+#print axioms ErdosFaberLovasz.fano_subplane_degree_obstruction_n13
+#print axioms ErdosFaberLovasz.no_seven_clique_in_minDeg_13_n13
+#print axioms ErdosFaberLovasz.kn_minus_k3_overfull
+#print axioms ErdosFaberLovasz.twoUniform_edgeColorable_card_le
+#print axioms ErdosFaberLovasz.not_edgeColorable_hnk3_twoEdgeShadow_pred
+#print axioms ErdosFaberLovasz.chiPrime_hnk3_twoEdgeShadow_eq_n
+#print axioms ErdosFaberLovasz.chiPrime_add_le_of_paletteDisjoint
+#print axioms ErdosFaberLovasz.two_stage_palette_disjoint_obstruction
+#print axioms ErdosFaberLovasz.hnk73_blocks
+#print axioms ErdosFaberLovasz.checkLargeBlocks_hnk73
+#print axioms ErdosFaberLovasz.hnk73_blockCols
+#print axioms ErdosFaberLovasz.hnk73_mat
+#print axioms ErdosFaberLovasz.hnk73_twoRaw
+#print axioms ErdosFaberLovasz.hnk73_twoCols
+#print axioms ErdosFaberLovasz.checkLinearList_hnk73_twoRaw
+#print axioms ErdosFaberLovasz.checkColoringList_hnk73_two
+#print axioms ErdosFaberLovasz.chiPrime_hnk73_twoEdgeShadow_eq_6
+
+-- 7. BeyondBaseline.lean (55 declarations)
+#check @ErdosFaberLovasz.minRankR_backDegree_lt_of_lt_sq
+#check @ErdosFaberLovasz.minRankR_backDegree_lt_of_le_window
+#check @ErdosFaberLovasz.minRankR_backDegree_wall
+#check @ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq
+#check @ErdosFaberLovasz.minRankR_degeneracy_colorable_of_ne_sq
+#check @ErdosFaberLovasz.intersecting_edges_compl_deg_le
+#check @ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank
+#check @ErdosFaberLovasz.affinePlane_vertex_degree
+#check @ErdosFaberLovasz.affinePlane_card_edges
+#check @ErdosFaberLovasz.affinePlane_edgeColorable_succ
+#check @ErdosFaberLovasz.affinePlane_chiPrime
+#check @ErdosFaberLovasz.minRankR_colorable_sq
+#check @ErdosFaberLovasz.minRankR_colorable_le
+#check @ErdosFaberLovasz.minRankR_chiPrime_le
+#check @ErdosFaberLovasz.threeUniform_colorable_9
+#check @ErdosFaberLovasz.threeUniform_colorable_le_10
+#check @ErdosFaberLovasz.threeUniform_chiPrime_le_10
+#check @ErdosFaberLovasz.minRankThree_colorable_le_10
+#check @ErdosFaberLovasz.minRankFive_colorable_le_28
+#check @ErdosFaberLovasz.threeUniform_card_edges_le
+#check @ErdosFaberLovasz.threeUniform_isPairCovering_iff_card_edges
+#check @ErdosFaberLovasz.exists_bipartition_half_lineDegree
+#check @ErdosFaberLovasz.threeUniform_bipartition_deg_le_7_n14
+#check @ErdosFaberLovasz.edgeColorable_add_of_bipartition
+#check @ErdosFaberLovasz.listEdgeColorable_of_lineDegree_lt
+#check @ErdosFaberLovasz.threeUniform_colorable_16_n14
+#check @ErdosFaberLovasz.threeUniform_colorable_14_of_lineDegree_le_13
+#check @ErdosFaberLovasz.no_critical_hypergraph_on_succ
+#check @ErdosFaberLovasz.fano_sum_lineDegree_le
+#check @ErdosFaberLovasz.exists_fano_triple_lineDegree_le_8_n11
+#check @ErdosFaberLovasz.exists_fano_triple_lineDegree_le_10_n12
+#check @ErdosFaberLovasz.exists_fano_triple_lineDegree_le_13_n14_of_pureW
+#check @ErdosFaberLovasz.fano_pureW_lineDegree_le_12_n14
+#check @ErdosFaberLovasz.chiPrime_Hnk_odd_gap_all
+#check @ErdosFaberLovasz.k_lt_quad_add_two
+#check @ErdosFaberLovasz.chiPrime_Hnk_odd_gap_max
+#check @ErdosFaberLovasz.chiPrime_Hnk_odd_jump_min
+#check @ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three
+#check @ErdosFaberLovasz.kps_odd_gap_card
+#check @ErdosFaberLovasz.chiPrime_Hnk_37_7
+#check @ErdosFaberLovasz.chiPrime_Hnk_39_7
+#check @ErdosFaberLovasz.LinearHypergraph.evenLargeEdges
+#check @ErdosFaberLovasz.odd_block_dominates_kps18_by_even_count
+#check @ErdosFaberLovasz.disjoint4Blocks
+#check @ErdosFaberLovasz.disjoint4Blocks_card_mem
+#check @ErdosFaberLovasz.disjoint4Blocks_pairwise_disjoint
+#check @ErdosFaberLovasz.card_disjoint4Blocks
+#check @ErdosFaberLovasz.disjoint4BlocksSpace
+#check @ErdosFaberLovasz.disjoint4BlocksSpace_thm2B_vs_kps18
+#check @ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin
+#check @ErdosFaberLovasz.k_le_of_overfull_bound
+#check @ErdosFaberLovasz.kn_minus_kk_overfull
+#check @ErdosFaberLovasz.not_edgeColorable_hnk_twoEdgeShadow_pred
+#check @ErdosFaberLovasz.chiPrime_hnk_twoEdgeShadow_eq_n
+#check @ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general
+
+#print axioms ErdosFaberLovasz.minRankR_backDegree_lt_of_lt_sq
+#print axioms ErdosFaberLovasz.minRankR_backDegree_lt_of_le_window
+#print axioms ErdosFaberLovasz.minRankR_backDegree_wall
+#print axioms ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq
+#print axioms ErdosFaberLovasz.minRankR_degeneracy_colorable_of_ne_sq
+#print axioms ErdosFaberLovasz.intersecting_edges_compl_deg_le
+#print axioms ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank
+#print axioms ErdosFaberLovasz.affinePlane_vertex_degree
+#print axioms ErdosFaberLovasz.affinePlane_card_edges
+#print axioms ErdosFaberLovasz.affinePlane_edgeColorable_succ
+#print axioms ErdosFaberLovasz.affinePlane_chiPrime
+#print axioms ErdosFaberLovasz.minRankR_colorable_sq
+#print axioms ErdosFaberLovasz.minRankR_colorable_le
+#print axioms ErdosFaberLovasz.minRankR_chiPrime_le
+#print axioms ErdosFaberLovasz.threeUniform_colorable_9
+#print axioms ErdosFaberLovasz.threeUniform_colorable_le_10
+#print axioms ErdosFaberLovasz.threeUniform_chiPrime_le_10
+#print axioms ErdosFaberLovasz.minRankThree_colorable_le_10
+#print axioms ErdosFaberLovasz.minRankFive_colorable_le_28
+#print axioms ErdosFaberLovasz.threeUniform_card_edges_le
+#print axioms ErdosFaberLovasz.threeUniform_isPairCovering_iff_card_edges
+#print axioms ErdosFaberLovasz.exists_bipartition_half_lineDegree
+#print axioms ErdosFaberLovasz.threeUniform_bipartition_deg_le_7_n14
+#print axioms ErdosFaberLovasz.edgeColorable_add_of_bipartition
+#print axioms ErdosFaberLovasz.listEdgeColorable_of_lineDegree_lt
+#print axioms ErdosFaberLovasz.threeUniform_colorable_16_n14
+#print axioms ErdosFaberLovasz.threeUniform_colorable_14_of_lineDegree_le_13
+#print axioms ErdosFaberLovasz.no_critical_hypergraph_on_succ
+#print axioms ErdosFaberLovasz.fano_sum_lineDegree_le
+#print axioms ErdosFaberLovasz.exists_fano_triple_lineDegree_le_8_n11
+#print axioms ErdosFaberLovasz.exists_fano_triple_lineDegree_le_10_n12
+#print axioms ErdosFaberLovasz.exists_fano_triple_lineDegree_le_13_n14_of_pureW
+#print axioms ErdosFaberLovasz.fano_pureW_lineDegree_le_12_n14
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_odd_gap_all
+#print axioms ErdosFaberLovasz.k_lt_quad_add_two
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_odd_gap_max
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_odd_jump_min
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three
+#print axioms ErdosFaberLovasz.kps_odd_gap_card
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_37_7
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_39_7
+#print axioms ErdosFaberLovasz.LinearHypergraph.evenLargeEdges
+#print axioms ErdosFaberLovasz.odd_block_dominates_kps18_by_even_count
+#print axioms ErdosFaberLovasz.disjoint4Blocks
+#print axioms ErdosFaberLovasz.disjoint4Blocks_card_mem
+#print axioms ErdosFaberLovasz.disjoint4Blocks_pairwise_disjoint
+#print axioms ErdosFaberLovasz.card_disjoint4Blocks
+#print axioms ErdosFaberLovasz.disjoint4BlocksSpace
+#print axioms ErdosFaberLovasz.disjoint4BlocksSpace_thm2B_vs_kps18
+#print axioms ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin
+#print axioms ErdosFaberLovasz.k_le_of_overfull_bound
+#print axioms ErdosFaberLovasz.kn_minus_kk_overfull
+#print axioms ErdosFaberLovasz.not_edgeColorable_hnk_twoEdgeShadow_pred
+#print axioms ErdosFaberLovasz.chiPrime_hnk_twoEdgeShadow_eq_n
+#print axioms ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general
+
+-- 8. Brooks.lean (18 declarations)
+#check @ErdosFaberLovasz.ColorableOn
+#check @ErdosFaberLovasz.degOn
+#check @ErdosFaberLovasz.ReachableOn
+#check @ErdosFaberLovasz.ConnectedOn
+#check @ErdosFaberLovasz.reachableOn_symm
+#check @ErdosFaberLovasz.reachableOn_mono
+#check @ErdosFaberLovasz.connectedOn_iff_no_cut
+#check @ErdosFaberLovasz.colorableOn_mono
+#check @ErdosFaberLovasz.colorableOn_empty
+#check @ErdosFaberLovasz.colorableOn_insert_of_deg_lt
+#check @ErdosFaberLovasz.colorableOn_union_of_cut_vertex
+#check @ErdosFaberLovasz.colorableOn_of_lovasz_triple
+#check @ErdosFaberLovasz.IsCutPart
+#check @ErdosFaberLovasz.isCutPart_compl
+#check @ErdosFaberLovasz.connectedOn_sdiff_of_isCutPart
+#check @ErdosFaberLovasz.exists_lovasz_triple
+#check @ErdosFaberLovasz.brooks_colorableOn
+#check @ErdosFaberLovasz.edgeColorable_of_brooks
+
+#print axioms ErdosFaberLovasz.ColorableOn
+#print axioms ErdosFaberLovasz.degOn
+#print axioms ErdosFaberLovasz.ReachableOn
+#print axioms ErdosFaberLovasz.ConnectedOn
+#print axioms ErdosFaberLovasz.reachableOn_symm
+#print axioms ErdosFaberLovasz.reachableOn_mono
+#print axioms ErdosFaberLovasz.connectedOn_iff_no_cut
+#print axioms ErdosFaberLovasz.colorableOn_mono
+#print axioms ErdosFaberLovasz.colorableOn_empty
+#print axioms ErdosFaberLovasz.colorableOn_insert_of_deg_lt
+#print axioms ErdosFaberLovasz.colorableOn_union_of_cut_vertex
+#print axioms ErdosFaberLovasz.colorableOn_of_lovasz_triple
+#print axioms ErdosFaberLovasz.IsCutPart
+#print axioms ErdosFaberLovasz.isCutPart_compl
+#print axioms ErdosFaberLovasz.connectedOn_sdiff_of_isCutPart
+#print axioms ErdosFaberLovasz.exists_lovasz_triple
+#print axioms ErdosFaberLovasz.brooks_colorableOn
+#print axioms ErdosFaberLovasz.edgeColorable_of_brooks
+
+-- 9. ThreeUniform11to14.lean (22 declarations)
+#check @ErdosFaberLovasz.edgeColorable_of_matching_partition
+#check @ErdosFaberLovasz.IsPairMatching
+#check @ErdosFaberLovasz.isPairMatching_biUnion_subset
+#check @ErdosFaberLovasz.isPairMatching_biUnion_card
+#check @ErdosFaberLovasz.edgeColorable_of_pairMatching
+#check @ErdosFaberLovasz.edgeColorable_of_triple_and_pairMatching
+#check @ErdosFaberLovasz.threeUniform_colorable_12
+#check @ErdosFaberLovasz.threeUniform_colorable_14
+#check @ErdosFaberLovasz.sts13_vertex_deg
+#check @ErdosFaberLovasz.sts13_degrees
+#check @ErdosFaberLovasz.sts13_common_disjoint_card
+#check @ErdosFaberLovasz.sts13_exists_four_disjoint_threeMatchings
+#check @ErdosFaberLovasz.sts13_sixClique_disjoint_ge_two
+#check @ErdosFaberLovasz.sts13_edgeColorable_13
+#check @ErdosFaberLovasz.critical_compl_matching_setup
+#check @ErdosFaberLovasz.no_critical_k7_r5_Z1
+#check @ErdosFaberLovasz.no_critical_k7_endgame
+#check @ErdosFaberLovasz.no_critical_delta_le_k_small
+#check @ErdosFaberLovasz.threeUniform_colorable_11
+#check @ErdosFaberLovasz.threeUniform_colorable_13
+#check @ErdosFaberLovasz.threeUniform_colorable_11_to_14
+#check @ErdosFaberLovasz.threeUniform_colorable_le_14
+
+#print axioms ErdosFaberLovasz.edgeColorable_of_matching_partition
+#print axioms ErdosFaberLovasz.IsPairMatching
+#print axioms ErdosFaberLovasz.isPairMatching_biUnion_subset
+#print axioms ErdosFaberLovasz.isPairMatching_biUnion_card
+#print axioms ErdosFaberLovasz.edgeColorable_of_pairMatching
+#print axioms ErdosFaberLovasz.edgeColorable_of_triple_and_pairMatching
+#print axioms ErdosFaberLovasz.threeUniform_colorable_12
+#print axioms ErdosFaberLovasz.threeUniform_colorable_14
+#print axioms ErdosFaberLovasz.sts13_vertex_deg
+#print axioms ErdosFaberLovasz.sts13_degrees
+#print axioms ErdosFaberLovasz.sts13_common_disjoint_card
+#print axioms ErdosFaberLovasz.sts13_exists_four_disjoint_threeMatchings
+#print axioms ErdosFaberLovasz.sts13_sixClique_disjoint_ge_two
+#print axioms ErdosFaberLovasz.sts13_edgeColorable_13
+#print axioms ErdosFaberLovasz.critical_compl_matching_setup
+#print axioms ErdosFaberLovasz.no_critical_k7_r5_Z1
+#print axioms ErdosFaberLovasz.no_critical_k7_endgame
+#print axioms ErdosFaberLovasz.no_critical_delta_le_k_small
+#print axioms ErdosFaberLovasz.threeUniform_colorable_11
+#print axioms ErdosFaberLovasz.threeUniform_colorable_13
+#print axioms ErdosFaberLovasz.threeUniform_colorable_11_to_14
+#print axioms ErdosFaberLovasz.threeUniform_colorable_le_14
+
+-- 10. FiniteBarriers.lean (50 declarations)
+#check @ErdosFaberLovasz.ag23BlocksList
+#check @ErdosFaberLovasz.checkLargeBlocks_H13_AG
+#check @ErdosFaberLovasz.H13_AG
+#check @ErdosFaberLovasz.ag23BlocksList_toFinset_eq
+#check @ErdosFaberLovasz.H13_AG_isH13AG
+#check @ErdosFaberLovasz.ag23Low
+#check @ErdosFaberLovasz.ag23High
+#check @ErdosFaberLovasz.ag23CrossPairs
+#check @ErdosFaberLovasz.ag23OutPairs
+#check @ErdosFaberLovasz.ag23_covers_below9
+#check @ErdosFaberLovasz.ag23_all_below9
+#check @ErdosFaberLovasz.ag23_card_blocks
+#check @ErdosFaberLovasz.ag23_blocks_card3
+#check @ErdosFaberLovasz.ag23_proper_4color
+#check @ErdosFaberLovasz.ag23_all_colors_at_low
+#check @ErdosFaberLovasz.ag23_outPair_mem
+#check @ErdosFaberLovasz.ag23_outPair_props
+#check @ErdosFaberLovasz.ag23_outPair_deg4
+#check @ErdosFaberLovasz.ag23CrossPairs_card
+#check @ErdosFaberLovasz.ag23OutPairs_card
+#check @ErdosFaberLovasz.mem_ag23AvailColors
+#check @ErdosFaberLovasz.ag23_uncoveredPairs_eq
+#check @ErdosFaberLovasz.ag23_cross_disj_out
+#check @ErdosFaberLovasz.H13_AG_twoEdges_eq
+#check @ErdosFaberLovasz.H13_AG_edges_card
+#check @ErdosFaberLovasz.H13_AG_cross_lineDegree_and_avail
+#check @ErdosFaberLovasz.H13_AG_out_lineDegree_and_avail
+#check @ErdosFaberLovasz.H13_AG_blockCols
+#check @ErdosFaberLovasz.H13_AG_mat
+#check @ErdosFaberLovasz.edgeColorable_H13_AG_13
+#check @ErdosFaberLovasz.h13_ag_two_stage_barrier
+#check @ErdosFaberLovasz.fournier10BlocksList
+#check @ErdosFaberLovasz.checkLargeBlocks_fournier10
+#check @ErdosFaberLovasz.H10_Fournier
+#check @ErdosFaberLovasz.fournier10BlocksList_eq
+#check @ErdosFaberLovasz.H10_Fournier_isSpace
+#check @ErdosFaberLovasz.fournier10TwoEdgesLit
+#check @ErdosFaberLovasz.fournier10_uncov_iff
+#check @ErdosFaberLovasz.fournier10TwoEdgesLit_props
+#check @ErdosFaberLovasz.fournier10_uncoveredPairs_eq
+#check @ErdosFaberLovasz.H10_Fournier_twoEdges_eq
+#check @ErdosFaberLovasz.H10_Fournier_resEdges_eq
+#check @ErdosFaberLovasz.fournier10_cyclic_core_barrier
+#check @ErdosFaberLovasz.chiPrime_Hnk_spec
+#check @ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec
+#check @ErdosFaberLovasz.disjoint4Blocks_eq_edges
+#check @ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec
+#check @ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec
+#check @ErdosFaberLovasz.chiPrime_H19_4cap4_spec
+#check @ErdosFaberLovasz.chiPrime_H19_4disj4_spec
+
+#print axioms ErdosFaberLovasz.ag23BlocksList
+#print axioms ErdosFaberLovasz.checkLargeBlocks_H13_AG
+#print axioms ErdosFaberLovasz.H13_AG
+#print axioms ErdosFaberLovasz.ag23BlocksList_toFinset_eq
+#print axioms ErdosFaberLovasz.H13_AG_isH13AG
+#print axioms ErdosFaberLovasz.ag23Low
+#print axioms ErdosFaberLovasz.ag23High
+#print axioms ErdosFaberLovasz.ag23CrossPairs
+#print axioms ErdosFaberLovasz.ag23OutPairs
+#print axioms ErdosFaberLovasz.ag23_covers_below9
+#print axioms ErdosFaberLovasz.ag23_all_below9
+#print axioms ErdosFaberLovasz.ag23_card_blocks
+#print axioms ErdosFaberLovasz.ag23_blocks_card3
+#print axioms ErdosFaberLovasz.ag23_proper_4color
+#print axioms ErdosFaberLovasz.ag23_all_colors_at_low
+#print axioms ErdosFaberLovasz.ag23_outPair_mem
+#print axioms ErdosFaberLovasz.ag23_outPair_props
+#print axioms ErdosFaberLovasz.ag23_outPair_deg4
+#print axioms ErdosFaberLovasz.ag23CrossPairs_card
+#print axioms ErdosFaberLovasz.ag23OutPairs_card
+#print axioms ErdosFaberLovasz.mem_ag23AvailColors
+#print axioms ErdosFaberLovasz.ag23_uncoveredPairs_eq
+#print axioms ErdosFaberLovasz.ag23_cross_disj_out
+#print axioms ErdosFaberLovasz.H13_AG_twoEdges_eq
+#print axioms ErdosFaberLovasz.H13_AG_edges_card
+#print axioms ErdosFaberLovasz.H13_AG_cross_lineDegree_and_avail
+#print axioms ErdosFaberLovasz.H13_AG_out_lineDegree_and_avail
+#print axioms ErdosFaberLovasz.H13_AG_blockCols
+#print axioms ErdosFaberLovasz.H13_AG_mat
+#print axioms ErdosFaberLovasz.edgeColorable_H13_AG_13
+#print axioms ErdosFaberLovasz.h13_ag_two_stage_barrier
+#print axioms ErdosFaberLovasz.fournier10BlocksList
+#print axioms ErdosFaberLovasz.checkLargeBlocks_fournier10
+#print axioms ErdosFaberLovasz.H10_Fournier
+#print axioms ErdosFaberLovasz.fournier10BlocksList_eq
+#print axioms ErdosFaberLovasz.H10_Fournier_isSpace
+#print axioms ErdosFaberLovasz.fournier10TwoEdgesLit
+#print axioms ErdosFaberLovasz.fournier10_uncov_iff
+#print axioms ErdosFaberLovasz.fournier10TwoEdgesLit_props
+#print axioms ErdosFaberLovasz.fournier10_uncoveredPairs_eq
+#print axioms ErdosFaberLovasz.H10_Fournier_twoEdges_eq
+#print axioms ErdosFaberLovasz.H10_Fournier_resEdges_eq
+#print axioms ErdosFaberLovasz.fournier10_cyclic_core_barrier
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_spec
+#print axioms ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec
+#print axioms ErdosFaberLovasz.disjoint4Blocks_eq_edges
+#print axioms ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec
+#print axioms ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec
+#print axioms ErdosFaberLovasz.chiPrime_H19_4cap4_spec
+#print axioms ErdosFaberLovasz.chiPrime_H19_4disj4_spec
+
+-- 11. Sanity.lean (96 declarations)
+#check @ErdosFaberLovasz.emptyH
+#check @ErdosFaberLovasz.singleEdgeH
+#check @ErdosFaberLovasz.k3H
+#check @ErdosFaberLovasz.k4H
+#check @ErdosFaberLovasz.disj3H6
+#check @ErdosFaberLovasz.fanoLines7
+#check @ErdosFaberLovasz.fanoH7
+#check @ErdosFaberLovasz.fanoU13
+#check @ErdosFaberLovasz.fanoLines13
+#check @ErdosFaberLovasz.fanoH13
+#check @ErdosFaberLovasz.k3H_not_edgeColorable_2
+#check @ErdosFaberLovasz.k3H_edgeColorable_3
+#check @ErdosFaberLovasz.sanity_LinearHypergraph_pos
+#check @ErdosFaberLovasz.sanity_LinearHypergraph_neg
+#check @ErdosFaberLovasz.sanity_restrict_pos
+#check @ErdosFaberLovasz.sanity_restrict_neg
+#check @ErdosFaberLovasz.sanity_largeEdges_pos
+#check @ErdosFaberLovasz.sanity_largeEdges_neg
+#check @ErdosFaberLovasz.sanity_oddLargeEdges_pos
+#check @ErdosFaberLovasz.sanity_oddLargeEdges_neg
+#check @ErdosFaberLovasz.sanity_twoEdges_pos
+#check @ErdosFaberLovasz.sanity_twoEdges_neg
+#check @ErdosFaberLovasz.sanity_twoEdgeShadow_pos
+#check @ErdosFaberLovasz.sanity_twoEdgeShadow_neg
+#check @ErdosFaberLovasz.sanity_largeSubhypergraph_pos
+#check @ErdosFaberLovasz.sanity_largeSubhypergraph_neg
+#check @ErdosFaberLovasz.sanity_lineDegree_pos
+#check @ErdosFaberLovasz.sanity_lineDegree_neg
+#check @ErdosFaberLovasz.sanity_IsPairCovering_pos
+#check @ErdosFaberLovasz.sanity_IsPairCovering_neg
+#check @ErdosFaberLovasz.sanity_uncoveredPairs_pos
+#check @ErdosFaberLovasz.sanity_uncoveredPairs_neg
+#check @ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_pos
+#check @ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_neg
+#check @ErdosFaberLovasz.sanity_EdgeColorable_pos
+#check @ErdosFaberLovasz.sanity_EdgeColorable_neg
+#check @ErdosFaberLovasz.sanity_chiPrime_pos
+#check @ErdosFaberLovasz.sanity_chiPrime_neg
+#check @ErdosFaberLovasz.sanity_IsListEdgeColoring_pos
+#check @ErdosFaberLovasz.sanity_IsListEdgeColoring_neg
+#check @ErdosFaberLovasz.sanity_ListEdgeColorable_pos
+#check @ErdosFaberLovasz.sanity_ListEdgeColorable_neg
+#check @ErdosFaberLovasz.sanity_IsFanoSubplane_pos
+#check @ErdosFaberLovasz.sanity_IsFanoSubplane_neg
+#check @ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_pos
+#check @ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_neg
+#check @ErdosFaberLovasz.sanity_blockFinset_pos
+#check @ErdosFaberLovasz.sanity_blockFinset_neg
+#check @ErdosFaberLovasz.sanity_hnkTwoEdges_pos
+#check @ErdosFaberLovasz.sanity_hnkTwoEdges_neg
+#check @ErdosFaberLovasz.sanity_IsHnk_pos
+#check @ErdosFaberLovasz.sanity_IsHnk_neg
+#check @ErdosFaberLovasz.sanity_hnkChiPrimeFormula_pos
+#check @ErdosFaberLovasz.sanity_hnkChiPrimeFormula_neg
+#check @ErdosFaberLovasz.sanity_disjoint4BlockEdges_pos
+#check @ErdosFaberLovasz.sanity_disjoint4BlockEdges_neg
+#check @ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_pos
+#check @ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_neg
+#check @ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_pos
+#check @ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_neg
+#check @ErdosFaberLovasz.sanity_IsH19_4cap4_pos
+#check @ErdosFaberLovasz.sanity_IsH19_4cap4_neg
+#check @ErdosFaberLovasz.sanity_ag23Blocks_pos
+#check @ErdosFaberLovasz.sanity_ag23Blocks_neg
+#check @ErdosFaberLovasz.sanity_ag23Color_pos
+#check @ErdosFaberLovasz.sanity_ag23Color_neg
+#check @ErdosFaberLovasz.sanity_IsH13AG_pos
+#check @ErdosFaberLovasz.sanity_IsH13AG_neg
+#check @ErdosFaberLovasz.sanity_ag23AvailColors_pos
+#check @ErdosFaberLovasz.sanity_ag23AvailColors_neg
+#check @ErdosFaberLovasz.sanity_fournier10Block_pos
+#check @ErdosFaberLovasz.sanity_fournier10Block_neg
+#check @ErdosFaberLovasz.sanity_fournier10Blocks_pos
+#check @ErdosFaberLovasz.sanity_fournier10Blocks_neg
+#check @ErdosFaberLovasz.sanity_fournier10Aug_pos
+#check @ErdosFaberLovasz.sanity_fournier10Aug_neg
+#check @ErdosFaberLovasz.sanity_IsFournier10Space_pos
+#check @ErdosFaberLovasz.sanity_IsFournier10Space_neg
+#check @ErdosFaberLovasz.sanity_fournier10ResEdges_pos
+#check @ErdosFaberLovasz.sanity_fournier10ResEdges_neg
+#check @ErdosFaberLovasz.nonvac_minRankR_colorable_le
+#check @ErdosFaberLovasz.nonvac_minRankR_listEdgeColorable_of_ne_sq
+#check @ErdosFaberLovasz.nonvac_minRankFour_colorable_le_18
+#check @ErdosFaberLovasz.nonvac_threeUniform_colorable_le_10
+#check @ErdosFaberLovasz.nonvac_threeUniform_colorable_11_to_14
+#check @ErdosFaberLovasz.nonvac_threeUniform_colorable_le_14
+#check @ErdosFaberLovasz.nonvac_chiPrime_Hnk_spec
+#check @ErdosFaberLovasz.nonvac_chiPrime_Hnk_odd_boundary_jump_three_spec
+#check @ErdosFaberLovasz.nonvac_odd_block_extremality_bound
+#check @ErdosFaberLovasz.nonvac_disjoint4BlocksSpace_arbitrary_margin_spec
+#check @ErdosFaberLovasz.nonvac_two_stage_palette_disjoint_obstruction_general_spec
+#check @ErdosFaberLovasz.nonvac_intersecting_edges_lt_sq_of_gt_rank
+#check @ErdosFaberLovasz.nonvac_affinePlane_chiPrime
+#check @ErdosFaberLovasz.nonvac_fano_sum_lineDegree_le
+#check @ErdosFaberLovasz.nonvac_fano_subplane_degree_obstruction_n13
+#check @ErdosFaberLovasz.nonvac_no_critical_hypergraph_on_succ
+
+#print axioms ErdosFaberLovasz.emptyH
+#print axioms ErdosFaberLovasz.singleEdgeH
+#print axioms ErdosFaberLovasz.k3H
+#print axioms ErdosFaberLovasz.k4H
+#print axioms ErdosFaberLovasz.disj3H6
+#print axioms ErdosFaberLovasz.fanoLines7
+#print axioms ErdosFaberLovasz.fanoH7
+#print axioms ErdosFaberLovasz.fanoU13
+#print axioms ErdosFaberLovasz.fanoLines13
+#print axioms ErdosFaberLovasz.fanoH13
+#print axioms ErdosFaberLovasz.k3H_not_edgeColorable_2
+#print axioms ErdosFaberLovasz.k3H_edgeColorable_3
+#print axioms ErdosFaberLovasz.sanity_LinearHypergraph_pos
+#print axioms ErdosFaberLovasz.sanity_LinearHypergraph_neg
+#print axioms ErdosFaberLovasz.sanity_restrict_pos
+#print axioms ErdosFaberLovasz.sanity_restrict_neg
+#print axioms ErdosFaberLovasz.sanity_largeEdges_pos
+#print axioms ErdosFaberLovasz.sanity_largeEdges_neg
+#print axioms ErdosFaberLovasz.sanity_oddLargeEdges_pos
+#print axioms ErdosFaberLovasz.sanity_oddLargeEdges_neg
+#print axioms ErdosFaberLovasz.sanity_twoEdges_pos
+#print axioms ErdosFaberLovasz.sanity_twoEdges_neg
+#print axioms ErdosFaberLovasz.sanity_twoEdgeShadow_pos
+#print axioms ErdosFaberLovasz.sanity_twoEdgeShadow_neg
+#print axioms ErdosFaberLovasz.sanity_largeSubhypergraph_pos
+#print axioms ErdosFaberLovasz.sanity_largeSubhypergraph_neg
+#print axioms ErdosFaberLovasz.sanity_lineDegree_pos
+#print axioms ErdosFaberLovasz.sanity_lineDegree_neg
+#print axioms ErdosFaberLovasz.sanity_IsPairCovering_pos
+#print axioms ErdosFaberLovasz.sanity_IsPairCovering_neg
+#print axioms ErdosFaberLovasz.sanity_uncoveredPairs_pos
+#print axioms ErdosFaberLovasz.sanity_uncoveredPairs_neg
+#print axioms ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_pos
+#print axioms ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_neg
+#print axioms ErdosFaberLovasz.sanity_EdgeColorable_pos
+#print axioms ErdosFaberLovasz.sanity_EdgeColorable_neg
+#print axioms ErdosFaberLovasz.sanity_chiPrime_pos
+#print axioms ErdosFaberLovasz.sanity_chiPrime_neg
+#print axioms ErdosFaberLovasz.sanity_IsListEdgeColoring_pos
+#print axioms ErdosFaberLovasz.sanity_IsListEdgeColoring_neg
+#print axioms ErdosFaberLovasz.sanity_ListEdgeColorable_pos
+#print axioms ErdosFaberLovasz.sanity_ListEdgeColorable_neg
+#print axioms ErdosFaberLovasz.sanity_IsFanoSubplane_pos
+#print axioms ErdosFaberLovasz.sanity_IsFanoSubplane_neg
+#print axioms ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_pos
+#print axioms ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_neg
+#print axioms ErdosFaberLovasz.sanity_blockFinset_pos
+#print axioms ErdosFaberLovasz.sanity_blockFinset_neg
+#print axioms ErdosFaberLovasz.sanity_hnkTwoEdges_pos
+#print axioms ErdosFaberLovasz.sanity_hnkTwoEdges_neg
+#print axioms ErdosFaberLovasz.sanity_IsHnk_pos
+#print axioms ErdosFaberLovasz.sanity_IsHnk_neg
+#print axioms ErdosFaberLovasz.sanity_hnkChiPrimeFormula_pos
+#print axioms ErdosFaberLovasz.sanity_hnkChiPrimeFormula_neg
+#print axioms ErdosFaberLovasz.sanity_disjoint4BlockEdges_pos
+#print axioms ErdosFaberLovasz.sanity_disjoint4BlockEdges_neg
+#print axioms ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_pos
+#print axioms ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_neg
+#print axioms ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_pos
+#print axioms ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_neg
+#print axioms ErdosFaberLovasz.sanity_IsH19_4cap4_pos
+#print axioms ErdosFaberLovasz.sanity_IsH19_4cap4_neg
+#print axioms ErdosFaberLovasz.sanity_ag23Blocks_pos
+#print axioms ErdosFaberLovasz.sanity_ag23Blocks_neg
+#print axioms ErdosFaberLovasz.sanity_ag23Color_pos
+#print axioms ErdosFaberLovasz.sanity_ag23Color_neg
+#print axioms ErdosFaberLovasz.sanity_IsH13AG_pos
+#print axioms ErdosFaberLovasz.sanity_IsH13AG_neg
+#print axioms ErdosFaberLovasz.sanity_ag23AvailColors_pos
+#print axioms ErdosFaberLovasz.sanity_ag23AvailColors_neg
+#print axioms ErdosFaberLovasz.sanity_fournier10Block_pos
+#print axioms ErdosFaberLovasz.sanity_fournier10Block_neg
+#print axioms ErdosFaberLovasz.sanity_fournier10Blocks_pos
+#print axioms ErdosFaberLovasz.sanity_fournier10Blocks_neg
+#print axioms ErdosFaberLovasz.sanity_fournier10Aug_pos
+#print axioms ErdosFaberLovasz.sanity_fournier10Aug_neg
+#print axioms ErdosFaberLovasz.sanity_IsFournier10Space_pos
+#print axioms ErdosFaberLovasz.sanity_IsFournier10Space_neg
+#print axioms ErdosFaberLovasz.sanity_fournier10ResEdges_pos
+#print axioms ErdosFaberLovasz.sanity_fournier10ResEdges_neg
+#print axioms ErdosFaberLovasz.nonvac_minRankR_colorable_le
+#print axioms ErdosFaberLovasz.nonvac_minRankR_listEdgeColorable_of_ne_sq
+#print axioms ErdosFaberLovasz.nonvac_minRankFour_colorable_le_18
+#print axioms ErdosFaberLovasz.nonvac_threeUniform_colorable_le_10
+#print axioms ErdosFaberLovasz.nonvac_threeUniform_colorable_11_to_14
+#print axioms ErdosFaberLovasz.nonvac_threeUniform_colorable_le_14
+#print axioms ErdosFaberLovasz.nonvac_chiPrime_Hnk_spec
+#print axioms ErdosFaberLovasz.nonvac_chiPrime_Hnk_odd_boundary_jump_three_spec
+#print axioms ErdosFaberLovasz.nonvac_odd_block_extremality_bound
+#print axioms ErdosFaberLovasz.nonvac_disjoint4BlocksSpace_arbitrary_margin_spec
+#print axioms ErdosFaberLovasz.nonvac_two_stage_palette_disjoint_obstruction_general_spec
+#print axioms ErdosFaberLovasz.nonvac_intersecting_edges_lt_sq_of_gt_rank
+#print axioms ErdosFaberLovasz.nonvac_affinePlane_chiPrime
+#print axioms ErdosFaberLovasz.nonvac_fano_sum_lineDegree_le
+#print axioms ErdosFaberLovasz.nonvac_fano_subplane_degree_obstruction_n13
+#print axioms ErdosFaberLovasz.nonvac_no_critical_hypergraph_on_succ

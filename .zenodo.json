@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "All-Rank Minimum-Size Bounds, 3-Uniform Cases Through n = 14, and Single-Block Extremality for Erdos-Faber-Lovasz",
+  "description": "For a finite simple linear hypergraph H = (V, E) on n vertices, the Erdos-Faber-Lovasz conjecture asserts chi'(H) <= n. This Lean 4 + Mathlib formalization proves: (1) all-r >= 3 minimum-rank EFL for 1 <= n <= r^2 + r - 2 (Brooks-free at n = r^2 via Playfair parallelism) and List-EFL for n != r^2, giving rank >= 4 for n <= 18; (2) unconditional 3-uniform EFL for all 1 <= n <= 14 (via Brooks' theorem, Max-Cut halving, Fano elimination, matching-complement bounds, and an elementary proof that every STS(13) is 13-edge-colorable); (3) exact chi'(H_{n,k}) for all n >= 3, 2 <= k <= n and its universal +3 odd-boundary jump; (4) odd-block extremality with unbounded margin m - 1 on D_{m,8m+3} and exact n = 19 certificates; and (5) all-k >= 3 palette-disjoint obstructions plus the finite H_{13,AG} and n = 10 Fournier K_3 barriers (zero sorry, zero native_decide, standard axioms only). Companion page: https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "hypergraph edge coloring",
+    "Erdos-Faber-Lovasz conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

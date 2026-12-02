@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "All-Rank Minimum-Size Bounds, 3-Uniform Cases Through n = 14, and Single-Block Extremality for Erdos-Faber-Lovasz"
+  description: "For a finite simple linear hypergraph H = (V, E) on n vertices, the Erdos-Faber-Lovasz conjecture asserts chi'(H) <= n. This Lean 4 + Mathlib formalization proves: (1) all-r >= 3 minimum-rank EFL for 1 <= n <= r^2 + r - 2 (Brooks-free at n = r^2 via Playfair parallelism) and List-EFL for n != r^2, giving rank >= 4 for n <= 18; (2) unconditional 3-uniform EFL for all 1 <= n <= 14 (via Brooks' theorem, Max-Cut halving, Fano elimination, matching-complement bounds, and an elementary proof that every STS(13) is 13-edge-colorable); (3) exact chi'(H_{n,k}) for all n >= 3, 2 <= k <= n and its universal +3 odd-boundary jump; (4) odd-block extremality with unbounded margin m - 1 on D_{m,8m+3} and exact n = 19 certificates; and (5) all-k >= 3 palette-disjoint obstructions plus the finite H_{13,AG} and n = 10 Fournier K_3 barriers (zero sorry, zero native_decide, standard axioms only). https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C65", "05B07", "05B25", "68V20"]
+
+sources:
+  - title: "All-Rank Minimum-Size Bounds, 3-Uniform Cases Through n = 14, and Single-Block Extremality for Erdos-Faber-Lovasz"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n"
+    type: paper
+    location: "https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states the compared statements of this package, and this Lean 4 formalization proves all 15 proved main results (20 compared theorems) unconditionally in the pure kernel. Conjecture 1 (unrestricted EFL for 13 <= n < N_0) remains open and is not claimed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (20 compared theorems covering all 15 proved main results and structural pillars; zero sorry, zero native_decide, standard axioms only; Conjecture 1 for unrestricted 13 <= n < N_0 remains open)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via ErdosFaberLovasz/Verify.lean and ErdosFaberLovasz/Sanity.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ErdosFaberLovasz"
+  theorems:
+    - name: "minRankR_colorable_le"
+      informal: "Theorem 2: All-r >= 3 minimum-rank EFL chi'(H) <= n for 1 <= n <= r^2 + r - 2 (Brooks-free at n = r^2)."
+    - name: "minRankR_listEdgeColorable_of_ne_sq"
+      informal: "Proposition 3: All-r >= 3 List-EFL chi'_ell(H) <= n for 1 <= n <= r^2 + r - 2 with n != r^2."
+    - name: "minRankFour_colorable_le_18"
+      informal: "Corollary of Theorem 2: minimum-rank >= 4 EFL chi'(H) <= n for all 1 <= n <= 18."
+    - name: "threeUniform_colorable_le_10"
+      informal: "Corollary 4: 3-uniform EFL chi'(H) <= n for all 1 <= n <= 10 (including n = 9 via AG(2, 3))."
+    - name: "threeUniform_colorable_11_to_14"
+      informal: "Proposition 5: unconditional pure-kernel 3-uniform EFL chi'(H) <= n for 11 <= n <= 14."
+    - name: "threeUniform_colorable_le_14"
+      informal: "Unified 3-uniform EFL chi'(H) <= n across all 1 <= n <= 14."
+    - name: "chiPrime_Hnk_spec"
+      informal: "Theorem 6: existence and complete closed-form chromatic index chi'(H_{n,k}) for all n >= 3 and 2 <= k <= n."
+    - name: "chiPrime_Hnk_odd_boundary_jump_three_spec"
+      informal: "Corollary 7: universal +3 odd-boundary jump chi'(H_{k(k-2)+4, k}) - chi'(H_{k(k-2)+2, k}) = 3 for all odd k >= 3."
+    - name: "odd_block_extremality_bound"
+      informal: "Theorem 8: odd-block extremality threshold T_odd(H) <= n forces ¬ EdgeColorable H (n - 1) (equivalently chi'(H) >= n) on odd-n pair-covering linear spaces (n >= 3)."
+    - name: "disjoint4BlocksSpace_arbitrary_margin_spec"
+      informal: "Proposition 9: infinite family D_{m, 8m+3} (m >= 2) certifying n <= chi'(H) with unbounded margin m - 1 over KPS Theorem 18."
+    - name: "chiPrime_H19_4cap4_spec"
+      informal: "Dual certificate at n = 19: chi'(H_{19, 4 cap 4}) = 19."
+    - name: "chiPrime_H19_4disj4_spec"
+      informal: "Dual certificate at n = 19: chi'(D_{2, 19}) = 19."
+    - name: "two_stage_palette_disjoint_obstruction_general_spec"
+      informal: "Theorem 10: all-k >= 3 palette-disjoint shadow obstruction chi'(H_{>=3}) + chi'(G_2) = n + 1 on H_{n,k} for odd n >= k(k-1) + 2."
+    - name: "h13_ag_two_stage_barrier"
+      informal: "Proposition 11(a): finite barrier H_{13, AG} (m = 54, list deficits 6 on 36 cross-edges and 10 on 6 outside edges, global 13-coloring)."
+    - name: "fournier10_cyclic_core_barrier"
+      informal: "Proposition 11(b): finite n = 10 linear space (m = 39) with 3 disjoint maximal augmentations leaving 27 residual edges of max degree 7 with a K_3 core on {7, 8, 9}."
+    - name: "intersecting_edges_lt_sq_of_gt_rank"
+      informal: "Lemma 12: complement double-counting eliminates >= (r+1)-edges from r^2-saturated cores (r >= 3)."
+    - name: "affinePlane_chiPrime"
+      informal: "Proposition 13: Playfair parallelism gives chi'(H) = r + 1 for every r-uniform linear space on r^2 vertices (r >= 2)."
+    - name: "fano_sum_lineDegree_le"
+      informal: "Lemma 14: universal all-n Fano degree-sum law sum_{l in F} d(l) + 9|E_pure| <= 42 + 3*C(n - 7, 2)."
+    - name: "fano_subplane_degree_obstruction_n13"
+      informal: "Lemma 15: no 3-uniform linear hypergraph on 13 vertices has both an embedded Fano subplane and a nonempty edge subset of minimum internal degree >= 13."
+    - name: "no_critical_hypergraph_on_succ"
+      informal: "Lemma 16: Dirac critical-order lemma — no t-critical linear hypergraph (t >= 1) has t + 1 edges."

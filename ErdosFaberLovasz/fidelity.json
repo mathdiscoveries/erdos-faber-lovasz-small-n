@@ -1,0 +1,330 @@
+{
+  "schema_version": 2,
+  "target": "ErdosFaberLovasz",
+  "spec_module": "Challenge",
+  "source_doc": "claims.md",
+  "sources_sha256": "f5b86c1cb1ec05a4fcc60742cf23cc091c0eb171bfcf580096b9996636c453ab",
+  "packet_sha256": "8d50fe7fb170419c03e5aff233d6286a1900fbe6d0b66bc5b265a497c9f5bb34",
+  "first_reading_sha256": "19c7d81729ab2b57fa16ef5c9df83b39bfd36e2d8db62a663519eb12b9225cf7",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "claude",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "19c7d81729ab2b57fa16ef5c9df83b39bfd36e2d8db62a663519eb12b9225cf7"
+    }
+  ],
+  "scope": "20 compared Challenge.lean theorems (all 20 in comparator.json): 13 headline main statements (C01-C06, C11, C13-C15, C18-C20: minimum-rank EFL and List-EFL for 1 <= n <= r^2 + r - 2, 3-uniform EFL for 1 <= n <= 14, rank >= 4 EFL for n <= 18, odd-block extremality, exact chi'(H_{n,k}) and its +3 odd-boundary jump, the D_{m,8m+3} margin family, the palette-disjoint two-stage obstruction, and the finite H_{13,AG} and n = 10 Fournier barriers) plus 7 supporting pillars and n = 19 certificates (C07-C10, C12, C16-C17), covering all 15/15 proved main results of the companion manuscript in pure-kernel Lean 4 with zero external hypotheses; 16/16 binder-bearing theorems have kernel-matched non-vacuity witnesses and 4 are closed existential statements. Conjecture 1 (unrestricted EFL for 13 <= n < N_0) remains open and is not claimed. The auxiliary Draft 3 recompute.py exhibits (chi'(STS(13)) = 8 via 115,200 completions, the 16-design n = 13 census, the numerical check grid and the n = 14 Fano witness) lie outside the 20-theorem specification.",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of cardinality `n`, every simple linear hypergraph `H` on `V`, and every integer `r ≥ 3` with `1 ≤ n ≤ r^2 + r - 2`, if every hyperedge `e ∈ H.edges` has size `|e| ≥ r`, then `H` is `n`-edge-colorable (`EdgeColorable H n`).",
+      "lean_theorem": "ErdosFaberLovasz.minRankR_colorable_le",
+      "lean_statement_sha256": "2730ed008a37fec33f6fc9b13495535f95c22f711fe5d91cf6871c22057be462",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_minRankR_colorable_le",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering, kernel statement and ledger agree: Fintype V, |V| = n, r >= 3, 1 <= n <= r*r + r - 2, every edge of size >= r, consequent EdgeColorable H n (equivalent to chiPrime H <= n by monotonicity). No pair-covering or uniformity assumption, as the ledger states. r*r + r - 2 is untruncated (r >= 3)."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of cardinality `n`, every simple linear hypergraph `H` on `V`, and every integer `r ≥ 3` with `1 ≤ n ≤ r^2 + r - 2` and `n ≠ r^2`, if every hyperedge `e ∈ H.edges` has size `|e| ≥ r`, then `H` is `n`-list-edge-colorable (`ListEdgeColorable H n`, for all `ℕ`-valued list assignments of size at least `n`).",
+      "lean_theorem": "ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq",
+      "lean_statement_sha256": "e4934a7825277d7ab9b375b36b04a0b3b94072d84deafbf87fe64808565f0b52",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_minRankR_listEdgeColorable_of_ne_sq",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Same hypotheses as C01 plus n != r*r; consequent ListEdgeColorable H n over N-valued lists of size >= n on every edge. The N palette loses no generality (finitely many edges, so any finite colour universe injects into N). The ledger states the N-valued list scope and the excluded case n = r^2 explicitly. Witness covers all 14 WHNF binders including L and its size hypothesis (Fin 3, one triple, r = n = 3, constant list {0,1,2})."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of cardinality `n` with `1 ≤ n ≤ 10` and every 3-uniform simple linear hypergraph `H` on `V` (`|e| = 3` for all `e ∈ H.edges`), `H` is `n`-edge-colorable (`EdgeColorable H n`).",
+      "lean_theorem": "ErdosFaberLovasz.threeUniform_colorable_le_10",
+      "lean_statement_sha256": "9ccdc99dd4e1a75c4595a29ba0a634de45ea0f5c6711fabccbe4ceebb6557992",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_threeUniform_colorable_le_10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "3-uniform (e.card = 3 for all edges), |V| = n, 1 <= n <= 10, consequent EdgeColorable H n. Blind rendering identical; ledger identical. Independent spot-check: 314 random linear 3-graphs on 3..10 vertices are all n-edge-colourable by exhaustive search."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of cardinality `n` with `11 ≤ n ≤ 14` and every 3-uniform simple linear hypergraph `H` on `V` (`|e| = 3` for all `e ∈ H.edges`), `H` is `n`-edge-colorable (`EdgeColorable H n`).",
+      "lean_theorem": "ErdosFaberLovasz.threeUniform_colorable_11_to_14",
+      "lean_statement_sha256": "08083b4f1e5ba3ef3bbbc0eca37496db9ed0a208a773b50f574dac6ed47f2a45",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_threeUniform_colorable_11_to_14",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Same as C03 with 11 <= n <= 14. Matches ledger word for word; no pair-covering assumption, so it covers every 3-uniform linear hypergraph on 11..14 vertices (isolated vertices counted in n)."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of cardinality `n` with `1 ≤ n ≤ 14` and every 3-uniform simple linear hypergraph `H` on `V` (`|e| = 3` for all `e ∈ H.edges`), `H` is `n`-edge-colorable (`EdgeColorable H n`).",
+      "lean_theorem": "ErdosFaberLovasz.threeUniform_colorable_le_14",
+      "lean_statement_sha256": "fa4bc5b0d31d0fe81e795abf49e7de83a9e10db82d212fc898d5fdaf45be06ba",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_threeUniform_colorable_le_14",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Same as C03 with 1 <= n <= 14; the union of C03 and C04. Blind rendering and ledger agree."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of odd cardinality `n ≥ 3` and every pair-covering simple linear hypergraph `H` on `V`, if `(∑_{e ∈ H.largeEdges} |e|(|e| - 2)) + |H.oddLargeEdges| + 2 ≤ n`, then `H` is not `(n - 1)`-edge-colorable (`¬ EdgeColorable H (n - 1)`, equivalently `χ'(H) ≥ n`).",
+      "lean_theorem": "ErdosFaberLovasz.odd_block_extremality_bound",
+      "lean_statement_sha256": "7215126bf5a125a1b3a20a0caa52ac5f9abe80626868befef7b6417299cf57e2",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_odd_block_extremality_bound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Pair-covering H, |V| = n odd, n >= 3, hypothesis sum_{large} |e|(|e|-2) + |oddLarge| + 2 <= n, consequent not EdgeColorable H (n - 1). The ledger gloss \"equivalently chiPrime H >= n\" is correct: {k | EdgeColorable H k} is nonempty (contains |edges|) and upward closed (Fin k embeds in Fin (k+1)), so chiPrime H >= n iff not EdgeColorable H (n - 1), with n - 1 untruncated (n >= 3). Lower bound only, as both readings say. Exhaustive search on H(n,k), n <= 9, agrees on every instance meeting the threshold."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `r ≥ 3`, every finite vertex type `V` of cardinality `r^2`, every simple linear hypergraph `H` on `V`, every hyperedge `e ∈ H.edges` with `|e| ≥ r + 1`, and every subset `S ⊆ H.edges \\ {e}` whose hyperedges all have size `|f| ≥ r`, strictly fewer than `r^2` hyperedges in `S` intersect `e`.",
+      "lean_theorem": "ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank",
+      "lean_statement_sha256": "9fd35c72d51cd29bcd03b7ad059479b5342381e801856ca6b4957e0fb2a15e68",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_intersecting_edges_lt_sq_of_gt_rank",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "r >= 3, |V| = r*r, e in edges with |e| >= r + 1, S subset of edges minus e with all |f| >= r; consequent: fewer than r*r members of S meet e. Blind rendering and ledger agree. Independent counting argument (per-vertex, outside-pair and outside-incidence bounds) confirms the inequality for all 3 <= r <= 29 and r + 1 <= |e| <= r^2."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `r ≥ 2`, every finite vertex type `V` of cardinality `r^2`, and every pair-covering `r`-uniform simple linear hypergraph `H` on `V` (`|e| = r` for all `e ∈ H.edges`), the chromatic index satisfies `χ'(H) = r + 1`.",
+      "lean_theorem": "ErdosFaberLovasz.affinePlane_chiPrime",
+      "lean_statement_sha256": "98d8d3be40a3d231c9803e2ca4afcb82b2d7edc03819d9b4a0a823310000399d",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_affinePlane_chiPrime",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "r >= 2, |V| = r*r, pair-covering, r-uniform; consequent chiPrime H = r + 1 (exact). Vacuous only at orders without an affine plane, which matches the informal \"every r-uniform linear space on r^2 vertices\". Spot-checked: K4 (r = 2) has chi' 3, AG(2,3) (r = 3) has chi' 4."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite vertex type `V`, every 3-uniform simple linear hypergraph `H` on `V`, and every embedded Fano subplane `(U, F)` of `H` (`IsFanoSubplane H U F`), `(∑_{ℓ ∈ F} H.lineDegree ℓ) + 9 · |{e ∈ H.edges \\ F : e ⊆ V \\ U}| ≤ 42 + 3 · C(|V| - 7, 2)`.",
+      "lean_theorem": "ErdosFaberLovasz.fano_sum_lineDegree_le",
+      "lean_statement_sha256": "ba5d5998683321ac66689a8fc7132656be906918165c3a88b8e1ebd9afc7f329",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_fano_sum_lineDegree_le",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "3-uniform H with IsFanoSubplane H U F; consequent sum_{l in F} lineDegree l + 9 * #{e in edges \\ F | e subset univ \\ U} <= 42 + 3 * C(|V| - 7, 2). |V| - 7 untruncated since U.card = 7. Ledger renders the same inequality. 2700 random linear 3-uniform extensions of PG(2,2) on 7..15 vertices never violate it (equality attained)."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every vertex type `V` with decidable equality, every simple linear hypergraph `H` on `V`, every subset `S ⊆ H.edges`, and every integer `t ≥ 1` with `|S| = t + 1`, if every single-edge deletion `H.restrict (S \\ {e})` (`e ∈ S`) is `(t - 1)`-edge-colorable, then `H.restrict S` is `(t - 1)`-edge-colorable.",
+      "lean_theorem": "ErdosFaberLovasz.no_critical_hypergraph_on_succ",
+      "lean_statement_sha256": "15fb53ac262451631ed46a7b66f519c5b1294041b92cd1358f418c919d0ee276",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_no_critical_hypergraph_on_succ",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Only DecidableEq V (no Fintype), matching the ledger's \"every vertex type V with decidable equality\". |S| = t + 1, t >= 1, every S minus e is (t-1)-colourable, consequent S is (t-1)-colourable: the contrapositive of Dirac's \"no t-critical graph on t + 1 vertices\" applied to the line graph. t = 1 is vacuous (Fin 0 palette); the Sanity witness is at t = 2 on three disjoint 2-edges. Exhaustive check over all graphs on <= 6 vertices: 0 counterexamples."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite vertex type `V` of cardinality `n` with `1 ≤ n ≤ 18` and every simple linear hypergraph `H` on `V` whose hyperedges all have size `|e| ≥ 4`, `H` is `n`-edge-colorable (`EdgeColorable H n`).",
+      "lean_theorem": "ErdosFaberLovasz.minRankFour_colorable_le_18",
+      "lean_statement_sha256": "fef8ed5afa08a307a533740dfe03075579dae4553f5609e88e4b9766a4d7c55a",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_minRankFour_colorable_le_18",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Fintype V, |V| = n, 1 <= n <= 18, all edges of size >= 4; consequent EdgeColorable H n. This is C01 at r = 4 (16 + 4 - 2 = 18). Ledger and blind rendering agree."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "No 3-uniform simple linear hypergraph `H` on a 13-element finite vertex type `V` can simultaneously contain an embedded Fano subplane `(U, F)` (`IsFanoSubplane H U F`) and a nonempty edge subset `S ⊆ H.edges` in which every edge `e ∈ S` intersects at least `13` other edges of `S`.",
+      "lean_theorem": "ErdosFaberLovasz.fano_subplane_degree_obstruction_n13",
+      "lean_statement_sha256": "e5a23300241de7495cc029094975a819d87fc8ab7d71453e69b84860bbf3f771",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_fano_subplane_degree_obstruction_n13",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "|V| = 13, 3-uniform, IsFanoSubplane H U F, S subset of edges nonempty, every e in S meets >= 13 other members of S; consequent False. The ledger phrases it as non-existence, which is the same statement. Linearity forces the 7 triples of F to cover all 21 pairs of U, so F is PG(2,2). The witness discharges all 12 binders before the refuted degree hypothesis. Random test: 2000 linear 3-graphs on 13 vertices containing PG(2,2) have empty 13-cores."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all integers `n ≥ 3` and `2 ≤ k ≤ n`, there exists a simple linear hypergraph `H` on `Fin n` satisfying `IsHnk n k H`, and every `H'` on `Fin n` satisfying `IsHnk n k H'` has chromatic index `χ'(H') = hnkChiPrimeFormula n k` (namely `1` if `k = n`; `n` if `k < n` and either `n - k` is odd or (`n` is odd, `k` is odd, and `k(k - 2) + 3 ≤ n`); and `n - 1` otherwise).",
+      "lean_theorem": "ErdosFaberLovasz.chiPrime_Hnk_spec",
+      "lean_statement_sha256": "21c6e4040f2de541e2b00c589bafbdd56f14ed53b1db98b5d70cf4458efbdd56",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_chiPrime_Hnk_spec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For 3 <= n, 2 <= k <= n: existence of H with IsHnk n k H AND for all H' with IsHnk n k H', chiPrime H' = hnkChiPrimeFormula n k. IsHnk fixes the edge set, so the universal clause is the uniqueness-invariant value. Formula subtractions untruncated under the guards. Ledger spells out the three branches correctly. Exhaustive search confirms chi'(H(n,k)) = formula for all 35 pairs 3 <= n <= 9."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every odd integer `k ≥ 3`, there exist single-block linear spaces `H₁` on `Fin (k(k - 2) + 2)` (`IsHnk (k(k - 2) + 2) k H₁`) and `H₂` on `Fin (k(k - 2) + 4)` (`IsHnk (k(k - 2) + 4) k H₂`) satisfying `χ'(H₁) = k(k - 2) + 1`, `χ'(H₂) = k(k - 2) + 4`, and `χ'(H₂) - χ'(H₁) = 3`.",
+      "lean_theorem": "ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec",
+      "lean_statement_sha256": "20642ca41fdf757fb5c0ab7f7b275b6143cafd9d1c43b219b6a3178f6bf1e576",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_chiPrime_Hnk_odd_boundary_jump_three_spec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Odd k >= 3: H1 on Fin (k(k-2)+2), H2 on Fin (k(k-2)+4), both IsHnk with block size k, chiPrime H1 = k(k-2)+1, chiPrime H2 = k(k-2)+4, difference 3 (genuine, follows from the two values). Ledger identical. Formula gives the +3 jump for every odd k <= 21; exhaustive search gives chi' 4 and 7 at k = 3 (n = 5, 7)."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer `m ≥ 2` and `n = 8m + 3`, there exists a pair-covering linear space `H` on `Fin n` satisfying `IsDisjoint4BlocksSpace m n H`, `n ≤ χ'(H)`, odd-block threshold `(∑_{e ∈ H.largeEdges} |e|(|e| - 2)) + |H.oddLargeEdges| + 2 = 8m + 2`, KPS Theorem 18 threshold `(∑_{e ∈ H.largeEdges} |e|(|e| - 2)) + |H.largeEdges| + 2 = 9m + 2`, and exact dominance margin `((∑_{e ∈ H.largeEdges} |e|(|e| - 2)) + |H.largeEdges| + 2) - n = m - 1`.",
+      "lean_theorem": "ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec",
+      "lean_statement_sha256": "deefad4e91c24bf3dad0f3e08608fb91df4ce013999630bc1740697e1052e920",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_disjoint4BlocksSpace_arbitrary_margin_spec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "m >= 2, n := 8m + 3: H with IsDisjoint4BlocksSpace m n H, pair-covering, n <= chiPrime H (bound only), odd-block quantity 8m + 2, KPS quantity 9m + 2, margin (9m+2) - (8m+3) = m - 1 (untruncated). Ledger identical. Recomputed for m = 2,3,4,5,10, and the parity counting bound independently gives chi' >= n."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "There exists a pair-covering linear space `H` on `Fin 19` satisfying `IsH19_4cap4 H` and `χ'(H) = 19`.",
+      "lean_theorem": "ErdosFaberLovasz.chiPrime_H19_4cap4_spec",
+      "lean_statement_sha256": "b1fedaa8999460d13690ba15e3ef71a786beef237337b91b93f1f00df00c7f64",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed existential: H on Fin 19 with IsH19_4cap4 H, pair-covering, chiPrime H = 19. IsH19_4cap4 fixes the 161-edge set, so this is a statement about one hypergraph. Independently: parity lower bound 19 and an explicit 19-colouring found."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "There exists a pair-covering linear space `H` on `Fin 19` satisfying `IsDisjoint4BlocksSpace 2 19 H` and `χ'(H) = 19`.",
+      "lean_theorem": "ErdosFaberLovasz.chiPrime_H19_4disj4_spec",
+      "lean_statement_sha256": "f753a97a092669286acb499baaf2c60465614fca19b1572ff657cf48dcf2aa23",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed existential: H on Fin 19 with IsDisjoint4BlocksSpace 2 19 H, pair-covering, chiPrime H = 19. Same 161-edge count, parity lower bound 19 and a 19-colouring found independently."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer `k ≥ 3` and every odd integer `n ≥ k(k - 1) + 2`, there exists a linear space `H` on `Fin n` satisfying `IsHnk n k H`, `χ'(H.largeSubhypergraph) + χ'(H.twoEdgeShadow) = n + 1`, `n + 1 ≤ c` for every palette-disjoint two-stage `c`-edge-coloring of `H`, and non-existence of any palette-disjoint two-stage `n`-edge-coloring of `H`.",
+      "lean_theorem": "ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec",
+      "lean_statement_sha256": "acf1e888c1c44ed9169ebca6e7e8047a7e0f8fea2f9a9956a99d06ce483ac6cd",
+      "nonvacuous_witness": "ErdosFaberLovasz.nonvac_two_stage_palette_disjoint_obstruction_general_spec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "n odd, k >= 3, k(k-1) + 2 <= n: H with IsHnk n k H, chiPrime(large) + chiPrime(shadow) = n + 1, every palette-disjoint two-stage colouring with any palette size c has n + 1 <= c, and none with exactly n colours (implied by the previous clause). Ledger identical. Small cases H(9,3), H(11,3): shadow chi' = n by exhaustive search, so the sum is n + 1."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "There exists a 54-edge pair-covering linear space `H` on `Fin 13` satisfying `IsH13AG H` such that `ag23Color` is a proper 4-coloring of the 12 triples in `ag23Blocks`; exactly `36` 2-edges of `H` are cross-edges between `{0, ..., 8}` and `{9, ..., 12}`, each with shadow line-degree `14`, `9` available colors in `ag23AvailColors e`, and list deficit `14 + 1 - 9 = 6`; exactly `6` 2-edges of `H` lie inside `{9, ..., 12}`, each with shadow line-degree `22`, `13` available colors in `ag23AvailColors e`, and list deficit `22 + 1 - 13 = 10`; and `H` admits a global `13`-edge-coloring (`EdgeColorable H 13`).",
+      "lean_theorem": "ErdosFaberLovasz.h13_ag_two_stage_barrier",
+      "lean_statement_sha256": "8fe2fbd545b4201428a444bdda6e28aca2a56f0e22aed8ca271bef1e2fa905de",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed existential on Fin 13: IsH13AG, 54 edges, pair-covering, ag23Color proper on intersecting AG(2,3) triples, 36 cross 2-edges each with shadow lineDegree 14, 9 available colours, 14 + 1 - 9 = 6; 6 inner 2-edges each with 22, 13, 22 + 1 - 13 = 10; EdgeColorable H 13. All recomputed from the literal definitions; a 13-edge-colouring was found by exhaustive search. The deficits are numerical facts only; neither the Lean statement nor the ledger claims a non-extension theorem."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "There exists a 39-edge pair-covering linear space `H` on `Fin 10` satisfying `IsFournier10Space H` such that `fournier10Aug 0`, `fournier10Aug 1`, `fournier10Aug 2` are three pairwise edge-disjoint 3-edge subsets of `H.twoEdges`, each `insert (fournier10Block i) (fournier10Aug i)` is pairwise vertex-disjoint and covers `9` of `10` vertices, and the `27`-edge residual graph `fournier10ResEdges H` has maximum vertex degree at most `7`, exact degree `7` at vertices `7`, `8`, and `9`, and contains all three edges `{7, 8}`, `{7, 9}`, `{8, 9}` (inducing a `K_3` 3-cycle in the maximum-degree subgraph).",
+      "lean_theorem": "ErdosFaberLovasz.fournier10_cyclic_core_barrier",
+      "lean_statement_sha256": "53d5490411adf933cda4d11799cba373c6daa7fdca71d24489d2f0126b0e5fdb",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed existential on Fin 10: IsFournier10Space, 39 edges, pair-covering, three 3-pair augmentations inside twoEdges, pairwise disjoint, each block plus augmentation pairwise vertex-disjoint covering 9 vertices (hence maximal), 27 residual edges, residual degree <= 7 everywhere with = 7 at 7, 8, 9, and {7,8},{7,9},{8,9} residual. Recomputed: degree sequence (4,4,5,4,5,5,6,7,7,7). The ledger's \"K_3 in the maximum-degree subgraph\" follows from the stated conjuncts."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "shadows_library_name",
+      "declaration": "ErdosFaberLovasz.LinearHypergraph.restrict",
+      "justification": "Declared as LinearHypergraph.restrict inside namespace ErdosFaberLovasz, so its full name is ErdosFaberLovasz.LinearHypergraph.restrict and it is only reached by dot notation on a LinearHypergraph (H.restrict S hS). Its signature (H, S : Finset (Finset V), hS : S subset H.edges) -> LinearHypergraph V is disjoint from Finset.restrict (a function restriction on a Finset domain), so no elaboration in the spec can resolve to the library constant."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosFaberLovasz.chiPrime",
+      "justification": "chiPrime H = sInf {k : N | EdgeColorable H k}. The set is never empty: H.edges is a Finset, and colouring each edge by its index in an enumeration of H.edges gives an injective, hence proper, map into Fin H.edges.card. So Nat.sInf returns the true least palette size, never the junk sInf empty = 0. chiPrime H = 0 occurs exactly when H has no edges (Fin 0 colourings of an empty subtype), which is the genuine chromatic index."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec",
+      "justification": "k - 2 appears in k * (k - 2) + 2 and k * (k - 2) + 4; the binder 3 <= k gives k - 2 >= 1, so it is genuine. The final conjunct chiPrime H2 - chiPrime H1 = 3 is evaluated against the two preceding equalities chiPrime H1 = k(k-2) + 1 and chiPrime H2 = k(k-2) + 4, so it is the untruncated difference (k(k-2)+4) - (k(k-2)+1) = 3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec",
+      "justification": "e.card - 2 occurs only inside sums over H.largeEdges, whose members satisfy 3 <= e.card, so it is genuine (the blocks have size 4). The margin conjunct subtracts n = 8m + 3 from the KPS quantity, which the preceding conjunct pins to 9m + 2; with 2 <= m this is >= 8m + 3, so (9m + 2) - (8m + 3) = m - 1 is genuine, and m - 1 >= 1 on the right."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.fano_sum_lineDegree_le",
+      "justification": "Fintype.card V - 7 in the bound 42 + 3 * C(|V| - 7, 2): the hypothesis IsFanoSubplane H U F gives U.card = 7 and U is a Finset V, so 7 = U.card <= Fintype.card V and the subtraction never truncates. At |V| = 7 the bound is 42, attained by PG(2,2)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.h13_ag_two_stage_barrier",
+      "justification": "H.twoEdgeShadow.lineDegree e + 1 - (ag23AvailColors e).card appears twice, each time in the same conjunct as the equalities that pin its operands: lineDegree 14 with 9 available colours (15 - 9 = 6) on the 36 cross edges, and lineDegree 22 with 13 available colours (23 - 13 = 10) on the 6 inner edges. Both differences are genuine and were recomputed independently."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.hnkChiPrimeFormula",
+      "justification": "Contains n - k, k - 2 and n - 1. Its only theorem use is C13 (chiPrime_Hnk_spec), guarded by 3 <= n and 2 <= k <= n; the k = n branch returns 1 before any subtraction matters, so in the other branches k < n and n - k >= 1 is genuine, k - 2 >= 0 is genuine for k >= 2 (k = 2 gives 0 correctly), and n - 1 >= 2. Outside the guard (k > n) n - k would truncate to 0, but no compared theorem evaluates the formula there."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.minRankR_colorable_le",
+      "justification": "r * r + r - 2 in the hypothesis n <= r * r + r - 2: the binder 3 <= r makes r * r + r >= 12, so the subtraction is genuine and the upper bound is the intended r^2 + r - 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq",
+      "justification": "Same subtraction r * r + r - 2 under the same binder 3 <= r (r * r + r >= 12), so the range 1 <= n <= r^2 + r - 2 with n != r^2 is exactly the intended one."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.no_critical_hypergraph_on_succ",
+      "justification": "t - 1 is the palette size in both the deletion hypothesis and the consequent; the binder 1 <= t makes it genuine. At t = 1 the palette is Fin 0 and each S minus e has one edge, so the hypothesis cannot hold and the instance is vacuous, but not because of truncation; the Sanity witness instantiates t = 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.odd_block_extremality_bound",
+      "justification": "e.card - 2 occurs inside the sum over H.largeEdges, where 3 <= e.card, so each term |e|(|e| - 2) is genuine; n - 1 in the consequent is genuine under the binder 3 <= n."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec",
+      "justification": "k - 1 in the hypothesis k * (k - 1) + 2 <= n: the binder 3 <= k gives k - 1 >= 2, so the threshold is the intended k(k-1) + 2 (8 at k = 3, 14 at k = 4)."
+    }
+  ]
+}

@@ -1,0 +1,1839 @@
+ErdosFaberLovasz.LinearHypergraph : (V : Type u_1) → [DecidableEq V] → Type u_1
+@ErdosFaberLovasz.LinearHypergraph.restrict : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    (H : ErdosFaberLovasz.LinearHypergraph V) →
+      (S : Finset (Finset V)) → S ⊆ H.edges → ErdosFaberLovasz.LinearHypergraph V
+@ErdosFaberLovasz.LinearHypergraph.largeEdges : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)
+@ErdosFaberLovasz.LinearHypergraph.oddLargeEdges : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)
+@ErdosFaberLovasz.LinearHypergraph.twoEdges : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)
+@ErdosFaberLovasz.LinearHypergraph.twoEdgeShadow : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ErdosFaberLovasz.LinearHypergraph V
+@ErdosFaberLovasz.LinearHypergraph.largeSubhypergraph : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ErdosFaberLovasz.LinearHypergraph V
+@ErdosFaberLovasz.LinearHypergraph.lineDegree : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset V → ℕ
+@ErdosFaberLovasz.LinearHypergraph.IsPairCovering : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Prop
+@ErdosFaberLovasz.uncoveredPairs : {V : Type u_1} →
+  [DecidableEq V] → [Fintype V] → Finset (Finset V) → Finset (Finset V)
+@ErdosFaberLovasz.IsSubtypeEdgeColoring : {V : Type u_1} →
+  [inst : DecidableEq V] → (H : ErdosFaberLovasz.LinearHypergraph V) → (k : ℕ) → (↥H.edges → Fin k) → Prop
+@ErdosFaberLovasz.EdgeColorable : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ℕ → Prop
+@ErdosFaberLovasz.chiPrime : {V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ℕ
+@ErdosFaberLovasz.IsListEdgeColoring : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    {α : Type u_2} → (H : ErdosFaberLovasz.LinearHypergraph V) → (Finset V → Finset α) → (↥H.edges → α) → Prop
+@ErdosFaberLovasz.ListEdgeColorable : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ℕ → Prop
+@ErdosFaberLovasz.IsFanoSubplane : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset V → Finset (Finset V) → Prop
+@ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring : {V : Type u_1} →
+  [inst : DecidableEq V] → (H : ErdosFaberLovasz.LinearHypergraph V) → (k : ℕ) → (↥H.edges → Fin k) → Prop
+ErdosFaberLovasz.blockFinset : (n : ℕ) → ℕ → Finset (Fin n)
+ErdosFaberLovasz.hnkTwoEdges : (n : ℕ) → ℕ → Finset (Finset (Fin n))
+ErdosFaberLovasz.IsHnk : (n : ℕ) → ℕ → ErdosFaberLovasz.LinearHypergraph (Fin n) → Prop
+ErdosFaberLovasz.hnkChiPrimeFormula : ℕ → ℕ → ℕ
+ErdosFaberLovasz.disjoint4BlockEdges : ℕ → (n : ℕ) → Finset (Finset (Fin n))
+ErdosFaberLovasz.IsDisjoint4BlocksSpace : ℕ → (n : ℕ) → ErdosFaberLovasz.LinearHypergraph (Fin n) → Prop
+ErdosFaberLovasz.h19_4cap4BlockEdges : Finset (Finset (Fin 19))
+ErdosFaberLovasz.IsH19_4cap4 : ErdosFaberLovasz.LinearHypergraph (Fin 19) → Prop
+ErdosFaberLovasz.ag23Blocks : Finset (Finset (Fin 13))
+ErdosFaberLovasz.ag23Color : Finset (Fin 13) → Fin 4
+ErdosFaberLovasz.IsH13AG : ErdosFaberLovasz.LinearHypergraph (Fin 13) → Prop
+ErdosFaberLovasz.ag23AvailColors : Finset (Fin 13) → Finset (Fin 13)
+ErdosFaberLovasz.fournier10Block : Fin 3 → Finset (Fin 10)
+ErdosFaberLovasz.fournier10Blocks : Finset (Finset (Fin 10))
+ErdosFaberLovasz.fournier10Aug : Fin 3 → Finset (Finset (Fin 10))
+ErdosFaberLovasz.IsFournier10Space : ErdosFaberLovasz.LinearHypergraph (Fin 10) → Prop
+ErdosFaberLovasz.fournier10ResEdges : ErdosFaberLovasz.LinearHypergraph (Fin 10) → Finset (Finset (Fin 10))
+'ErdosFaberLovasz.LinearHypergraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.largeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.oddLargeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.twoEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.twoEdgeShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.largeSubhypergraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.lineDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.IsPairCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.uncoveredPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsSubtypeEdgeColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.EdgeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsListEdgeColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ListEdgeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsFanoSubplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.blockFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnkTwoEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsHnk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnkChiPrimeFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4BlockEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsDisjoint4BlocksSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.h19_4cap4BlockEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsH19_4cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23Color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsH13AG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23AvailColors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10Block' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.fournier10Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10Aug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsFournier10Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10ResEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.LinearHypergraph.ext : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H₁ H₂ : ErdosFaberLovasz.LinearHypergraph V}, H₁.edges = H₂.edges → H₁ = H₂
+@ErdosFaberLovasz.LinearHypergraph.unique_edge_of_pair : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {u v : V},
+  u ≠ v → ∀ {e f : Finset V}, e ∈ H.edges → f ∈ H.edges → u ∈ e → v ∈ e → u ∈ f → v ∈ f → e = f
+@ErdosFaberLovasz.LinearHypergraph.disjoint_powersetCard_two : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e f : Finset V},
+  e ∈ H.edges → f ∈ H.edges → e ≠ f → Disjoint (Finset.powersetCard 2 e) (Finset.powersetCard 2 f)
+@ErdosFaberLovasz.LinearHypergraph.sum_choose_two_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), ∑ e ∈ H.edges, e.card.choose 2 ≤ (Fintype.card V).choose 2
+@ErdosFaberLovasz.LinearHypergraph.isPairCovering_iff_sum_choose_two_eq : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V),
+  H.IsPairCovering ↔ ∑ e ∈ H.edges, e.card.choose 2 = (Fintype.card V).choose 2
+@ErdosFaberLovasz.mem_uncoveredPairs : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  {L : Finset (Finset V)} {p : Finset V}, p ∈ ErdosFaberLovasz.uncoveredPairs L ↔ p.card = 2 ∧ ∀ e ∈ L, ¬p ⊆ e
+@ErdosFaberLovasz.completeLinearSpace : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    [Fintype V] →
+      (L : Finset (Finset V)) →
+        (∀ e ∈ L, 3 ≤ e.card) → (∀ e ∈ L, ∀ f ∈ L, e ≠ f → (e ∩ f).card ≤ 1) → ErdosFaberLovasz.LinearHypergraph V
+@ErdosFaberLovasz.completeLinearSpace_isPairCovering : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (L : Finset (Finset V)) (hL_rank : ∀ e ∈ L, 3 ≤ e.card) (hL_lin : ∀ e ∈ L, ∀ f ∈ L, e ≠ f → (e ∩ f).card ≤ 1),
+  (ErdosFaberLovasz.completeLinearSpace L hL_rank hL_lin).IsPairCovering
+@ErdosFaberLovasz.completeLinearSpace_largeEdges : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (L : Finset (Finset V)) (hL_rank : ∀ e ∈ L, 3 ≤ e.card) (hL_lin : ∀ e ∈ L, ∀ f ∈ L, e ≠ f → (e ∩ f).card ≤ 1),
+  (ErdosFaberLovasz.completeLinearSpace L hL_rank hL_lin).largeEdges = L
+@ErdosFaberLovasz.completeLinearSpace_oddLargeEdges : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (L : Finset (Finset V)) (hL_rank : ∀ e ∈ L, 3 ≤ e.card) (hL_lin : ∀ e ∈ L, ∀ f ∈ L, e ≠ f → (e ∩ f).card ≤ 1),
+  (ErdosFaberLovasz.completeLinearSpace L hL_rank hL_lin).oddLargeEdges = {e ∈ L | Odd e.card}
+@ErdosFaberLovasz.IsEdgeColoring : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → (k : ℕ) → (Finset V → Fin k) → Prop
+@ErdosFaberLovasz.IsEdgeColoring.edgeColorable : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {k : ℕ} {c : Finset V → Fin k},
+  ErdosFaberLovasz.IsEdgeColoring H k c → ErdosFaberLovasz.EdgeColorable H k
+@ErdosFaberLovasz.edgeColorable_iff_exists_isEdgeColoring : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {k : ℕ},
+  0 < k → (ErdosFaberLovasz.EdgeColorable H k ↔ ∃ c, ErdosFaberLovasz.IsEdgeColoring H k c)
+@ErdosFaberLovasz.edgeColorable_zero_iff : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), ErdosFaberLovasz.EdgeColorable H 0 ↔ H.edges = ∅
+@ErdosFaberLovasz.edgeColorable_mono : ∀ {V : Type u_1} [inst : DecidableEq V] {H : ErdosFaberLovasz.LinearHypergraph V}
+  {k l : ℕ}, k ≤ l → ErdosFaberLovasz.EdgeColorable H k → ErdosFaberLovasz.EdgeColorable H l
+@ErdosFaberLovasz.edgeColorable_restrict : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {S : Finset (Finset V)} (hS : S ⊆ H.edges) {k : ℕ},
+  ErdosFaberLovasz.EdgeColorable H k → ErdosFaberLovasz.EdgeColorable (H.restrict S hS) k
+@ErdosFaberLovasz.edgeColorable_card_edges : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), ErdosFaberLovasz.EdgeColorable H H.edges.card
+@ErdosFaberLovasz.edgeColorable_chiPrime : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), ErdosFaberLovasz.EdgeColorable H (ErdosFaberLovasz.chiPrime H)
+@ErdosFaberLovasz.chiPrime_le_iff : ∀ {V : Type u_1} [inst : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V)
+  (k : ℕ), ErdosFaberLovasz.chiPrime H ≤ k ↔ ErdosFaberLovasz.EdgeColorable H k
+@ErdosFaberLovasz.lt_chiPrime_iff : ∀ {V : Type u_1} [inst : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V)
+  (k : ℕ), k < ErdosFaberLovasz.chiPrime H ↔ ¬ErdosFaberLovasz.EdgeColorable H k
+@ErdosFaberLovasz.chiPrime_eq_of_upper_and_lower : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {k : ℕ},
+  ErdosFaberLovasz.EdgeColorable H k →
+    ¬ErdosFaberLovasz.EdgeColorable H (k - 1) → 0 < k → ErdosFaberLovasz.chiPrime H = k
+@ErdosFaberLovasz.card_le_of_pairwise_intersecting : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {S : Finset (Finset V)},
+  S ⊆ H.edges →
+    (∀ e ∈ S, ∀ f ∈ S, e ≠ f → (e ∩ f).Nonempty) → ∀ {k : ℕ}, ErdosFaberLovasz.EdgeColorable H k → S.card ≤ k
+@ErdosFaberLovasz.card_le_chiPrime_of_pairwise_intersecting : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {S : Finset (Finset V)},
+  S ⊆ H.edges → (∀ e ∈ S, ∀ f ∈ S, e ≠ f → (e ∩ f).Nonempty) → S.card ≤ ErdosFaberLovasz.chiPrime H
+@ErdosFaberLovasz.checkLinearList : {V : Type u_1} → [DecidableEq V] → List (List V) → Bool
+@ErdosFaberLovasz.card_inter_toFinset_le_of_filter : ∀ {V : Type u_1} [inst : DecidableEq V] {l₁ l₂ : List V},
+  (List.filter (fun x => decide (x ∈ l₂)) l₁).length ≤ 1 → (l₁.toFinset ∩ l₂.toFinset).card ≤ 1
+@ErdosFaberLovasz.mkOfList : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    (raw : List (List V)) → ErdosFaberLovasz.checkLinearList raw = true → ErdosFaberLovasz.LinearHypergraph V
+@ErdosFaberLovasz.mkOfList_nodup_toFinset : ∀ {V : Type u_1} [inst : DecidableEq V] (raw : List (List V)),
+  ErdosFaberLovasz.checkLinearList raw = true → (List.map List.toFinset raw).Nodup
+@ErdosFaberLovasz.mkOfList_card_edges : ∀ {V : Type u_1} [inst : DecidableEq V] (raw : List (List V))
+  (h : ErdosFaberLovasz.checkLinearList raw = true), (ErdosFaberLovasz.mkOfList raw h).edges.card = raw.length
+@ErdosFaberLovasz.checkColoringList : {V : Type u_1} → [DecidableEq V] → List (List V) → {k : ℕ} → List (Fin k) → Bool
+@ErdosFaberLovasz.edgeColorable_mkOfList_of_check : ∀ {V : Type u_1} [inst : DecidableEq V] (raw : List (List V))
+  (h : ErdosFaberLovasz.checkLinearList raw = true) {k : ℕ} (cols : List (Fin k)),
+  ErdosFaberLovasz.checkColoringList raw cols = true →
+    ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.mkOfList raw h) k
+@ErdosFaberLovasz.LinearHypergraph.lineGraph : {V : Type u_1} →
+  [inst : DecidableEq V] → (H : ErdosFaberLovasz.LinearHypergraph V) → SimpleGraph ↥H.edges
+@ErdosFaberLovasz.edgeColorable_iff_lineGraph_colorable : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ), ErdosFaberLovasz.EdgeColorable H k ↔ H.lineGraph.Colorable k
+@ErdosFaberLovasz.chiPrime_eq_lineGraph_chromaticNumber : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), ↑(ErdosFaberLovasz.chiPrime H) = H.lineGraph.chromaticNumber
+@ErdosFaberLovasz.edgeCliqueGraph : {W : Type u_1} → Finset W → SimpleGraph W
+@ErdosFaberLovasz.instDecidableRelEdgeCliqueGraph : {V : Type u_1} →
+  [DecidableEq V] → (e : Finset V) → DecidableRel (ErdosFaberLovasz.edgeCliqueGraph e).Adj
+@ErdosFaberLovasz.LinearHypergraph.shadowGraph : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → SimpleGraph V
+@ErdosFaberLovasz.instDecidableRelShadowGraph : {V : Type u_1} →
+  [inst : DecidableEq V] → (H : ErdosFaberLovasz.LinearHypergraph V) → DecidableRel H.shadowGraph.Adj
+@ErdosFaberLovasz.isClique_edgeCliqueGraph : ∀ {V : Type u_1} (e : Finset V),
+  (ErdosFaberLovasz.edgeCliqueGraph e).IsClique ↑e
+@ErdosFaberLovasz.isClique_shadowGraph_of_mem : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e : Finset V}, e ∈ H.edges → H.shadowGraph.IsClique ↑e
+@ErdosFaberLovasz.shadowGraph_eq_sup : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), H.shadowGraph = H.edges.sup ErdosFaberLovasz.edgeCliqueGraph
+@ErdosFaberLovasz.disjoint_edgeCliqueGraph_edgeFinset : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e f : Finset V},
+  e ∈ H.edges →
+    f ∈ H.edges →
+      e ≠ f → Disjoint (ErdosFaberLovasz.edgeCliqueGraph e).edgeFinset (ErdosFaberLovasz.edgeCliqueGraph f).edgeFinset
+@ErdosFaberLovasz.shadowGraph_edgeFinset_eq_biUnion : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  H.shadowGraph.edgeFinset = H.edges.biUnion fun e => (ErdosFaberLovasz.edgeCliqueGraph e).edgeFinset
+@ErdosFaberLovasz.card_edgeCliqueGraph_edgeFinset : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (e : Finset V), (ErdosFaberLovasz.edgeCliqueGraph e).edgeFinset.card = e.card.choose 2
+@ErdosFaberLovasz.card_shadowGraph_edgeFinset : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), H.shadowGraph.edgeFinset.card = ∑ e ∈ H.edges, e.card.choose 2
+@ErdosFaberLovasz.isPairCovering_iff_shadowGraph_eq_top : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), H.IsPairCovering ↔ H.shadowGraph = ⊤
+ErdosFaberLovasz.fanoRaw : List (List (Fin 7))
+ErdosFaberLovasz.checkLinearList_fanoRaw : ErdosFaberLovasz.checkLinearList ErdosFaberLovasz.fanoRaw = true
+ErdosFaberLovasz.fanoHypergraph : ErdosFaberLovasz.LinearHypergraph (Fin 7)
+ErdosFaberLovasz.fanoHypergraph_card_edges : ErdosFaberLovasz.fanoHypergraph.edges.card = 7
+ErdosFaberLovasz.fanoHypergraph_threeUniform : ∀ e ∈ ErdosFaberLovasz.fanoHypergraph.edges, e.card = 3
+ErdosFaberLovasz.fanoHypergraph_isPairCovering : ErdosFaberLovasz.fanoHypergraph.IsPairCovering
+ErdosFaberLovasz.edgeColorable_fanoHypergraph_7 : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.fanoHypergraph 7
+ErdosFaberLovasz.fanoHypergraph_pairwise_intersecting : ∀ e ∈ ErdosFaberLovasz.fanoHypergraph.edges,
+  ∀ f ∈ ErdosFaberLovasz.fanoHypergraph.edges, e ≠ f → (e ∩ f).Nonempty
+ErdosFaberLovasz.not_edgeColorable_fanoHypergraph_6 : ¬ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.fanoHypergraph 6
+ErdosFaberLovasz.chiPrime_fanoHypergraph : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.fanoHypergraph = 7
+ErdosFaberLovasz.H11_delta12_raw : List (List (Fin 11))
+ErdosFaberLovasz.checkLinearList_H11_delta12 : ErdosFaberLovasz.checkLinearList ErdosFaberLovasz.H11_delta12_raw = true
+ErdosFaberLovasz.H11_delta12 : ErdosFaberLovasz.LinearHypergraph (Fin 11)
+ErdosFaberLovasz.H11_delta12_card_edges : ErdosFaberLovasz.H11_delta12.edges.card = 13
+ErdosFaberLovasz.H11_delta12_threeUniform : ∀ e ∈ ErdosFaberLovasz.H11_delta12.edges, e.card = 3
+ErdosFaberLovasz.H11_delta12_lineDegree_hub : ErdosFaberLovasz.H11_delta12.lineDegree [0, 1, 2].toFinset = 12
+ErdosFaberLovasz.H11_delta12_cols : List (Fin 6)
+ErdosFaberLovasz.checkColoringList_H11_delta12 : ErdosFaberLovasz.checkColoringList ErdosFaberLovasz.H11_delta12_raw
+    ErdosFaberLovasz.H11_delta12_cols =
+  true
+ErdosFaberLovasz.edgeColorable_H11_delta12_6 : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.H11_delta12 6
+ErdosFaberLovasz.chiPrime_H11_delta12_le_6 : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.H11_delta12 ≤ 6
+ErdosFaberLovasz.chiPrime_H11_delta12_le_11 : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.H11_delta12 ≤ 11
+'ErdosFaberLovasz.LinearHypergraph.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.unique_edge_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.disjoint_powersetCard_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.sum_choose_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.isPairCovering_iff_sum_choose_two_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.mem_uncoveredPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.completeLinearSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.completeLinearSpace_isPairCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.completeLinearSpace_largeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.completeLinearSpace_oddLargeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsEdgeColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsEdgeColoring.edgeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_iff_exists_isEdgeColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_chiPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.lt_chiPrime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_eq_of_upper_and_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_le_of_pairwise_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_le_chiPrime_of_pairwise_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.checkLinearList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_inter_toFinset_le_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.mkOfList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.mkOfList_nodup_toFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.mkOfList_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.checkColoringList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_mkOfList_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.lineGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_iff_lineGraph_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_eq_lineGraph_chromaticNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeCliqueGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.instDecidableRelEdgeCliqueGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.shadowGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.instDecidableRelShadowGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.isClique_edgeCliqueGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.isClique_shadowGraph_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.shadowGraph_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint_edgeCliqueGraph_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.shadowGraph_edgeFinset_eq_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_edgeCliqueGraph_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_shadowGraph_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.isPairCovering_iff_shadowGraph_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoRaw' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLinearList_fanoRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoHypergraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoHypergraph_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoHypergraph_threeUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoHypergraph_isPairCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_fanoHypergraph_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoHypergraph_pairwise_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_fanoHypergraph_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_fanoHypergraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H11_delta12_raw' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLinearList_H11_delta12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H11_delta12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H11_delta12_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H11_delta12_threeUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H11_delta12_lineDegree_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H11_delta12_cols' depends on axioms: [propext]
+'ErdosFaberLovasz.checkColoringList_H11_delta12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_H11_delta12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_H11_delta12_le_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_H11_delta12_le_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.subtypeColorClass : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    (H : ErdosFaberLovasz.LinearHypergraph V) → {k : ℕ} → (↥H.edges → Fin k) → Fin k → Finset (Finset V)
+@ErdosFaberLovasz.subtypeColorClass_subset : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {k : ℕ} (c : ↥H.edges → Fin k) (j : Fin k),
+  ErdosFaberLovasz.subtypeColorClass H c j ⊆ H.edges
+@ErdosFaberLovasz.mem_subtypeColorClass_iff : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {k : ℕ} (c : ↥H.edges → Fin k) (j : Fin k) {e : Finset V},
+  e ∈ ErdosFaberLovasz.subtypeColorClass H c j ↔ ∃ (he : e ∈ H.edges), c ⟨e, he⟩ = j
+@ErdosFaberLovasz.pairwiseDisjoint_subtypeColorClass : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {k : ℕ} {c : ↥H.edges → Fin k},
+  ErdosFaberLovasz.IsSubtypeEdgeColoring H k c →
+    ∀ (j : Fin k), (↑(ErdosFaberLovasz.subtypeColorClass H c j)).PairwiseDisjoint id
+@ErdosFaberLovasz.disjoint_subtypeColorClass_of_ne : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {k : ℕ} (c : ↥H.edges → Fin k) {j₁ j₂ : Fin k},
+  j₁ ≠ j₂ → Disjoint (ErdosFaberLovasz.subtypeColorClass H c j₁) (ErdosFaberLovasz.subtypeColorClass H c j₂)
+@ErdosFaberLovasz.biUnion_subtypeColorClass : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {k : ℕ} (c : ↥H.edges → Fin k),
+  Finset.univ.biUnion (ErdosFaberLovasz.subtypeColorClass H c) = H.edges
+@ErdosFaberLovasz.sum_card_le_fintype_card : ∀ {V : Type u_1} [DecidableEq V] [inst : Fintype V]
+  {M : Finset (Finset V)}, (↑M).PairwiseDisjoint id → ∑ e ∈ M, e.card ≤ Fintype.card V
+@ErdosFaberLovasz.even_card_of_mem_edges_of_notMem_oddLarge : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {e : Finset V}, e ∈ H.edges → e ∉ H.oddLargeEdges → Even e.card
+@ErdosFaberLovasz.even_sum_card_of_disjoint_oddLarge : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {M : Finset (Finset V)},
+  M ⊆ H.edges → Disjoint M H.oddLargeEdges → Even (∑ e ∈ M, e.card)
+@ErdosFaberLovasz.sum_card_le_pred_of_odd_disjoint_oddLarge : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] {H : ErdosFaberLovasz.LinearHypergraph V} {M : Finset (Finset V)},
+  Odd (Fintype.card V) →
+    M ⊆ H.edges → (↑M).PairwiseDisjoint id → Disjoint M H.oddLargeEdges → ∑ e ∈ M, e.card + 1 ≤ Fintype.card V
+@ErdosFaberLovasz.matchingBlockCap : {V : Type u_1} → ℕ → Finset (Finset V) → ℕ
+@ErdosFaberLovasz.single_colorClass_pair_capacity : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {M : Finset (Finset V)},
+  M ⊆ H.edges →
+    (↑M).PairwiseDisjoint id →
+      ∑ e ∈ M, e.card.choose 2 ≤ ErdosFaberLovasz.matchingBlockCap (Fintype.card V) (M ∩ H.largeEdges)
+@ErdosFaberLovasz.matching_partition_capacity_bound : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  H.IsPairCovering →
+    ∀ {n : ℕ},
+      Fintype.card V = n →
+        ErdosFaberLovasz.EdgeColorable H (n - 1) →
+          ∃ P,
+            (∀ (j : Fin (n - 1)), P j ⊆ H.largeEdges ∧ (↑(P j)).PairwiseDisjoint id) ∧
+              (∀ (j₁ j₂ : Fin (n - 1)), j₁ ≠ j₂ → Disjoint (P j₁) (P j₂)) ∧
+                Finset.univ.biUnion P = H.largeEdges ∧ n.choose 2 ≤ ∑ j, ErdosFaberLovasz.matchingBlockCap n (P j)
+@ErdosFaberLovasz.two_mul_choose_two_eq_bonus_add : ∀ {m : ℕ}, 2 ≤ m → 2 * m.choose 2 = m * (m - 2) + m
+@ErdosFaberLovasz.two_mul_colorClass_pairs_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {M : Finset (Finset V)},
+  Odd (Fintype.card V) →
+    3 ≤ Fintype.card V →
+      M ⊆ H.edges →
+        (↑M).PairwiseDisjoint id →
+          2 * ∑ e ∈ M, e.card.choose 2 ≤
+            ∑ e ∈ M ∩ H.largeEdges, e.card * (e.card - 2) + (Fintype.card V - 1) + (M ∩ H.oddLargeEdges).card
+@ErdosFaberLovasz.odd_block_extremality_bound : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  H.IsPairCovering →
+    ∀ {n : ℕ},
+      Fintype.card V = n →
+        Odd n →
+          3 ≤ n →
+            ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 ≤ n →
+              ¬ErdosFaberLovasz.EdgeColorable H (n - 1)
+@ErdosFaberLovasz.chiPrime_ge_of_odd_block_bound : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  H.IsPairCovering →
+    ∀ {n : ℕ},
+      Fintype.card V = n →
+        Odd n →
+          3 ≤ n →
+            ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 ≤ n → n ≤ ErdosFaberLovasz.chiPrime H
+@ErdosFaberLovasz.odd_block_strictly_dominates_kps18 : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e : Finset V},
+  e ∈ H.largeEdges →
+    Even e.card →
+      ∑ f ∈ H.largeEdges, f.card * (f.card - 2) + H.oddLargeEdges.card + 2 <
+        ∑ f ∈ H.largeEdges, f.card * (f.card - 2) + H.largeEdges.card + 2
+@ErdosFaberLovasz.checkLargeBlocks : {V : Type u_1} → [DecidableEq V] → List (List V) → Bool
+@ErdosFaberLovasz.checkLinearList_of_checkLargeBlocks : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {blocks : List (List V)},
+  ErdosFaberLovasz.checkLargeBlocks blocks = true → ErdosFaberLovasz.checkLinearList blocks = true
+@ErdosFaberLovasz.mkOfList_rank_ge_three_of_checkLargeBlocks : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {blocks : List (List V)} (hb : ErdosFaberLovasz.checkLargeBlocks blocks = true),
+  ∀ e ∈ (ErdosFaberLovasz.mkOfList blocks ⋯).edges, 3 ≤ e.card
+@ErdosFaberLovasz.spaceOfLargeBlocks : {V : Type u_1} →
+  [Fintype V] →
+    [inst : DecidableEq V] →
+      (blocks : List (List V)) → ErdosFaberLovasz.checkLargeBlocks blocks = true → ErdosFaberLovasz.LinearHypergraph V
+@ErdosFaberLovasz.spaceOfLargeBlocks_isPairCovering : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (blocks : List (List V)) (hb : ErdosFaberLovasz.checkLargeBlocks blocks = true),
+  (ErdosFaberLovasz.spaceOfLargeBlocks blocks hb).IsPairCovering
+@ErdosFaberLovasz.spaceOfLargeBlocks_largeEdges : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (blocks : List (List V)) (hb : ErdosFaberLovasz.checkLargeBlocks blocks = true),
+  (ErdosFaberLovasz.spaceOfLargeBlocks blocks hb).largeEdges = (List.map List.toFinset blocks).toFinset
+@ErdosFaberLovasz.spaceOfLargeBlocks_bonus_sum : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (blocks : List (List V)) (hb : ErdosFaberLovasz.checkLargeBlocks blocks = true),
+  ∑ e ∈ (ErdosFaberLovasz.spaceOfLargeBlocks blocks hb).largeEdges, e.card * (e.card - 2) =
+    (List.map (fun b => b.length * (b.length - 2)) blocks).sum
+@ErdosFaberLovasz.spaceOfLargeBlocks_oddLarge_empty : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (blocks : List (List V)) (hb : ErdosFaberLovasz.checkLargeBlocks blocks = true),
+  (blocks.all fun b => decide (b.length % 2 = 0)) = true →
+    (ErdosFaberLovasz.spaceOfLargeBlocks blocks hb).oddLargeEdges = ∅
+ErdosFaberLovasz.checkSpaceMatrixColoring : (n k : ℕ) → List (List (Fin n)) → List (Fin k) → List (List (Fin k)) → Bool
+@ErdosFaberLovasz.injOn_of_nodup_map : ∀ {α : Type u_1} {β : Type u_2} {f : α → β} {l : List α},
+  (List.map f l).Nodup → ∀ ⦃x : α⦄, x ∈ l → ∀ ⦃y : α⦄, y ∈ l → f x = f y → x = y
+@ErdosFaberLovasz.edgeColorable_spaceOfLargeBlocks_of_matrix : ∀ {n k : ℕ},
+  0 < k →
+    ∀ (blocks : List (List (Fin n))) (hb : ErdosFaberLovasz.checkLargeBlocks blocks = true) (blockCols : List (Fin k))
+      (mat : List (List (Fin k))),
+      ErdosFaberLovasz.checkSpaceMatrixColoring n k blocks blockCols mat = true →
+        ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.spaceOfLargeBlocks blocks hb) k
+ErdosFaberLovasz.H19_4cap4_blocks : List (List (Fin 19))
+ErdosFaberLovasz.checkLargeBlocks_H19_4cap4 : ErdosFaberLovasz.checkLargeBlocks ErdosFaberLovasz.H19_4cap4_blocks = true
+ErdosFaberLovasz.H19_4cap4 : ErdosFaberLovasz.LinearHypergraph (Fin 19)
+ErdosFaberLovasz.H19_4disj4_blocks : List (List (Fin 19))
+ErdosFaberLovasz.checkLargeBlocks_H19_4disj4 : ErdosFaberLovasz.checkLargeBlocks ErdosFaberLovasz.H19_4disj4_blocks =
+  true
+ErdosFaberLovasz.H19_4disj4 : ErdosFaberLovasz.LinearHypergraph (Fin 19)
+ErdosFaberLovasz.not_edgeColorable_H19_4cap4_18 : ¬ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.H19_4cap4 18
+ErdosFaberLovasz.not_edgeColorable_H19_4disj4_18 : ¬ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.H19_4disj4 18
+ErdosFaberLovasz.H19_4cap4_blockCols : List (Fin 19)
+ErdosFaberLovasz.H19_4cap4_mat : List (List (Fin 19))
+ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4cap4 : ErdosFaberLovasz.checkSpaceMatrixColoring 19 19
+    ErdosFaberLovasz.H19_4cap4_blocks ErdosFaberLovasz.H19_4cap4_blockCols ErdosFaberLovasz.H19_4cap4_mat =
+  true
+ErdosFaberLovasz.edgeColorable_H19_4cap4_19 : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.H19_4cap4 19
+ErdosFaberLovasz.chiPrime_H19_4cap4 : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.H19_4cap4 = 19
+ErdosFaberLovasz.H19_4disj4_blockCols : List (Fin 19)
+ErdosFaberLovasz.H19_4disj4_mat : List (List (Fin 19))
+ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4disj4 : ErdosFaberLovasz.checkSpaceMatrixColoring 19 19
+    ErdosFaberLovasz.H19_4disj4_blocks ErdosFaberLovasz.H19_4disj4_blockCols ErdosFaberLovasz.H19_4disj4_mat =
+  true
+ErdosFaberLovasz.edgeColorable_H19_4disj4_19 : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.H19_4disj4 19
+ErdosFaberLovasz.chiPrime_H19_4disj4 : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.H19_4disj4 = 19
+'ErdosFaberLovasz.subtypeColorClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.subtypeColorClass_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.mem_subtypeColorClass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.pairwiseDisjoint_subtypeColorClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint_subtypeColorClass_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.biUnion_subtypeColorClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sum_card_le_fintype_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.even_card_of_mem_edges_of_notMem_oddLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.even_sum_card_of_disjoint_oddLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sum_card_le_pred_of_odd_disjoint_oddLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.matchingBlockCap' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.single_colorClass_pair_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.matching_partition_capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.two_mul_choose_two_eq_bonus_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.two_mul_colorClass_pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.odd_block_extremality_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_ge_of_odd_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.odd_block_strictly_dominates_kps18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.checkLargeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.checkLinearList_of_checkLargeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.mkOfList_rank_ge_three_of_checkLargeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.spaceOfLargeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.spaceOfLargeBlocks_isPairCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.spaceOfLargeBlocks_largeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.spaceOfLargeBlocks_bonus_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.spaceOfLargeBlocks_oddLarge_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.checkSpaceMatrixColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.injOn_of_nodup_map' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_spaceOfLargeBlocks_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H19_4cap4_blocks' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLargeBlocks_H19_4cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H19_4cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H19_4disj4_blocks' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLargeBlocks_H19_4disj4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H19_4disj4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_H19_4cap4_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_H19_4disj4_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H19_4cap4_blockCols' depends on axioms: [propext]
+'ErdosFaberLovasz.H19_4cap4_mat' depends on axioms: [propext]
+'ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_H19_4cap4_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_H19_4cap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H19_4disj4_blockCols' depends on axioms: [propext]
+'ErdosFaberLovasz.H19_4disj4_mat' depends on axioms: [propext]
+'ErdosFaberLovasz.checkSpaceMatrixColoring_H19_4disj4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_H19_4disj4_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_H19_4disj4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.card_blockFinset : ∀ {n k : ℕ}, k ≤ n → (ErdosFaberLovasz.blockFinset n k).card = k
+@ErdosFaberLovasz.card_univ_sdiff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (s : Finset V),
+  (Finset.univ \ s).card = Fintype.card V - s.card
+ErdosFaberLovasz.Hnk : (n k : ℕ) → 2 ≤ k → k ≤ n → ErdosFaberLovasz.LinearHypergraph (Fin n)
+@ErdosFaberLovasz.hnk_isPairCovering : ∀ {n k : ℕ} (hk : 2 ≤ k) (hkn : k ≤ n),
+  (ErdosFaberLovasz.Hnk n k hk hkn).IsPairCovering
+ErdosFaberLovasz.block_notMem_hnkTwoEdges : ∀ (n k : ℕ),
+  ErdosFaberLovasz.blockFinset n k ∉ ErdosFaberLovasz.hnkTwoEdges n k
+@ErdosFaberLovasz.card_hnkTwoEdges : ∀ {n k : ℕ},
+  k ≤ n → (ErdosFaberLovasz.hnkTwoEdges n k).card = n.choose 2 - k.choose 2
+@ErdosFaberLovasz.hnk_largeEdges_of_ge_three : ∀ {n k : ℕ} (hk3 : 3 ≤ k) (hkn : k ≤ n),
+  (ErdosFaberLovasz.Hnk n k ⋯ hkn).largeEdges = {ErdosFaberLovasz.blockFinset n k}
+@ErdosFaberLovasz.hnk_oddLargeEdges_of_odd : ∀ {n k : ℕ} (hk3 : 3 ≤ k) (hkn : k ≤ n),
+  Odd k → (ErdosFaberLovasz.Hnk n k ⋯ hkn).oddLargeEdges = {ErdosFaberLovasz.blockFinset n k}
+@ErdosFaberLovasz.hnk_twoEdges_of_ge_three : ∀ {n k : ℕ} (hk3 : 3 ≤ k) (hkn : k ≤ n),
+  (ErdosFaberLovasz.Hnk n k ⋯ hkn).twoEdges = ErdosFaberLovasz.hnkTwoEdges n k
+ErdosFaberLovasz.two_mul_invZMod : ∀ (t : ℕ), 2 * (↑t + 1) = 1
+ErdosFaberLovasz.mateZMod : (t : ℕ) → ZMod (2 * t + 1) → Option (ZMod (2 * t + 1)) → Option (ZMod (2 * t + 1))
+ErdosFaberLovasz.mateZMod_involutive : ∀ (t : ℕ) (s : ZMod (2 * t + 1)) (u : Option (ZMod (2 * t + 1))),
+  ErdosFaberLovasz.mateZMod t s (ErdosFaberLovasz.mateZMod t s u) = u
+ErdosFaberLovasz.mateZMod_ne_self : ∀ (t : ℕ) (s : ZMod (2 * t + 1)) (u : Option (ZMod (2 * t + 1))),
+  ErdosFaberLovasz.mateZMod t s u ≠ u
+@ErdosFaberLovasz.existsUnique_mateZMod : ∀ {t : ℕ} {u v : Option (ZMod (2 * t + 1))},
+  u ≠ v → ∃! s, ErdosFaberLovasz.mateZMod t s u = v
+@ErdosFaberLovasz.exists_perfect_matching_factorization : ∀ {V : Type u_1} [inst : DecidableEq V] (W : Finset V),
+  2 ≤ W.card →
+    Even W.card →
+      ∃ F,
+        (∀ (i : Fin (W.card - 1)), F i ⊆ Finset.powersetCard 2 W) ∧
+          (∀ (i : Fin (W.card - 1)), (↑(F i)).PairwiseDisjoint id) ∧
+            (∀ (i : Fin (W.card - 1)), (F i).biUnion id = W) ∧
+              (∀ (i : Fin (W.card - 1)), (F i).card = W.card / 2) ∧
+                (∀ (i₁ i₂ : Fin (W.card - 1)), i₁ ≠ i₂ → Disjoint (F i₁) (F i₂)) ∧
+                  Finset.univ.biUnion F = Finset.powersetCard 2 W
+@ErdosFaberLovasz.exists_component_parts : ∀ {V : Type u_1} [inst : DecidableEq V] (W : Finset V)
+  {E_sub : Finset (Finset V)},
+  E_sub ⊆ Finset.powersetCard 2 W →
+    ∃ parts,
+      (↑parts).PairwiseDisjoint id ∧
+        parts.biUnion id = W ∧
+          (∀ P ∈ parts, P.Nonempty) ∧
+            (∀ e ∈ E_sub, ∃ P ∈ parts, e ⊆ P) ∧ ∀ P ∈ parts, P.card ≤ {e ∈ E_sub | e ⊆ P}.card + 1
+@ErdosFaberLovasz.kempe_two_matching_step : ∀ {V : Type u_1} [inst : DecidableEq V] (W : Finset V)
+  {A B : Finset (Finset V)},
+  A ⊆ Finset.powersetCard 2 W →
+    B ⊆ Finset.powersetCard 2 W →
+      Disjoint A B →
+        (↑A).PairwiseDisjoint id →
+          (↑B).PairwiseDisjoint id →
+            B.card + 2 ≤ A.card →
+              ∃ A' B',
+                A' ⊆ Finset.powersetCard 2 W ∧
+                  B' ⊆ Finset.powersetCard 2 W ∧
+                    Disjoint A' B' ∧
+                      A' ∪ B' = A ∪ B ∧
+                        (↑A').PairwiseDisjoint id ∧
+                          (↑B').PairwiseDisjoint id ∧ A'.card = A.card - 1 ∧ B'.card = B.card + 1
+@ErdosFaberLovasz.exists_equitable_matching_partition : ∀ {V : Type u_1} [inst : DecidableEq V] (W : Finset V)
+  {H₀ : Finset (Finset V)},
+  H₀ ⊆ Finset.powersetCard 2 W →
+    ∀ {q : ℕ},
+      0 < q →
+        ∀ (N₀ : Fin q → Finset (Finset V)),
+          (∀ (c : Fin q), (↑(N₀ c)).PairwiseDisjoint id) →
+            (∀ (c₁ c₂ : Fin q), c₁ ≠ c₂ → Disjoint (N₀ c₁) (N₀ c₂)) →
+              Finset.univ.biUnion N₀ = H₀ →
+                ∃ N,
+                  (∀ (c : Fin q), N c ⊆ H₀) ∧
+                    (∀ (c : Fin q), (↑(N c)).PairwiseDisjoint id) ∧
+                      (∀ (c₁ c₂ : Fin q), c₁ ≠ c₂ → Disjoint (N c₁) (N c₂)) ∧
+                        Finset.univ.biUnion N = H₀ ∧
+                          (∀ (c₁ c₂ : Fin q), (N c₁).card ≤ (N c₂).card + 1) ∧ ∀ (c : Fin q), H₀.card / q ≤ (N c).card
+@ErdosFaberLovasz.birkhoff_von_neumann_nat : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (k : ℕ)
+  (M : α → α → ℕ),
+  (∀ (x : α), ∑ y, M x y = k) →
+    (∀ (y : α), ∑ x, M x y = k) →
+      ∃ f, (∀ (c : Fin k), Function.Bijective (f c)) ∧ ∀ (x y : α), {c | f c x = y}.card = M x y
+@ErdosFaberLovasz.konig_bipartite_edge_coloring : ∀ {L : Type u_1} {R : Type u_2} [inst : Fintype L] [DecidableEq L]
+  [inst_2 : Fintype R] [DecidableEq R] (rel : L → R → Bool) {k : ℕ},
+  0 < k →
+    (∀ (u : L), {v | rel u v = true}.card ≤ k) →
+      (∀ (v : R), {u | rel u v = true}.card ≤ k) →
+        ∃ ψ,
+          (∀ (u : L) (v₁ v₂ : R), v₁ ≠ v₂ → rel u v₁ = true → rel u v₂ = true → ψ u v₁ ≠ ψ u v₂) ∧
+            ∀ (v : R) (u₁ u₂ : L), u₁ ≠ u₂ → rel u₁ v = true → rel u₂ v = true → ψ u₁ v ≠ ψ u₂ v
+@ErdosFaberLovasz.chiPrime_Hnk_self : ∀ {n : ℕ} (hn : 2 ≤ n),
+  ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n n hn ⋯) = 1
+@ErdosFaberLovasz.hnk_pred_le_chiPrime : ∀ {n k : ℕ} (hk : 2 ≤ k) (hkn : k < n),
+  n - 1 ≤ ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n k hk ⋯)
+@ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_sub : ∀ {n k : ℕ} (hk : 2 ≤ k) (hkn : k < n),
+  Odd (n - k) → ¬ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.Hnk n k hk ⋯) (n - 1)
+@ErdosFaberLovasz.edgeColorable_hnk_pred_of_even_sub : ∀ {n k : ℕ},
+  3 ≤ n →
+    ∀ (hk : 2 ≤ k) (hkn : k < n),
+      Even (n - k) →
+        Even k ∨ n ≤ k * (k - 2) + 2 → ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.Hnk n k hk ⋯) (n - 1)
+@ErdosFaberLovasz.edgeColorable_hnk_n : ∀ {n k : ℕ},
+  3 ≤ n → ∀ (hk : 2 ≤ k) (hkn : k ≤ n), ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.Hnk n k hk hkn) n
+@ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_gt_quad : ∀ {n k : ℕ},
+  Odd n →
+    Odd k →
+      ∀ (hk3 : 3 ≤ k) (hkn : k ≤ n),
+        k * (k - 2) + 3 ≤ n → ¬ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.Hnk n k ⋯ hkn) (n - 1)
+@ErdosFaberLovasz.chiPrime_Hnk : ∀ {n k : ℕ},
+  3 ≤ n →
+    ∀ (hk : 2 ≤ k) (hkn : k ≤ n),
+      ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n k hk hkn) =
+        if k = n then 1 else if Odd (n - k) ∨ Odd n ∧ Odd k ∧ k * (k - 2) + 3 ≤ n then n else n - 1
+ErdosFaberLovasz.chiPrime_Hnk_11_5 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 11 5 ErdosFaberLovasz.chiPrime_Hnk_11_5._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_11_5._proof_2) =
+  10
+ErdosFaberLovasz.chiPrime_Hnk_13_5 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 13 5 ErdosFaberLovasz.chiPrime_Hnk_11_5._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_13_5._proof_1) =
+  12
+ErdosFaberLovasz.chiPrime_Hnk_15_5 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 15 5 ErdosFaberLovasz.chiPrime_Hnk_11_5._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_15_5._proof_1) =
+  14
+ErdosFaberLovasz.chiPrime_Hnk_17_5 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 17 5 ErdosFaberLovasz.chiPrime_Hnk_11_5._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_17_5._proof_1) =
+  16
+ErdosFaberLovasz.chiPrime_Hnk_19_5 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 19 5 ErdosFaberLovasz.chiPrime_Hnk_11_5._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_19_5._proof_1) =
+  19
+'ErdosFaberLovasz.card_blockFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_univ_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.Hnk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk_isPairCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.block_notMem_hnkTwoEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_hnkTwoEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk_largeEdges_of_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk_oddLargeEdges_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk_twoEdges_of_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.two_mul_invZMod' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.mateZMod' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.mateZMod_involutive' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.mateZMod_ne_self' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.existsUnique_mateZMod' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.exists_perfect_matching_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_component_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.kempe_two_matching_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_equitable_matching_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.birkhoff_von_neumann_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.konig_bipartite_edge_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk_pred_le_chiPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_hnk_pred_of_even_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_hnk_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_hnk_of_odd_gt_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_13_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_15_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_17_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_19_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.card_compl_finset : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (e : Finset V),
+  (Finset.univ \ e).card = Fintype.card V - e.card
+@ErdosFaberLovasz.intersecting_edges_through_vertex_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e : Finset V},
+  e ∈ H.edges →
+    ∀ {S : Finset (Finset V)},
+      S ⊆ H.edges.erase e →
+        ∀ {k : ℕ},
+          2 ≤ k → (∀ f ∈ S, k ≤ f.card) → ∀ {x : V}, x ∈ e → {f ∈ S | x ∈ f}.card ≤ (Fintype.card V - e.card) / (k - 1)
+@ErdosFaberLovasz.intersecting_edges_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e : Finset V},
+  e ∈ H.edges →
+    ∀ {S : Finset (Finset V)},
+      S ⊆ H.edges.erase e →
+        ∀ {k : ℕ},
+          2 ≤ k →
+            (∀ f ∈ S, k ≤ f.card) → {f ∈ S | (e ∩ f).Nonempty}.card ≤ e.card * ((Fintype.card V - e.card) / (k - 1))
+@ErdosFaberLovasz.lineDegree_le_of_minRank : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {k : ℕ},
+  2 ≤ k →
+    (∀ f ∈ H.edges, k ≤ f.card) →
+      ∀ {e : Finset V}, e ∈ H.edges → H.lineDegree e ≤ e.card * ((Fintype.card V - e.card) / (k - 1))
+@ErdosFaberLovasz.intersecting_edges_le_choose_compl_div_three : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {e : Finset V},
+  e ∈ H.edges →
+    ∀ {S : Finset (Finset V)},
+      S ⊆ H.edges.erase e →
+        (∀ f ∈ S, 4 ≤ f.card) → {f ∈ S | (e ∩ f).Nonempty}.card ≤ (Fintype.card V - e.card).choose 2 / 3
+@ErdosFaberLovasz.ListEdgeColorable.edgeColorable : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {k : ℕ},
+  ErdosFaberLovasz.ListEdgeColorable H k → ErdosFaberLovasz.EdgeColorable H k
+@ErdosFaberLovasz.listEdgeColorable_of_backward_lt : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {c : ℕ},
+  (∀ e ∈ H.edges, e.card * ((Fintype.card V - e.card) / (e.card - 1)) < c) → ErdosFaberLovasz.ListEdgeColorable H c
+@ErdosFaberLovasz.minRankFour_backDegree_lt_n : ∀ {n m : ℕ},
+  1 ≤ n → n ≤ 18 → n ≠ 16 → 4 ≤ m → m ≤ n → m * ((n - m) / (m - 1)) < n
+@ErdosFaberLovasz.minRankFour_listEdgeColorable : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 18 → n ≠ 16 → (∀ e ∈ H.edges, 4 ≤ e.card) → ErdosFaberLovasz.ListEdgeColorable H n
+@ErdosFaberLovasz.minRankFour_degeneracy_colorable : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 18 → n ≠ 16 → (∀ e ∈ H.edges, 4 ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.pairwiseDisjoint_of_card_biUnion_eq_sum : ∀ {α : Type u_1} [inst : DecidableEq α]
+  {T : Finset (Finset α)}, (T.biUnion id).card = ∑ f ∈ T, f.card → (↑T).PairwiseDisjoint id
+@ErdosFaberLovasz.minRankFour_colorable_16 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 16 → (∀ e ∈ H.edges, 4 ≤ e.card) → ErdosFaberLovasz.EdgeColorable H 16
+@ErdosFaberLovasz.minRankFour_colorable_le_18 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 18 → (∀ e ∈ H.edges, 4 ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.minRankFour_chiPrime_le_18 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 18 → (∀ e ∈ H.edges, 4 ≤ e.card) → ErdosFaberLovasz.chiPrime H ≤ n
+'ErdosFaberLovasz.card_compl_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.intersecting_edges_through_vertex_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.intersecting_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.lineDegree_le_of_minRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.intersecting_edges_le_choose_compl_div_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.ListEdgeColorable.edgeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.listEdgeColorable_of_backward_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankFour_backDegree_lt_n' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.minRankFour_listEdgeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankFour_degeneracy_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.pairwiseDisjoint_of_card_biUnion_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankFour_colorable_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankFour_colorable_le_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankFour_chiPrime_le_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.threeUniform_lineDegree_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  (∀ f ∈ H.edges, f.card = 3) → ∀ {e : Finset V}, e ∈ H.edges → H.lineDegree e ≤ 3 * ((Fintype.card V - 3) / 2)
+@ErdosFaberLovasz.threeUniform_colorable_small_greedy : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n →
+    1 ≤ n ∧ n ≤ 8 ∨ n = 10 →
+      (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.ListEdgeColorable H n ∧ ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.IsFanoSubplane.covers_pairs : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {U : Finset V} {F : Finset (Finset V)},
+  ErdosFaberLovasz.IsFanoSubplane H U F → ∀ x ∈ U, ∀ y ∈ U, x ≠ y → ∃ ℓ ∈ F, x ∈ ℓ ∧ y ∈ ℓ
+@ErdosFaberLovasz.IsFanoSubplane.outside_inter_le_one : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {U : Finset V} {F : Finset (Finset V)},
+  ErdosFaberLovasz.IsFanoSubplane H U F → ∀ {e : Finset V}, e ∈ H.edges \ F → (e ∩ U).card ≤ 1
+@ErdosFaberLovasz.IsFanoSubplane.vertex_degree_three : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {H : ErdosFaberLovasz.LinearHypergraph V} {U : Finset V} {F : Finset (Finset V)},
+  ErdosFaberLovasz.IsFanoSubplane H U F → ∀ {u : V}, u ∈ U → {ℓ ∈ F | u ∈ ℓ}.card = 3
+@ErdosFaberLovasz.threeUniform_clique_le_max_seven : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  (∀ e ∈ H.edges, e.card = 3) →
+    ∀ {C : Finset (Finset V)},
+      C ⊆ H.edges → (∀ A ∈ C, ∀ B ∈ C, A ≠ B → (A ∩ B).Nonempty) → C.card ≤ max 7 ((Fintype.card V - 1) / 2)
+@ErdosFaberLovasz.threeUniform_seven_clique_isFanoSubplane : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V ≤ 14 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {C : Finset (Finset V)},
+        C ⊆ H.edges →
+          C.card = 7 → (∀ A ∈ C, ∀ B ∈ C, A ≠ B → (A ∩ B).Nonempty) → ErdosFaberLovasz.IsFanoSubplane H (C.biUnion id) C
+@ErdosFaberLovasz.exists_fano_triple_lineDegree_le_12 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F : Finset (Finset V)}, ErdosFaberLovasz.IsFanoSubplane H U F → ∃ ℓ ∈ F, H.lineDegree ℓ ≤ 12
+@ErdosFaberLovasz.exists_fano_triple_degree_le_9_of_outside_minDeg_13 : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F S : Finset (Finset V)},
+        ErdosFaberLovasz.IsFanoSubplane H U F →
+          S ⊆ H.edges →
+            (S \ F).Nonempty →
+              (∀ e ∈ S \ F, 13 ≤ {f ∈ S.erase e | (e ∩ f).Nonempty}.card) →
+                ∃ ℓ ∈ F ∩ S, {f ∈ S.erase ℓ | (ℓ ∩ f).Nonempty}.card ≤ 9
+@ErdosFaberLovasz.fano_subplane_degree_obstruction_n13 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F : Finset (Finset V)},
+        ErdosFaberLovasz.IsFanoSubplane H U F →
+          ∀ {S : Finset (Finset V)},
+            S ⊆ H.edges → S.Nonempty → (∀ e ∈ S, 13 ≤ {f ∈ S.erase e | (e ∩ f).Nonempty}.card) → False
+@ErdosFaberLovasz.no_seven_clique_in_minDeg_13_n13 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {S : Finset (Finset V)},
+        S ⊆ H.edges →
+          S.Nonempty →
+            (∀ e ∈ S, 13 ≤ {f ∈ S.erase e | (e ∩ f).Nonempty}.card) →
+              ∀ {C : Finset (Finset V)}, C ⊆ H.edges → (∀ A ∈ C, ∀ B ∈ C, A ≠ B → (A ∩ B).Nonempty) → C.card ≤ 6
+@ErdosFaberLovasz.kn_minus_k3_overfull : ∀ {n : ℕ}, Odd n → 9 ≤ n → (n - 1) * (n / 2) < n.choose 2 - 3
+@ErdosFaberLovasz.twoUniform_edgeColorable_card_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : ErdosFaberLovasz.LinearHypergraph V),
+  (∀ e ∈ G.edges, e.card = 2) → ∀ {k : ℕ}, ErdosFaberLovasz.EdgeColorable G k → G.edges.card ≤ k * (Fintype.card V / 2)
+@ErdosFaberLovasz.not_edgeColorable_hnk3_twoEdgeShadow_pred : ∀ {n : ℕ},
+  Odd n → ∀ (hn9 : 9 ≤ n), ¬ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.Hnk n 3 ⋯ ⋯).twoEdgeShadow (n - 1)
+@ErdosFaberLovasz.chiPrime_hnk3_twoEdgeShadow_eq_n : ∀ {n : ℕ},
+  Odd n → ∀ (hn9 : 9 ≤ n), ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n 3 ⋯ ⋯).twoEdgeShadow = n
+@ErdosFaberLovasz.chiPrime_add_le_of_paletteDisjoint : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {k : ℕ} {c : ↥H.edges → Fin k},
+  ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H k c →
+    ErdosFaberLovasz.chiPrime H.largeSubhypergraph + ErdosFaberLovasz.chiPrime H.twoEdgeShadow ≤ k
+@ErdosFaberLovasz.two_stage_palette_disjoint_obstruction : ∀ {n : ℕ},
+  Odd n →
+    ∀ (hn9 : 9 ≤ n),
+      ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n 3 ⋯ ⋯).largeSubhypergraph +
+            ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n 3 ⋯ ⋯).twoEdgeShadow =
+          n + 1 ∧
+        (∀ {k : ℕ} (c : ↥(ErdosFaberLovasz.Hnk n 3 ⋯ ⋯).edges → Fin k),
+            ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring (ErdosFaberLovasz.Hnk n 3 ⋯ ⋯) k c → n + 1 ≤ k) ∧
+          ¬∃ c, ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring (ErdosFaberLovasz.Hnk n 3 ⋯ ⋯) n c
+ErdosFaberLovasz.hnk73_blocks : List (List (Fin 7))
+ErdosFaberLovasz.checkLargeBlocks_hnk73 : ErdosFaberLovasz.checkLargeBlocks ErdosFaberLovasz.hnk73_blocks = true
+ErdosFaberLovasz.hnk73_blockCols : List (Fin 7)
+ErdosFaberLovasz.hnk73_mat : List (List (Fin 7))
+ErdosFaberLovasz.hnk73_twoRaw : List (List (Fin 7))
+ErdosFaberLovasz.hnk73_twoCols : List (Fin 6)
+ErdosFaberLovasz.checkLinearList_hnk73_twoRaw : ErdosFaberLovasz.checkLinearList ErdosFaberLovasz.hnk73_twoRaw = true
+ErdosFaberLovasz.checkColoringList_hnk73_two : ErdosFaberLovasz.checkColoringList ErdosFaberLovasz.hnk73_twoRaw
+    ErdosFaberLovasz.hnk73_twoCols =
+  true
+ErdosFaberLovasz.chiPrime_hnk73_twoEdgeShadow_eq_6 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 7 3 ErdosFaberLovasz.chiPrime_hnk73_twoEdgeShadow_eq_6._proof_1
+        ErdosFaberLovasz.chiPrime_hnk73_twoEdgeShadow_eq_6._proof_2).twoEdgeShadow =
+  6
+'ErdosFaberLovasz.threeUniform_lineDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_small_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsFanoSubplane.covers_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsFanoSubplane.outside_inter_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsFanoSubplane.vertex_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_clique_le_max_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_seven_clique_isFanoSubplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_fano_triple_lineDegree_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_fano_triple_degree_le_9_of_outside_minDeg_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.fano_subplane_degree_obstruction_n13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.no_seven_clique_in_minDeg_13_n13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.kn_minus_k3_overfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.twoUniform_edgeColorable_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_hnk3_twoEdgeShadow_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_hnk3_twoEdgeShadow_eq_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_add_le_of_paletteDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.two_stage_palette_disjoint_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk73_blocks' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLargeBlocks_hnk73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.hnk73_blockCols' depends on axioms: [propext]
+'ErdosFaberLovasz.hnk73_mat' depends on axioms: [propext]
+'ErdosFaberLovasz.hnk73_twoRaw' depends on axioms: [propext]
+'ErdosFaberLovasz.hnk73_twoCols' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLinearList_hnk73_twoRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.checkColoringList_hnk73_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_hnk73_twoEdgeShadow_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.minRankR_backDegree_lt_of_lt_sq : ∀ {n m : ℕ}, 1 ≤ n → 2 ≤ m → n < m * m → m * ((n - m) / (m - 1)) < n
+@ErdosFaberLovasz.minRankR_backDegree_lt_of_le_window : ∀ {r n m : ℕ},
+  3 ≤ r → 1 ≤ n → n ≤ r * r + r - 2 → n ≠ r * r → r ≤ m → m * ((n - m) / (m - 1)) < n
+@ErdosFaberLovasz.minRankR_backDegree_wall : ∀ {r : ℕ}, 2 ≤ r → r * ((r * r + r - 1 - r) / (r - 1)) = r * r + r
+@ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r n : ℕ},
+  3 ≤ r →
+    Fintype.card V = n →
+      1 ≤ n → n ≤ r * r + r - 2 → n ≠ r * r → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.ListEdgeColorable H n
+@ErdosFaberLovasz.minRankR_degeneracy_colorable_of_ne_sq : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r n : ℕ},
+  3 ≤ r →
+    Fintype.card V = n →
+      1 ≤ n → n ≤ r * r + r - 2 → n ≠ r * r → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.intersecting_edges_compl_deg_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {e : Finset V},
+  e ∈ H.edges →
+    ∀ {S : Finset (Finset V)},
+      S ⊆ H.edges.erase e →
+        ∀ {r : ℕ},
+          3 ≤ r →
+            (∀ f ∈ S, r ≤ f.card) →
+              ∀ {v : V},
+                v ∈ Finset.univ \ e →
+                  {f ∈ {f ∈ S | (e ∩ f).Nonempty} | v ∈ f}.card * (r - 2) ≤ Fintype.card V - e.card - 1
+@ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ},
+  3 ≤ r →
+    Fintype.card V = r * r →
+      ∀ {e : Finset V},
+        e ∈ H.edges →
+          r + 1 ≤ e.card →
+            ∀ {S : Finset (Finset V)},
+              S ⊆ H.edges.erase e → (∀ f ∈ S, r ≤ f.card) → {f ∈ S | (e ∩ f).Nonempty}.card < r * r
+@ErdosFaberLovasz.affinePlane_vertex_degree : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ},
+  2 ≤ r →
+    Fintype.card V = r * r →
+      H.IsPairCovering → (∀ e ∈ H.edges, e.card = r) → ∀ (v : V), {e ∈ H.edges | v ∈ e}.card = r + 1
+@ErdosFaberLovasz.affinePlane_card_edges : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ},
+  2 ≤ r → Fintype.card V = r * r → H.IsPairCovering → (∀ e ∈ H.edges, e.card = r) → H.edges.card = r * (r + 1)
+@ErdosFaberLovasz.affinePlane_edgeColorable_succ : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ},
+  2 ≤ r →
+    Fintype.card V = r * r → H.IsPairCovering → (∀ e ∈ H.edges, e.card = r) → ErdosFaberLovasz.EdgeColorable H (r + 1)
+@ErdosFaberLovasz.affinePlane_chiPrime : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ},
+  2 ≤ r → Fintype.card V = r * r → H.IsPairCovering → (∀ e ∈ H.edges, e.card = r) → ErdosFaberLovasz.chiPrime H = r + 1
+@ErdosFaberLovasz.minRankR_colorable_sq : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ},
+  3 ≤ r → Fintype.card V = r * r → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.EdgeColorable H (r * r)
+@ErdosFaberLovasz.minRankR_colorable_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r n : ℕ},
+  3 ≤ r →
+    Fintype.card V = n → 1 ≤ n → n ≤ r * r + r - 2 → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.minRankR_chiPrime_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {r n : ℕ},
+  3 ≤ r → Fintype.card V = n → 1 ≤ n → n ≤ r * r + r - 2 → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.chiPrime H ≤ n
+@ErdosFaberLovasz.threeUniform_colorable_9 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 9 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H 9
+@ErdosFaberLovasz.threeUniform_colorable_le_10 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 10 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.threeUniform_chiPrime_le_10 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 10 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.chiPrime H ≤ n
+@ErdosFaberLovasz.minRankThree_colorable_le_10 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 10 → (∀ e ∈ H.edges, 3 ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.minRankFive_colorable_le_28 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 28 → (∀ e ∈ H.edges, 5 ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.threeUniform_card_edges_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), (∀ e ∈ H.edges, e.card = 3) → 3 * H.edges.card ≤ (Fintype.card V).choose 2
+@ErdosFaberLovasz.threeUniform_isPairCovering_iff_card_edges : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V),
+  (∀ e ∈ H.edges, e.card = 3) → (H.IsPairCovering ↔ 3 * H.edges.card = (Fintype.card V).choose 2)
+@ErdosFaberLovasz.exists_bipartition_half_lineDegree : ∀ {V : Type u_1} [inst : DecidableEq V] {S : Finset (Finset V)},
+  ∃ S₁ ⊆ S,
+    (∀ e ∈ S₁, {f ∈ S₁.erase e | (e ∩ f).Nonempty}.card ≤ {f ∈ S.erase e | (e ∩ f).Nonempty}.card / 2) ∧
+      ∀ e ∈ S \ S₁, {f ∈ (S \ S₁).erase e | (e ∩ f).Nonempty}.card ≤ {f ∈ S.erase e | (e ∩ f).Nonempty}.card / 2
+@ErdosFaberLovasz.threeUniform_bipartition_deg_le_7_n14 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V ≤ 14 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∃ S₁,
+        ∃ (hS1 : S₁ ⊆ H.edges),
+          (∀ e ∈ S₁, (H.restrict S₁ hS1).lineDegree e ≤ 7) ∧
+            ∀ e ∈ H.edges \ S₁, (H.restrict (H.edges \ S₁) ⋯).lineDegree e ≤ 7
+@ErdosFaberLovasz.edgeColorable_add_of_bipartition : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S₁ : Finset (Finset V)} (hS1 : S₁ ⊆ H.edges) {k₁ k₂ : ℕ},
+  ErdosFaberLovasz.EdgeColorable (H.restrict S₁ hS1) k₁ →
+    ErdosFaberLovasz.EdgeColorable (H.restrict (H.edges \ S₁) ⋯) k₂ → ErdosFaberLovasz.EdgeColorable H (k₁ + k₂)
+@ErdosFaberLovasz.listEdgeColorable_of_lineDegree_lt : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {c : ℕ},
+  (∀ e ∈ H.edges, H.lineDegree e < c) → ErdosFaberLovasz.ListEdgeColorable H c
+@ErdosFaberLovasz.threeUniform_colorable_16_n14 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V ≤ 14 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H 16
+@ErdosFaberLovasz.threeUniform_colorable_14_of_lineDegree_le_13 : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V), (∀ e ∈ H.edges, H.lineDegree e ≤ 13) → ErdosFaberLovasz.EdgeColorable H 14
+@ErdosFaberLovasz.no_critical_hypergraph_on_succ : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {t : ℕ},
+  1 ≤ t →
+    S.card = t + 1 →
+      (∀ e ∈ S, ErdosFaberLovasz.EdgeColorable (H.restrict (S.erase e) ⋯) (t - 1)) →
+        ErdosFaberLovasz.EdgeColorable (H.restrict S hS) (t - 1)
+@ErdosFaberLovasz.fano_sum_lineDegree_le : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  (∀ e ∈ H.edges, e.card = 3) →
+    ∀ {U : Finset V} {F : Finset (Finset V)},
+      ErdosFaberLovasz.IsFanoSubplane H U F →
+        ∑ ℓ ∈ F, H.lineDegree ℓ + 9 * {e ∈ H.edges \ F | e ⊆ Finset.univ \ U}.card ≤
+          42 + 3 * (Fintype.card V - 7).choose 2
+@ErdosFaberLovasz.exists_fano_triple_lineDegree_le_8_n11 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 11 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F : Finset (Finset V)}, ErdosFaberLovasz.IsFanoSubplane H U F → ∃ ℓ ∈ F, H.lineDegree ℓ ≤ 8
+@ErdosFaberLovasz.exists_fano_triple_lineDegree_le_10_n12 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 12 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F : Finset (Finset V)}, ErdosFaberLovasz.IsFanoSubplane H U F → ∃ ℓ ∈ F, H.lineDegree ℓ ≤ 10
+@ErdosFaberLovasz.exists_fano_triple_lineDegree_le_13_n14_of_pureW : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 14 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F : Finset (Finset V)},
+        ErdosFaberLovasz.IsFanoSubplane H U F →
+          ∀ {e₀ : Finset V}, e₀ ∈ H.edges → e₀ ⊆ Finset.univ \ U → ∃ ℓ ∈ F, H.lineDegree ℓ ≤ 13
+@ErdosFaberLovasz.fano_pureW_lineDegree_le_12_n14 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 14 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      ∀ {U : Finset V} {F : Finset (Finset V)},
+        ErdosFaberLovasz.IsFanoSubplane H U F →
+          ∀ {e : Finset V}, e ∈ H.edges → e ⊆ Finset.univ \ U → H.lineDegree e ≤ 12
+@ErdosFaberLovasz.chiPrime_Hnk_odd_gap_all : ∀ {n k : ℕ},
+  Odd n →
+    Odd k →
+      ∀ (hk3 : 3 ≤ k) (hkn : k < n),
+        n ≤ k * (k - 2) + 2 → ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n k ⋯ ⋯) = n - 1
+@ErdosFaberLovasz.k_lt_quad_add_two : ∀ {k : ℕ}, 3 ≤ k → k < k * (k - 2) + 2
+@ErdosFaberLovasz.chiPrime_Hnk_odd_gap_max : ∀ {k : ℕ},
+  Odd k → ∀ (hk3 : 3 ≤ k), ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk (k * (k - 2) + 2) k ⋯ ⋯) = k * (k - 2) + 1
+@ErdosFaberLovasz.chiPrime_Hnk_odd_jump_min : ∀ {k : ℕ},
+  Odd k → ∀ (hk3 : 3 ≤ k), ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk (k * (k - 2) + 4) k ⋯ ⋯) = k * (k - 2) + 4
+@ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three : ∀ {k : ℕ},
+  Odd k →
+    ∀ (hk3 : 3 ≤ k),
+      ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk (k * (k - 2) + 4) k ⋯ ⋯) -
+          ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk (k * (k - 2) + 2) k ⋯ ⋯) =
+        3
+@ErdosFaberLovasz.kps_odd_gap_card : ∀ {k : ℕ},
+  Odd k → 3 ≤ k → (Finset.filter Odd (Finset.Icc (2 * k + 1) (k * (k - 2) + 2))).card = (k - 3) * (k - 1) / 2
+ErdosFaberLovasz.chiPrime_Hnk_37_7 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 37 7 ErdosFaberLovasz.chiPrime_Hnk_37_7._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_37_7._proof_2) =
+  36
+ErdosFaberLovasz.chiPrime_Hnk_39_7 : ErdosFaberLovasz.chiPrime
+    (ErdosFaberLovasz.Hnk 39 7 ErdosFaberLovasz.chiPrime_Hnk_37_7._proof_1
+      ErdosFaberLovasz.chiPrime_Hnk_39_7._proof_1) =
+  39
+@ErdosFaberLovasz.LinearHypergraph.evenLargeEdges : {V : Type u_1} →
+  [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)
+@ErdosFaberLovasz.odd_block_dominates_kps18_by_even_count : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 + H.evenLargeEdges.card =
+    ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2
+ErdosFaberLovasz.disjoint4Blocks : (m n : ℕ) → 4 * m ≤ n → Finset (Finset (Fin n))
+@ErdosFaberLovasz.disjoint4Blocks_card_mem : ∀ {m n : ℕ} (h4m : 4 * m ≤ n) {e : Finset (Fin n)},
+  e ∈ ErdosFaberLovasz.disjoint4Blocks m n h4m → e.card = 4
+@ErdosFaberLovasz.disjoint4Blocks_pairwise_disjoint : ∀ {m n : ℕ} (h4m : 4 * m ≤ n) {e f : Finset (Fin n)},
+  e ∈ ErdosFaberLovasz.disjoint4Blocks m n h4m → f ∈ ErdosFaberLovasz.disjoint4Blocks m n h4m → e ≠ f → (e ∩ f).card ≤ 1
+@ErdosFaberLovasz.card_disjoint4Blocks : ∀ {m n : ℕ} (h4m : 4 * m ≤ n),
+  (ErdosFaberLovasz.disjoint4Blocks m n h4m).card = m
+ErdosFaberLovasz.disjoint4BlocksSpace : (m n : ℕ) → 4 * m ≤ n → ErdosFaberLovasz.LinearHypergraph (Fin n)
+@ErdosFaberLovasz.disjoint4BlocksSpace_thm2B_vs_kps18 : ∀ {m n : ℕ},
+  2 ≤ m →
+    Odd n →
+      ∀ (hlo : 8 * m + 2 ≤ n),
+        n ≤ 9 * m + 1 →
+          have H := ErdosFaberLovasz.disjoint4BlocksSpace m n ⋯;
+          ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 = 8 * m + 2 ∧
+            ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 = 9 * m + 2 ∧
+              n < ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 ∧
+                ¬ErdosFaberLovasz.EdgeColorable H (n - 1) ∧ n ≤ ErdosFaberLovasz.chiPrime H
+@ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin : ∀ {m : ℕ} (hm2 : 2 ≤ m),
+  let n := 8 * m + 3;
+  have H := ErdosFaberLovasz.disjoint4BlocksSpace m n ⋯;
+  n ≤ ErdosFaberLovasz.chiPrime H ∧ ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 - n = m - 1
+@ErdosFaberLovasz.k_le_of_overfull_bound : ∀ {n k : ℕ}, 3 ≤ k → k * (k - 1) + 2 ≤ n → k ≤ n
+@ErdosFaberLovasz.kn_minus_kk_overfull : ∀ {n k : ℕ},
+  Odd n → 3 ≤ k → k * (k - 1) + 2 ≤ n → (n - 1) * (n / 2) < n.choose 2 - k.choose 2
+@ErdosFaberLovasz.not_edgeColorable_hnk_twoEdgeShadow_pred : ∀ {n k : ℕ},
+  Odd n →
+    ∀ (hk3 : 3 ≤ k) (hbound : k * (k - 1) + 2 ≤ n),
+      ¬ErdosFaberLovasz.EdgeColorable (ErdosFaberLovasz.Hnk n k ⋯ ⋯).twoEdgeShadow (n - 1)
+@ErdosFaberLovasz.chiPrime_hnk_twoEdgeShadow_eq_n : ∀ {n k : ℕ},
+  Odd n →
+    ∀ (hk3 : 3 ≤ k) (hbound : k * (k - 1) + 2 ≤ n),
+      ErdosFaberLovasz.chiPrime (ErdosFaberLovasz.Hnk n k ⋯ ⋯).twoEdgeShadow = n
+@ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general : ∀ {n k : ℕ},
+  Odd n →
+    ∀ (hk3 : 3 ≤ k) (hbound : k * (k - 1) + 2 ≤ n),
+      have H := ErdosFaberLovasz.Hnk n k ⋯ ⋯;
+      ErdosFaberLovasz.chiPrime H.largeSubhypergraph + ErdosFaberLovasz.chiPrime H.twoEdgeShadow = n + 1 ∧
+        (∀ {c : ℕ} (col : ↥H.edges → Fin c), ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H c col → n + 1 ≤ c) ∧
+          ¬∃ col, ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H n col
+'ErdosFaberLovasz.minRankR_backDegree_lt_of_lt_sq' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.minRankR_backDegree_lt_of_le_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankR_backDegree_wall' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankR_degeneracy_colorable_of_ne_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.intersecting_edges_compl_deg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.affinePlane_vertex_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.affinePlane_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.affinePlane_edgeColorable_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.affinePlane_chiPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankR_colorable_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankR_colorable_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankR_chiPrime_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_chiPrime_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankThree_colorable_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.minRankFive_colorable_le_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_card_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_isPairCovering_iff_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_bipartition_half_lineDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_bipartition_deg_le_7_n14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_add_of_bipartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.listEdgeColorable_of_lineDegree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_16_n14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_14_of_lineDegree_le_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.no_critical_hypergraph_on_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fano_sum_lineDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_fano_triple_lineDegree_le_8_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_fano_triple_lineDegree_le_10_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_fano_triple_lineDegree_le_13_n14_of_pureW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.fano_pureW_lineDegree_le_12_n14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_odd_gap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.k_lt_quad_add_two' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_odd_gap_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_odd_jump_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.kps_odd_gap_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_37_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_39_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.LinearHypergraph.evenLargeEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.odd_block_dominates_kps18_by_even_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4Blocks_card_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4Blocks_pairwise_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.card_disjoint4Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4BlocksSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4BlocksSpace_thm2B_vs_kps18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.k_le_of_overfull_bound' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.kn_minus_kk_overfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.not_edgeColorable_hnk_twoEdgeShadow_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_hnk_twoEdgeShadow_eq_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ErdosFaberLovasz.ColorableOn : {V : Type u_1} → SimpleGraph V → Finset V → ℕ → Prop
+@ErdosFaberLovasz.degOn : {V : Type u_1} → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → V → ℕ
+@ErdosFaberLovasz.ReachableOn : {V : Type u_1} → SimpleGraph V → Finset V → V → V → Prop
+@ErdosFaberLovasz.ConnectedOn : {V : Type u_1} → SimpleGraph V → Finset V → Prop
+@ErdosFaberLovasz.reachableOn_symm : ∀ {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} {S : Finset V} {u v : V},
+  ErdosFaberLovasz.ReachableOn G S u v → ErdosFaberLovasz.ReachableOn G S v u
+@ErdosFaberLovasz.reachableOn_mono : ∀ {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} {S T : Finset V},
+  S ⊆ T → ∀ {u v : V}, ErdosFaberLovasz.ReachableOn G S u v → ErdosFaberLovasz.ReachableOn G T u v
+@ErdosFaberLovasz.connectedOn_iff_no_cut : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {S : Finset V},
+  S.Nonempty →
+    (ErdosFaberLovasz.ConnectedOn G S ↔ ∀ A ⊆ S, A.Nonempty → (S \ A).Nonempty → ∃ a ∈ A, ∃ b ∈ S \ A, G.Adj a b)
+@ErdosFaberLovasz.colorableOn_mono : ∀ {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} {S T : Finset V} {k : ℕ},
+  S ⊆ T → ErdosFaberLovasz.ColorableOn G T k → ErdosFaberLovasz.ColorableOn G S k
+@ErdosFaberLovasz.colorableOn_empty : ∀ {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) {k : ℕ},
+  0 < k → ErdosFaberLovasz.ColorableOn G ∅ k
+@ErdosFaberLovasz.colorableOn_insert_of_deg_lt : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] {S : Finset V} {v : V} {k : ℕ},
+  ErdosFaberLovasz.ColorableOn G (S.erase v) k → ErdosFaberLovasz.degOn G S v < k → ErdosFaberLovasz.ColorableOn G S k
+@ErdosFaberLovasz.colorableOn_union_of_cut_vertex : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {A B : Finset V} {x : V} {k : ℕ},
+  x ∉ A →
+    x ∉ B →
+      Disjoint A B →
+        (∀ a ∈ A, ∀ b ∈ B, ¬G.Adj a b) →
+          ErdosFaberLovasz.ColorableOn G (insert x A) k →
+            ErdosFaberLovasz.ColorableOn G (insert x B) k → ErdosFaberLovasz.ColorableOn G (insert x (A ∪ B)) k
+@ErdosFaberLovasz.colorableOn_of_lovasz_triple : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] {S : Finset V} {Δ : ℕ},
+  1 ≤ Δ →
+    (∀ w ∈ S, ErdosFaberLovasz.degOn G S w ≤ Δ) →
+      ∀ {x u v : V},
+        x ∈ S →
+          u ∈ S →
+            v ∈ S →
+              u ≠ v →
+                ¬G.Adj u v →
+                  G.Adj x u →
+                    G.Adj x v →
+                      ErdosFaberLovasz.ConnectedOn G ((S.erase u).erase v) → ErdosFaberLovasz.ColorableOn G S Δ
+@ErdosFaberLovasz.IsCutPart : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → V → Finset V → Prop
+@ErdosFaberLovasz.isCutPart_compl : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {T : Finset V} {c : V}
+  {B : Finset V}, ErdosFaberLovasz.IsCutPart G T c B → ErdosFaberLovasz.IsCutPart G T c (T.erase c \ B)
+@ErdosFaberLovasz.connectedOn_sdiff_of_isCutPart : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {T : Finset V} {c : V} {B : Finset V},
+  ErdosFaberLovasz.ConnectedOn G T → ErdosFaberLovasz.IsCutPart G T c B → ErdosFaberLovasz.ConnectedOn G (T \ B)
+@ErdosFaberLovasz.exists_lovasz_triple : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : DecidableRel G.Adj] {S : Finset V} {Δ : ℕ},
+  3 ≤ Δ →
+    S.Nonempty →
+      (∀ w ∈ S, ErdosFaberLovasz.degOn G S w = Δ) →
+        (∀ w ∈ S, ErdosFaberLovasz.ConnectedOn G (S.erase w)) →
+          (∀ C ⊆ S, (∀ a ∈ C, ∀ b ∈ C, a ≠ b → G.Adj a b) → C.card ≤ Δ) →
+            ∃ x ∈ S,
+              ∃ u ∈ S,
+                ∃ v ∈ S,
+                  u ≠ v ∧ ¬G.Adj u v ∧ G.Adj x u ∧ G.Adj x v ∧ ErdosFaberLovasz.ConnectedOn G ((S.erase u).erase v)
+@ErdosFaberLovasz.brooks_colorableOn : ∀ {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [inst : DecidableRel G.Adj]
+  {S₀ : Finset V} {Δ : ℕ},
+  3 ≤ Δ →
+    (∀ w ∈ S₀, ErdosFaberLovasz.degOn G S₀ w ≤ Δ) →
+      (∀ C ⊆ S₀, (∀ a ∈ C, ∀ b ∈ C, a ≠ b → G.Adj a b) → C.card ≤ Δ) → ErdosFaberLovasz.ColorableOn G S₀ Δ
+@ErdosFaberLovasz.edgeColorable_of_brooks : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {Δ : ℕ},
+  3 ≤ Δ →
+    (∀ e ∈ S, {f ∈ S.erase e | (e ∩ f).Nonempty}.card ≤ Δ) →
+      (∀ C ⊆ S, (∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty) → C.card ≤ Δ) →
+        ErdosFaberLovasz.EdgeColorable (H.restrict S hS) Δ
+'ErdosFaberLovasz.ColorableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.degOn' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.ReachableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ConnectedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.reachableOn_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.reachableOn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.connectedOn_iff_no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.colorableOn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.colorableOn_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.colorableOn_insert_of_deg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.colorableOn_union_of_cut_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.colorableOn_of_lovasz_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsCutPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.isCutPart_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.connectedOn_sdiff_of_isCutPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.exists_lovasz_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.brooks_colorableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_of_brooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ErdosFaberLovasz.edgeColorable_of_matching_partition : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges)
+  (Parts : Finset (Finset (Finset V))),
+  S ⊆ Parts.biUnion id →
+    (∀ M ∈ Parts, ∀ e ∈ M, ∀ f ∈ M, e ≠ f → Disjoint e f) → ErdosFaberLovasz.EdgeColorable (H.restrict S hS) Parts.card
+@ErdosFaberLovasz.IsPairMatching : {V : Type u_1} → Finset (Finset V) → Finset (Finset (Finset V)) → Prop
+@ErdosFaberLovasz.isPairMatching_biUnion_subset : ∀ {V : Type u_1} [inst : DecidableEq V] {S : Finset (Finset V)}
+  {M : Finset (Finset (Finset V))}, ErdosFaberLovasz.IsPairMatching S M → M.biUnion id ⊆ S
+@ErdosFaberLovasz.isPairMatching_biUnion_card : ∀ {V : Type u_1} [inst : DecidableEq V] {S : Finset (Finset V)}
+  {M : Finset (Finset (Finset V))}, ErdosFaberLovasz.IsPairMatching S M → (M.biUnion id).card = 2 * M.card
+@ErdosFaberLovasz.edgeColorable_of_pairMatching : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {M : Finset (Finset (Finset V))},
+  ErdosFaberLovasz.IsPairMatching S M → ErdosFaberLovasz.EdgeColorable (H.restrict S hS) (S.card - M.card)
+@ErdosFaberLovasz.edgeColorable_of_triple_and_pairMatching : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {T : Finset (Finset V)},
+  T ⊆ S →
+    T.card = 3 →
+      (∀ x ∈ T, ∀ y ∈ T, x ≠ y → Disjoint x y) →
+        ∀ {M : Finset (Finset (Finset V))},
+          ErdosFaberLovasz.IsPairMatching (S \ T) M →
+            ErdosFaberLovasz.EdgeColorable (H.restrict S hS) (S.card - M.card - 2)
+@ErdosFaberLovasz.threeUniform_colorable_12 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 12 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H 12
+@ErdosFaberLovasz.threeUniform_colorable_14 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 14 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H 14
+@ErdosFaberLovasz.sts13_vertex_deg : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 → (∀ e ∈ H.edges, e.card = 3) → H.IsPairCovering → ∀ (v : V), {e ∈ H.edges | v ∈ e}.card = 6
+@ErdosFaberLovasz.sts13_degrees : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      H.IsPairCovering →
+        H.edges.card = 26 ∧
+          (∀ e ∈ H.edges, H.lineDegree e = 15) ∧ ∀ e ∈ H.edges, (Finset.filter (Disjoint e) H.edges).card = 10
+@ErdosFaberLovasz.sts13_common_disjoint_card : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      H.IsPairCovering →
+        ∀ {e f : Finset V},
+          e ∈ H.edges → f ∈ H.edges → Disjoint e f → {g ∈ H.edges | Disjoint e g ∧ Disjoint f g}.card = 3
+@ErdosFaberLovasz.sts13_exists_four_disjoint_threeMatchings : ∀ {V : Type u_1} [inst : DecidableEq V]
+  [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      H.IsPairCovering →
+        ∃ M₁ M₂ M₃ M₄,
+          M₁ ⊆ H.edges ∧
+            M₂ ⊆ H.edges ∧
+              M₃ ⊆ H.edges ∧
+                M₄ ⊆ H.edges ∧
+                  M₁.card = 3 ∧
+                    M₂.card = 3 ∧
+                      M₃.card = 3 ∧
+                        M₄.card = 3 ∧
+                          (∀ e ∈ M₁, ∀ f ∈ M₁, e ≠ f → Disjoint e f) ∧
+                            (∀ e ∈ M₂, ∀ f ∈ M₂, e ≠ f → Disjoint e f) ∧
+                              (∀ e ∈ M₃, ∀ f ∈ M₃, e ≠ f → Disjoint e f) ∧
+                                (∀ e ∈ M₄, ∀ f ∈ M₄, e ≠ f → Disjoint e f) ∧
+                                  Disjoint M₁ M₂ ∧
+                                    Disjoint M₁ M₃ ∧ Disjoint M₁ M₄ ∧ Disjoint M₂ M₃ ∧ Disjoint M₂ M₄ ∧ Disjoint M₃ M₄
+@ErdosFaberLovasz.sts13_sixClique_disjoint_ge_two : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 →
+    (∀ e ∈ H.edges, e.card = 3) →
+      H.IsPairCovering →
+        ∀ {U : Finset (Finset V)},
+          U ⊆ H.edges →
+            U.card = 6 →
+              (∀ a ∈ U, ∀ b ∈ U, a ≠ b → (a ∩ b).Nonempty) →
+                ∀ {w : Finset V}, w ∈ H.edges → w ∉ U → 2 ≤ (Finset.filter (Disjoint w) U).card
+@ErdosFaberLovasz.sts13_edgeColorable_13 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 → (∀ e ∈ H.edges, e.card = 3) → H.IsPairCovering → ErdosFaberLovasz.EdgeColorable H 13
+@ErdosFaberLovasz.critical_compl_matching_setup : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {k : ℕ},
+  5 ≤ k →
+    ¬ErdosFaberLovasz.EdgeColorable (H.restrict S hS) (k - 1) →
+      (∀ e ∈ S, ErdosFaberLovasz.EdgeColorable (H.restrict (S.erase e) ⋯) (k - 1)) →
+        (∀ e ∈ S, {f ∈ S.erase e | (e ∩ f).Nonempty}.card ≤ k) →
+          (∀ C ⊆ S, (∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty) → C.card < k) →
+            k + 2 ≤ S.card ∧
+              (∀ e ∈ S,
+                  S.card - k - 1 ≤ (Finset.filter (Disjoint e) S).card ∧
+                    (Finset.filter (Disjoint e) S).card ≤ S.card - k) ∧
+                ∀ (M : Finset (Finset (Finset V))), ErdosFaberLovasz.IsPairMatching S M → M.card ≤ S.card - k
+@ErdosFaberLovasz.no_critical_k7_r5_Z1 : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)},
+  S ⊆ H.edges →
+    ∀ {M : Finset (Finset (Finset V))},
+      ErdosFaberLovasz.IsPairMatching S M →
+        ∀ {U : Finset (Finset V)},
+          U = S \ M.biUnion id →
+            ∀ {xOf yOf : Finset (Finset V) → Finset V},
+              (∀ p ∈ M,
+                  xOf p ∈ p ∧
+                    yOf p ∈ p ∧ xOf p ≠ yOf p ∧ p = {xOf p, yOf p} ∧ (Finset.filter (Disjoint (yOf p)) U).card = 0) →
+                Set.InjOn xOf ↑M →
+                  Set.InjOn yOf ↑M →
+                    (∀ e ∈ S, 4 ≤ (Finset.filter (Disjoint e) S).card ∧ (Finset.filter (Disjoint e) S).card ≤ 5) →
+                      ∀ {I Z : Finset (Finset (Finset V))},
+                        I ⊆ M →
+                          Z ⊆ M →
+                            (∀ p ∈ I, (Finset.filter (Disjoint (xOf p)) U).card = 2) →
+                              (∀ q ∈ Z, (Finset.filter (Disjoint (xOf q)) U).card = 0) →
+                                I.card = 4 →
+                                  Z.card = 1 →
+                                    I ∪ Z = M →
+                                      S = U ∪ (Finset.image xOf M ∪ Finset.image yOf M) →
+                                        (∀ p ∈ I,
+                                            4 ≤ (Finset.filter (Disjoint (yOf p)) (Finset.image xOf I)).card + 1) →
+                                          ∑ p ∈ I, (Finset.filter (Disjoint (yOf p)) (Finset.image xOf I)).card ≤
+                                              ∑ q ∈ I, (5 - (Finset.filter (Disjoint (xOf q)) U).card) →
+                                            (∀ p ∈ I, ∀ q ∈ Z, (Finset.filter (Disjoint (yOf p)) q).card ≤ 1) → False
+@ErdosFaberLovasz.no_critical_k7_endgame : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)},
+  S ⊆ H.edges →
+    ∀ {r : ℕ},
+      r = 4 ∨ r = 5 →
+        S.card = 7 + r →
+          (∀ e ∈ S, r - 1 ≤ (Finset.filter (Disjoint e) S).card ∧ (Finset.filter (Disjoint e) S).card ≤ r) →
+            ∀ {M : Finset (Finset (Finset V))},
+              ErdosFaberLovasz.IsPairMatching S M →
+                M.card = r →
+                  ∀ {U : Finset (Finset V)},
+                    U = S \ M.biUnion id →
+                      U.card = S.card - 2 * M.card →
+                        U.card * (r - 1) ≤ ∑ p ∈ M, ∑ z ∈ p, (Finset.filter (Disjoint z) U).card →
+                          (∀ p ∈ M, ∃ x ∈ p, ∃ y ∈ p, x ≠ y ∧ (Finset.filter (Disjoint y) U).card = 0) →
+                            (∀ p₁ ∈ M,
+                                ∀ p₂ ∈ M,
+                                  p₁ ≠ p₂ →
+                                    ∀ x₁ ∈ p₁,
+                                      ∀ y₁ ∈ p₁,
+                                        x₁ ≠ y₁ →
+                                          ∀ x₂ ∈ p₂,
+                                            ∀ y₂ ∈ p₂,
+                                              x₂ ≠ y₂ →
+                                                ∀ u₁ ∈ U,
+                                                  ∀ u₂ ∈ U,
+                                                    u₁ ≠ u₂ → ¬(Disjoint x₁ u₁ ∧ Disjoint y₁ y₂ ∧ Disjoint x₂ u₂)) →
+                              (∀ p₁ ∈ M,
+                                  ∀ p₂ ∈ M,
+                                    p₁ ≠ p₂ →
+                                      ∀ x₁ ∈ p₁,
+                                        ∀ y₁ ∈ p₁,
+                                          x₁ ≠ y₁ →
+                                            ∀ x₂ ∈ p₂,
+                                              ∀ y₂ ∈ p₂,
+                                                x₂ ≠ y₂ → ∀ u ∈ U, Disjoint x₁ u → ¬(Disjoint x₂ y₁ ∧ Disjoint y₂ y₁)) →
+                                False
+@ErdosFaberLovasz.no_critical_delta_le_k_small : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {k : ℕ},
+  k = 12 ∧ S.card ≤ 18 ∨ k = 7 ∧ S.card ≤ 12 →
+    ¬ErdosFaberLovasz.EdgeColorable (H.restrict S hS) (k - 1) →
+      (∀ e ∈ S, ErdosFaberLovasz.EdgeColorable (H.restrict (S.erase e) ⋯) (k - 1)) →
+        (∀ e ∈ S, {f ∈ S.erase e | (e ∩ f).Nonempty}.card ≤ k) →
+          (∀ C ⊆ S, (∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty) → C.card < k) → False
+@ErdosFaberLovasz.threeUniform_colorable_11 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 11 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H 11
+@ErdosFaberLovasz.threeUniform_colorable_13 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V),
+  Fintype.card V = 13 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H 13
+@ErdosFaberLovasz.threeUniform_colorable_11_to_14 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 11 ≤ n → n ≤ 14 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H n
+@ErdosFaberLovasz.threeUniform_colorable_le_14 : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ},
+  Fintype.card V = n → 1 ≤ n → n ≤ 14 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H n
+'ErdosFaberLovasz.edgeColorable_of_matching_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.IsPairMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.isPairMatching_biUnion_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.isPairMatching_biUnion_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_of_pairMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.edgeColorable_of_triple_and_pairMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sts13_vertex_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sts13_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sts13_common_disjoint_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sts13_exists_four_disjoint_threeMatchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sts13_sixClique_disjoint_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sts13_edgeColorable_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.critical_compl_matching_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.no_critical_k7_r5_Z1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.no_critical_k7_endgame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.no_critical_delta_le_k_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_11_to_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.threeUniform_colorable_le_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErdosFaberLovasz.ag23BlocksList : List (List (Fin 13))
+ErdosFaberLovasz.checkLargeBlocks_H13_AG : ErdosFaberLovasz.checkLargeBlocks ErdosFaberLovasz.ag23BlocksList = true
+ErdosFaberLovasz.H13_AG : ErdosFaberLovasz.LinearHypergraph (Fin 13)
+ErdosFaberLovasz.ag23BlocksList_toFinset_eq : (List.map List.toFinset ErdosFaberLovasz.ag23BlocksList).toFinset =
+  ErdosFaberLovasz.ag23Blocks
+ErdosFaberLovasz.H13_AG_isH13AG : ErdosFaberLovasz.IsH13AG ErdosFaberLovasz.H13_AG
+ErdosFaberLovasz.ag23Low : Finset (Fin 13)
+ErdosFaberLovasz.ag23High : Finset (Fin 13)
+ErdosFaberLovasz.ag23CrossPairs : Finset (Finset (Fin 13))
+ErdosFaberLovasz.ag23OutPairs : Finset (Finset (Fin 13))
+ErdosFaberLovasz.ag23_covers_below9 : ∀ (u v : Fin 13),
+  u ≠ v → ↑u < 9 → ↑v < 9 → ∃ t ∈ ErdosFaberLovasz.ag23Blocks, u ∈ t ∧ v ∈ t
+ErdosFaberLovasz.ag23_all_below9 : ∀ t ∈ ErdosFaberLovasz.ag23Blocks, ∀ x ∈ t, ↑x < 9
+ErdosFaberLovasz.ag23_card_blocks : ErdosFaberLovasz.ag23Blocks.card = 12
+ErdosFaberLovasz.ag23_blocks_card3 : ∀ t ∈ ErdosFaberLovasz.ag23Blocks, t.card = 3
+ErdosFaberLovasz.ag23_proper_4color : ∀ t₁ ∈ ErdosFaberLovasz.ag23Blocks,
+  ∀ t₂ ∈ ErdosFaberLovasz.ag23Blocks,
+    t₁ ≠ t₂ → (t₁ ∩ t₂).Nonempty → ErdosFaberLovasz.ag23Color t₁ ≠ ErdosFaberLovasz.ag23Color t₂
+ErdosFaberLovasz.ag23_all_colors_at_low : ∀ (u : Fin 13),
+  ↑u < 9 → ∀ (c : Fin 4), ∃ t ∈ ErdosFaberLovasz.ag23Blocks, u ∈ t ∧ ErdosFaberLovasz.ag23Color t = c
+ErdosFaberLovasz.ag23_outPair_mem : ∀ (a b : Fin 13), a ≠ b → 9 ≤ ↑a → 9 ≤ ↑b → {a, b} ∈ ErdosFaberLovasz.ag23OutPairs
+ErdosFaberLovasz.ag23_outPair_props : ∀ e ∈ ErdosFaberLovasz.ag23OutPairs, e.card = 2 ∧ ∀ x ∈ e, 9 ≤ ↑x
+ErdosFaberLovasz.ag23_outPair_deg4 : ∀ (a b : Fin 13),
+  a ≠ b → 9 ≤ ↑a → 9 ≤ ↑b → {f ∈ ErdosFaberLovasz.ag23OutPairs.erase {a, b} | ({a, b} ∩ f).Nonempty}.card = 4
+ErdosFaberLovasz.ag23CrossPairs_card : ErdosFaberLovasz.ag23CrossPairs.card = 36
+ErdosFaberLovasz.ag23OutPairs_card : ErdosFaberLovasz.ag23OutPairs.card = 6
+@ErdosFaberLovasz.mem_ag23AvailColors : ∀ {e : Finset (Fin 13)} {c : Fin 13},
+  c ∈ ErdosFaberLovasz.ag23AvailColors e ↔
+    ∀ t ∈ ErdosFaberLovasz.ag23Blocks, (e ∩ t).Nonempty → ↑(ErdosFaberLovasz.ag23Color t) ≠ ↑c
+ErdosFaberLovasz.ag23_uncoveredPairs_eq : ErdosFaberLovasz.uncoveredPairs ErdosFaberLovasz.ag23Blocks =
+  ErdosFaberLovasz.ag23CrossPairs ∪ ErdosFaberLovasz.ag23OutPairs
+ErdosFaberLovasz.ag23_cross_disj_out : Disjoint ErdosFaberLovasz.ag23CrossPairs ErdosFaberLovasz.ag23OutPairs
+ErdosFaberLovasz.H13_AG_twoEdges_eq : ErdosFaberLovasz.H13_AG.twoEdges =
+  ErdosFaberLovasz.ag23CrossPairs ∪ ErdosFaberLovasz.ag23OutPairs
+ErdosFaberLovasz.H13_AG_edges_card : ErdosFaberLovasz.H13_AG.edges.card = 54
+@ErdosFaberLovasz.H13_AG_cross_lineDegree_and_avail : ∀ {u w : Fin 13},
+  ↑u < 9 →
+    9 ≤ ↑w →
+      ErdosFaberLovasz.H13_AG.twoEdgeShadow.lineDegree {u, w} = 14 ∧ (ErdosFaberLovasz.ag23AvailColors {u, w}).card = 9
+@ErdosFaberLovasz.H13_AG_out_lineDegree_and_avail : ∀ {w₁ w₂ : Fin 13},
+  w₁ ≠ w₂ →
+    9 ≤ ↑w₁ →
+      9 ≤ ↑w₂ →
+        ErdosFaberLovasz.H13_AG.twoEdgeShadow.lineDegree {w₁, w₂} = 22 ∧
+          (ErdosFaberLovasz.ag23AvailColors {w₁, w₂}).card = 13
+ErdosFaberLovasz.H13_AG_blockCols : List (Fin 13)
+ErdosFaberLovasz.H13_AG_mat : List (List (Fin 13))
+ErdosFaberLovasz.edgeColorable_H13_AG_13 : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.H13_AG 13
+ErdosFaberLovasz.h13_ag_two_stage_barrier : ∃ H,
+  ErdosFaberLovasz.IsH13AG H ∧
+    H.edges.card = 54 ∧
+      H.IsPairCovering ∧
+        (∀ t₁ ∈ ErdosFaberLovasz.ag23Blocks,
+            ∀ t₂ ∈ ErdosFaberLovasz.ag23Blocks,
+              t₁ ≠ t₂ → (t₁ ∩ t₂).Nonempty → ErdosFaberLovasz.ag23Color t₁ ≠ ErdosFaberLovasz.ag23Color t₂) ∧
+          {e ∈ H.twoEdges | (∃ u ∈ e, ↑u < 9) ∧ ∃ w ∈ e, 9 ≤ ↑w}.card = 36 ∧
+            (∀ e ∈ H.twoEdges,
+                (∃ u ∈ e, ↑u < 9) →
+                  (∃ w ∈ e, 9 ≤ ↑w) →
+                    H.twoEdgeShadow.lineDegree e = 14 ∧
+                      (ErdosFaberLovasz.ag23AvailColors e).card = 9 ∧
+                        H.twoEdgeShadow.lineDegree e + 1 - (ErdosFaberLovasz.ag23AvailColors e).card = 6) ∧
+              {e ∈ H.twoEdges | ∀ w ∈ e, 9 ≤ ↑w}.card = 6 ∧
+                (∀ e ∈ H.twoEdges,
+                    (∀ w ∈ e, 9 ≤ ↑w) →
+                      H.twoEdgeShadow.lineDegree e = 22 ∧
+                        (ErdosFaberLovasz.ag23AvailColors e).card = 13 ∧
+                          H.twoEdgeShadow.lineDegree e + 1 - (ErdosFaberLovasz.ag23AvailColors e).card = 10) ∧
+                  ErdosFaberLovasz.EdgeColorable H 13
+ErdosFaberLovasz.fournier10BlocksList : List (List (Fin 10))
+ErdosFaberLovasz.checkLargeBlocks_fournier10 : ErdosFaberLovasz.checkLargeBlocks ErdosFaberLovasz.fournier10BlocksList =
+  true
+ErdosFaberLovasz.H10_Fournier : ErdosFaberLovasz.LinearHypergraph (Fin 10)
+ErdosFaberLovasz.fournier10BlocksList_eq : (List.map List.toFinset ErdosFaberLovasz.fournier10BlocksList).toFinset =
+  ErdosFaberLovasz.fournier10Blocks
+ErdosFaberLovasz.H10_Fournier_isSpace : ErdosFaberLovasz.IsFournier10Space ErdosFaberLovasz.H10_Fournier
+ErdosFaberLovasz.fournier10TwoEdgesLit : Finset (Finset (Fin 10))
+ErdosFaberLovasz.fournier10_uncov_iff : ∀ (u v : Fin 10),
+  u < v →
+    ((∀ b ∈ ErdosFaberLovasz.fournier10Blocks, ¬(u ∈ b ∧ v ∈ b)) ↔ {u, v} ∈ ErdosFaberLovasz.fournier10TwoEdgesLit)
+ErdosFaberLovasz.fournier10TwoEdgesLit_props : ∀ e ∈ ErdosFaberLovasz.fournier10TwoEdgesLit,
+  e.card = 2 ∧ ∀ b ∈ ErdosFaberLovasz.fournier10Blocks, ¬e ⊆ b
+ErdosFaberLovasz.fournier10_uncoveredPairs_eq : ErdosFaberLovasz.uncoveredPairs ErdosFaberLovasz.fournier10Blocks =
+  ErdosFaberLovasz.fournier10TwoEdgesLit
+ErdosFaberLovasz.H10_Fournier_twoEdges_eq : ErdosFaberLovasz.H10_Fournier.twoEdges =
+  ErdosFaberLovasz.fournier10TwoEdgesLit
+ErdosFaberLovasz.H10_Fournier_resEdges_eq : ErdosFaberLovasz.fournier10ResEdges ErdosFaberLovasz.H10_Fournier =
+  ErdosFaberLovasz.fournier10TwoEdgesLit \
+    (ErdosFaberLovasz.fournier10Aug 0 ∪ ErdosFaberLovasz.fournier10Aug 1 ∪ ErdosFaberLovasz.fournier10Aug 2)
+ErdosFaberLovasz.fournier10_cyclic_core_barrier : ∃ H,
+  ErdosFaberLovasz.IsFournier10Space H ∧
+    H.edges.card = 39 ∧
+      H.IsPairCovering ∧
+        (∀ (i : Fin 3), ErdosFaberLovasz.fournier10Aug i ⊆ H.twoEdges ∧ (ErdosFaberLovasz.fournier10Aug i).card = 3) ∧
+          Disjoint (ErdosFaberLovasz.fournier10Aug 0) (ErdosFaberLovasz.fournier10Aug 1) ∧
+            Disjoint (ErdosFaberLovasz.fournier10Aug 0) (ErdosFaberLovasz.fournier10Aug 2) ∧
+              Disjoint (ErdosFaberLovasz.fournier10Aug 1) (ErdosFaberLovasz.fournier10Aug 2) ∧
+                (∀ (i : Fin 3),
+                    ∀ e ∈ insert (ErdosFaberLovasz.fournier10Block i) (ErdosFaberLovasz.fournier10Aug i),
+                      ∀ f ∈ insert (ErdosFaberLovasz.fournier10Block i) (ErdosFaberLovasz.fournier10Aug i),
+                        e ≠ f → Disjoint e f) ∧
+                  (∀ (i : Fin 3),
+                      ((insert (ErdosFaberLovasz.fournier10Block i) (ErdosFaberLovasz.fournier10Aug i)).biUnion
+                            id).card =
+                        9) ∧
+                    (ErdosFaberLovasz.fournier10ResEdges H).card = 27 ∧
+                      (∀ (v : Fin 10), {e ∈ ErdosFaberLovasz.fournier10ResEdges H | v ∈ e}.card ≤ 7) ∧
+                        {e ∈ ErdosFaberLovasz.fournier10ResEdges H | 7 ∈ e}.card = 7 ∧
+                          {e ∈ ErdosFaberLovasz.fournier10ResEdges H | 8 ∈ e}.card = 7 ∧
+                            {e ∈ ErdosFaberLovasz.fournier10ResEdges H | 9 ∈ e}.card = 7 ∧
+                              {7, 8} ∈ ErdosFaberLovasz.fournier10ResEdges H ∧
+                                {7, 9} ∈ ErdosFaberLovasz.fournier10ResEdges H ∧
+                                  {8, 9} ∈ ErdosFaberLovasz.fournier10ResEdges H
+@ErdosFaberLovasz.chiPrime_Hnk_spec : ∀ {n k : ℕ},
+  3 ≤ n →
+    2 ≤ k →
+      k ≤ n →
+        ∃ H,
+          ErdosFaberLovasz.IsHnk n k H ∧
+            ∀ (H' : ErdosFaberLovasz.LinearHypergraph (Fin n)),
+              ErdosFaberLovasz.IsHnk n k H' → ErdosFaberLovasz.chiPrime H' = ErdosFaberLovasz.hnkChiPrimeFormula n k
+@ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec : ∀ {k : ℕ},
+  Odd k →
+    3 ≤ k →
+      ∃ H₁ H₂,
+        ErdosFaberLovasz.IsHnk (k * (k - 2) + 2) k H₁ ∧
+          ErdosFaberLovasz.IsHnk (k * (k - 2) + 4) k H₂ ∧
+            ErdosFaberLovasz.chiPrime H₁ = k * (k - 2) + 1 ∧
+              ErdosFaberLovasz.chiPrime H₂ = k * (k - 2) + 4 ∧
+                ErdosFaberLovasz.chiPrime H₂ - ErdosFaberLovasz.chiPrime H₁ = 3
+@ErdosFaberLovasz.disjoint4Blocks_eq_edges : ∀ {m n : ℕ} (h4m : 4 * m ≤ n),
+  ErdosFaberLovasz.disjoint4Blocks m n h4m = ErdosFaberLovasz.disjoint4BlockEdges m n
+@ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec : ∀ {m : ℕ},
+  2 ≤ m →
+    have n := 8 * m + 3;
+    ∃ H,
+      ErdosFaberLovasz.IsDisjoint4BlocksSpace m n H ∧
+        H.IsPairCovering ∧
+          n ≤ ErdosFaberLovasz.chiPrime H ∧
+            ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 = 8 * m + 2 ∧
+              ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 = 9 * m + 2 ∧
+                ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 - n = m - 1
+@ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec : ∀ {n k : ℕ},
+  Odd n →
+    3 ≤ k →
+      k * (k - 1) + 2 ≤ n →
+        ∃ H,
+          ErdosFaberLovasz.IsHnk n k H ∧
+            ErdosFaberLovasz.chiPrime H.largeSubhypergraph + ErdosFaberLovasz.chiPrime H.twoEdgeShadow = n + 1 ∧
+              (∀ {c : ℕ} (col : ↥H.edges → Fin c),
+                  ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H c col → n + 1 ≤ c) ∧
+                ¬∃ col, ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H n col
+ErdosFaberLovasz.chiPrime_H19_4cap4_spec : ∃ H,
+  ErdosFaberLovasz.IsH19_4cap4 H ∧ H.IsPairCovering ∧ ErdosFaberLovasz.chiPrime H = 19
+ErdosFaberLovasz.chiPrime_H19_4disj4_spec : ∃ H,
+  ErdosFaberLovasz.IsDisjoint4BlocksSpace 2 19 H ∧ H.IsPairCovering ∧ ErdosFaberLovasz.chiPrime H = 19
+'ErdosFaberLovasz.ag23BlocksList' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLargeBlocks_H13_AG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23BlocksList_toFinset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG_isH13AG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23Low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23High' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23CrossPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23OutPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_covers_below9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_all_below9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_card_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_blocks_card3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_proper_4color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_all_colors_at_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_outPair_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_outPair_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_outPair_deg4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23CrossPairs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23OutPairs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.mem_ag23AvailColors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_uncoveredPairs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.ag23_cross_disj_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG_twoEdges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG_edges_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG_cross_lineDegree_and_avail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG_out_lineDegree_and_avail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H13_AG_blockCols' depends on axioms: [propext]
+'ErdosFaberLovasz.H13_AG_mat' depends on axioms: [propext]
+'ErdosFaberLovasz.edgeColorable_H13_AG_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.h13_ag_two_stage_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10BlocksList' depends on axioms: [propext]
+'ErdosFaberLovasz.checkLargeBlocks_fournier10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H10_Fournier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10BlocksList_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H10_Fournier_isSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10TwoEdgesLit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10_uncov_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10TwoEdgesLit_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10_uncoveredPairs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H10_Fournier_twoEdges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.H10_Fournier_resEdges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fournier10_cyclic_core_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4Blocks_eq_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.chiPrime_H19_4cap4_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.chiPrime_H19_4disj4_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErdosFaberLovasz.emptyH : (n : ℕ) → ErdosFaberLovasz.LinearHypergraph (Fin n)
+@ErdosFaberLovasz.singleEdgeH : {n : ℕ} → (e : Finset (Fin n)) → 2 ≤ e.card → ErdosFaberLovasz.LinearHypergraph (Fin n)
+ErdosFaberLovasz.k3H : ErdosFaberLovasz.LinearHypergraph (Fin 3)
+ErdosFaberLovasz.k4H : ErdosFaberLovasz.LinearHypergraph (Fin 4)
+ErdosFaberLovasz.disj3H6 : ErdosFaberLovasz.LinearHypergraph (Fin 6)
+ErdosFaberLovasz.fanoLines7 : Finset (Finset (Fin 7))
+ErdosFaberLovasz.fanoH7 : ErdosFaberLovasz.LinearHypergraph (Fin 7)
+ErdosFaberLovasz.fanoU13 : Finset (Fin 13)
+ErdosFaberLovasz.fanoLines13 : Finset (Finset (Fin 13))
+ErdosFaberLovasz.fanoH13 : ErdosFaberLovasz.LinearHypergraph (Fin 13)
+ErdosFaberLovasz.k3H_not_edgeColorable_2 : ¬ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.k3H 2
+ErdosFaberLovasz.k3H_edgeColorable_3 : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.k3H 3
+ErdosFaberLovasz.sanity_LinearHypergraph_pos : ∃ H, H.edges = ∅
+ErdosFaberLovasz.sanity_LinearHypergraph_neg : ¬∀ (H : ErdosFaberLovasz.LinearHypergraph (Fin 3)), H.edges = ∅
+ErdosFaberLovasz.sanity_restrict_pos : (ErdosFaberLovasz.k3H.restrict {{0, 1}}
+      ErdosFaberLovasz.sanity_restrict_pos._proof_1).edges =
+  {{0, 1}}
+ErdosFaberLovasz.sanity_restrict_neg : (ErdosFaberLovasz.k3H.restrict ∅ ⋯).edges ≠ ErdosFaberLovasz.k3H.edges
+ErdosFaberLovasz.sanity_largeEdges_pos : (ErdosFaberLovasz.Hnk 3 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+      ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).largeEdges =
+  {{0, 1, 2}}
+ErdosFaberLovasz.sanity_largeEdges_neg : ErdosFaberLovasz.k3H.largeEdges ≠ ErdosFaberLovasz.k3H.edges
+ErdosFaberLovasz.sanity_oddLargeEdges_pos : (ErdosFaberLovasz.Hnk 3 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+      ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).oddLargeEdges =
+  {{0, 1, 2}}
+ErdosFaberLovasz.sanity_oddLargeEdges_neg : (ErdosFaberLovasz.Hnk 4 4 ErdosFaberLovasz.sanity_oddLargeEdges_neg._proof_1
+      ErdosFaberLovasz.sanity_oddLargeEdges_neg._proof_2).oddLargeEdges ≠
+  {{0, 1, 2, 3}}
+ErdosFaberLovasz.sanity_twoEdges_pos : ErdosFaberLovasz.k3H.twoEdges = {{0, 1}, {0, 2}, {1, 2}}
+ErdosFaberLovasz.sanity_twoEdges_neg : (ErdosFaberLovasz.Hnk 3 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+      ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).twoEdges ≠
+  (ErdosFaberLovasz.Hnk 3 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+      ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).edges
+ErdosFaberLovasz.sanity_twoEdgeShadow_pos : ErdosFaberLovasz.k3H.twoEdgeShadow.edges = {{0, 1}, {0, 2}, {1, 2}}
+ErdosFaberLovasz.sanity_twoEdgeShadow_neg : (ErdosFaberLovasz.Hnk 3 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+        ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).twoEdgeShadow.edges ≠
+  (ErdosFaberLovasz.Hnk 3 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+      ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).edges
+ErdosFaberLovasz.sanity_largeSubhypergraph_pos : (ErdosFaberLovasz.Hnk 3 3
+        ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+        ErdosFaberLovasz.sanity_largeEdges_pos._proof_2).largeSubhypergraph.edges =
+  {{0, 1, 2}}
+ErdosFaberLovasz.sanity_largeSubhypergraph_neg : ErdosFaberLovasz.k3H.largeSubhypergraph.edges ≠
+  ErdosFaberLovasz.k3H.edges
+ErdosFaberLovasz.sanity_lineDegree_pos : ErdosFaberLovasz.k3H.lineDegree {0, 1} = 2
+ErdosFaberLovasz.sanity_lineDegree_neg : ErdosFaberLovasz.k3H.lineDegree {0, 1} ≠ 0
+ErdosFaberLovasz.sanity_IsPairCovering_pos : ErdosFaberLovasz.k3H.IsPairCovering
+ErdosFaberLovasz.sanity_IsPairCovering_neg : ¬(ErdosFaberLovasz.emptyH 3).IsPairCovering
+ErdosFaberLovasz.sanity_uncoveredPairs_pos : ErdosFaberLovasz.uncoveredPairs ∅ = {{0, 1}, {0, 2}, {1, 2}}
+ErdosFaberLovasz.sanity_uncoveredPairs_neg : ErdosFaberLovasz.uncoveredPairs {{0, 1, 2}} ≠ {{0, 1}, {0, 2}, {1, 2}}
+ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_pos : ErdosFaberLovasz.IsSubtypeEdgeColoring (ErdosFaberLovasz.emptyH 3) 0
+  fun e => ⋯.elim
+ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_neg : ¬ErdosFaberLovasz.IsSubtypeEdgeColoring ErdosFaberLovasz.k3H 1
+    fun x => 0
+ErdosFaberLovasz.sanity_EdgeColorable_pos : ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.k3H 3
+ErdosFaberLovasz.sanity_EdgeColorable_neg : ¬ErdosFaberLovasz.EdgeColorable ErdosFaberLovasz.k3H 2
+ErdosFaberLovasz.sanity_chiPrime_pos : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.k3H = 3
+ErdosFaberLovasz.sanity_chiPrime_neg : ErdosFaberLovasz.chiPrime ErdosFaberLovasz.k3H ≠ 2
+ErdosFaberLovasz.sanity_IsListEdgeColoring_pos : ErdosFaberLovasz.IsListEdgeColoring (ErdosFaberLovasz.emptyH 3)
+  (fun x => ∅) fun e => ⋯.elim
+ErdosFaberLovasz.sanity_IsListEdgeColoring_neg : ¬ErdosFaberLovasz.IsListEdgeColoring ErdosFaberLovasz.k3H
+    (fun x => {0}) fun x => 0
+ErdosFaberLovasz.sanity_ListEdgeColorable_pos : ErdosFaberLovasz.ListEdgeColorable (ErdosFaberLovasz.emptyH 3) 0
+ErdosFaberLovasz.sanity_ListEdgeColorable_neg : ¬ErdosFaberLovasz.ListEdgeColorable ErdosFaberLovasz.k3H 2
+ErdosFaberLovasz.sanity_IsFanoSubplane_pos : ErdosFaberLovasz.IsFanoSubplane ErdosFaberLovasz.fanoH7 Finset.univ
+  ErdosFaberLovasz.fanoLines7
+ErdosFaberLovasz.sanity_IsFanoSubplane_neg : ¬ErdosFaberLovasz.IsFanoSubplane ErdosFaberLovasz.fanoH7 Finset.univ ∅
+ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_pos : ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring
+  (ErdosFaberLovasz.emptyH 3) 0 fun e => ⋯.elim
+ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_neg : ¬ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring
+    (ErdosFaberLovasz.Hnk 4 3 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1
+      ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_neg._proof_1)
+    1 fun x => 0
+ErdosFaberLovasz.sanity_blockFinset_pos : ErdosFaberLovasz.blockFinset 4 2 = {0, 1}
+ErdosFaberLovasz.sanity_blockFinset_neg : ErdosFaberLovasz.blockFinset 4 2 ≠ {0, 1, 2}
+ErdosFaberLovasz.sanity_hnkTwoEdges_pos : ErdosFaberLovasz.hnkTwoEdges 3 2 = {{0, 2}, {1, 2}}
+ErdosFaberLovasz.sanity_hnkTwoEdges_neg : ErdosFaberLovasz.hnkTwoEdges 3 2 ≠ {{0, 1}, {0, 2}, {1, 2}}
+ErdosFaberLovasz.sanity_IsHnk_pos : ErdosFaberLovasz.IsHnk 3 2
+  (ErdosFaberLovasz.Hnk 3 2 ErdosFaberLovasz.sanity_IsHnk_pos._proof_1 ErdosFaberLovasz.sanity_largeEdges_pos._proof_1)
+ErdosFaberLovasz.sanity_IsHnk_neg : ¬ErdosFaberLovasz.IsHnk 3 2 (ErdosFaberLovasz.emptyH 3)
+ErdosFaberLovasz.sanity_hnkChiPrimeFormula_pos : ErdosFaberLovasz.hnkChiPrimeFormula 5 3 = 4
+ErdosFaberLovasz.sanity_hnkChiPrimeFormula_neg : ErdosFaberLovasz.hnkChiPrimeFormula 5 3 ≠ 5
+ErdosFaberLovasz.sanity_disjoint4BlockEdges_pos : ErdosFaberLovasz.disjoint4BlockEdges 1 4 = {{0, 1, 2, 3}}
+ErdosFaberLovasz.sanity_disjoint4BlockEdges_neg : ErdosFaberLovasz.disjoint4BlockEdges 1 4 ≠ ∅
+ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_pos : ErdosFaberLovasz.IsDisjoint4BlocksSpace 1 4
+  (ErdosFaberLovasz.Hnk 4 4 ErdosFaberLovasz.sanity_oddLargeEdges_neg._proof_1
+    ErdosFaberLovasz.sanity_oddLargeEdges_neg._proof_2)
+ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_neg : ¬ErdosFaberLovasz.IsDisjoint4BlocksSpace 1 4
+    (ErdosFaberLovasz.emptyH 4)
+ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_pos : ErdosFaberLovasz.h19_4cap4BlockEdges.card = 2
+ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_neg : ErdosFaberLovasz.h19_4cap4BlockEdges ≠ ∅
+ErdosFaberLovasz.sanity_IsH19_4cap4_pos : ErdosFaberLovasz.IsH19_4cap4 ErdosFaberLovasz.H19_4cap4
+ErdosFaberLovasz.sanity_IsH19_4cap4_neg : ¬ErdosFaberLovasz.IsH19_4cap4 (ErdosFaberLovasz.emptyH 19)
+ErdosFaberLovasz.sanity_ag23Blocks_pos : ErdosFaberLovasz.ag23Blocks.card = 12
+ErdosFaberLovasz.sanity_ag23Blocks_neg : ErdosFaberLovasz.ag23Blocks ≠ ∅
+ErdosFaberLovasz.sanity_ag23Color_pos : ErdosFaberLovasz.ag23Color {0, 1, 2} = 0
+ErdosFaberLovasz.sanity_ag23Color_neg : ErdosFaberLovasz.ag23Color {0, 3, 6} ≠ 0
+ErdosFaberLovasz.sanity_IsH13AG_pos : ErdosFaberLovasz.IsH13AG ErdosFaberLovasz.H13_AG
+ErdosFaberLovasz.sanity_IsH13AG_neg : ¬ErdosFaberLovasz.IsH13AG (ErdosFaberLovasz.emptyH 13)
+ErdosFaberLovasz.sanity_ag23AvailColors_pos : (ErdosFaberLovasz.ag23AvailColors {0, 9}).card = 9
+ErdosFaberLovasz.sanity_ag23AvailColors_neg : ErdosFaberLovasz.ag23AvailColors {0, 9} ≠ Finset.univ
+ErdosFaberLovasz.sanity_fournier10Block_pos : ErdosFaberLovasz.fournier10Block 0 = {0, 1, 2}
+ErdosFaberLovasz.sanity_fournier10Block_neg : ErdosFaberLovasz.fournier10Block 0 ≠ {0, 3, 4}
+ErdosFaberLovasz.sanity_fournier10Blocks_pos : ErdosFaberLovasz.fournier10Blocks.card = 3
+ErdosFaberLovasz.sanity_fournier10Blocks_neg : ErdosFaberLovasz.fournier10Blocks ≠ ∅
+ErdosFaberLovasz.sanity_fournier10Aug_pos : (ErdosFaberLovasz.fournier10Aug 0).card = 3
+ErdosFaberLovasz.sanity_fournier10Aug_neg : ErdosFaberLovasz.fournier10Aug 0 ≠ ErdosFaberLovasz.fournier10Aug 1
+ErdosFaberLovasz.sanity_IsFournier10Space_pos : ErdosFaberLovasz.IsFournier10Space ErdosFaberLovasz.H10_Fournier
+ErdosFaberLovasz.sanity_IsFournier10Space_neg : ¬ErdosFaberLovasz.IsFournier10Space (ErdosFaberLovasz.emptyH 10)
+ErdosFaberLovasz.sanity_fournier10ResEdges_pos : (ErdosFaberLovasz.fournier10ResEdges
+      ErdosFaberLovasz.H10_Fournier).card =
+  27
+ErdosFaberLovasz.sanity_fournier10ResEdges_neg : ErdosFaberLovasz.fournier10ResEdges ErdosFaberLovasz.H10_Fournier ≠
+  ErdosFaberLovasz.H10_Fournier.twoEdges
+ErdosFaberLovasz.nonvac_minRankR_colorable_le : ∃ V x x_1 H r n,
+  ∃ (_ : 3 ≤ r) (_ : Fintype.card V = n) (_ : 1 ≤ n) (_ : n ≤ r * r + r - 2) (_ : ∀ e ∈ H.edges, r ≤ e.card), True
+ErdosFaberLovasz.nonvac_minRankR_listEdgeColorable_of_ne_sq : ∃ V x x_1 H r n,
+  ∃ (_ : 3 ≤ r) (_ : Fintype.card V = n) (_ : 1 ≤ n) (_ : n ≤ r * r + r - 2) (_ : n ≠ r * r) (_ :
+    ∀ e ∈ H.edges, r ≤ e.card), ∃ L, ∃ (_ : ∀ e ∈ H.edges, n ≤ (L e).card), True
+ErdosFaberLovasz.nonvac_minRankFour_colorable_le_18 : ∃ V x x_1 H n,
+  ∃ (_ : Fintype.card V = n) (_ : 1 ≤ n) (_ : n ≤ 18) (_ : ∀ e ∈ H.edges, 4 ≤ e.card), True
+ErdosFaberLovasz.nonvac_threeUniform_colorable_le_10 : ∃ V x x_1 H n,
+  ∃ (_ : Fintype.card V = n) (_ : 1 ≤ n) (_ : n ≤ 10) (_ : ∀ e ∈ H.edges, e.card = 3), True
+ErdosFaberLovasz.nonvac_threeUniform_colorable_11_to_14 : ∃ V x x_1 H n,
+  ∃ (_ : Fintype.card V = n) (_ : 11 ≤ n) (_ : n ≤ 14) (_ : ∀ e ∈ H.edges, e.card = 3), True
+ErdosFaberLovasz.nonvac_threeUniform_colorable_le_14 : ∃ V x x_1 H n,
+  ∃ (_ : Fintype.card V = n) (_ : 1 ≤ n) (_ : n ≤ 14) (_ : ∀ e ∈ H.edges, e.card = 3), True
+ErdosFaberLovasz.nonvac_chiPrime_Hnk_spec : ∃ n k, ∃ (_ : 3 ≤ n) (_ : 2 ≤ k) (_ : k ≤ n), True
+ErdosFaberLovasz.nonvac_chiPrime_Hnk_odd_boundary_jump_three_spec : ∃ k, ∃ (_ : Odd k) (_ : 3 ≤ k), True
+ErdosFaberLovasz.nonvac_odd_block_extremality_bound : ∃ V x x_1 H,
+  ∃ (_ : H.IsPairCovering),
+    ∃ n,
+      ∃ (_ : Fintype.card V = n) (_ : Odd n) (_ : 3 ≤ n) (_ :
+        ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 ≤ n), True
+ErdosFaberLovasz.nonvac_disjoint4BlocksSpace_arbitrary_margin_spec : ∃ m, ∃ (_ : 2 ≤ m), True
+ErdosFaberLovasz.nonvac_two_stage_palette_disjoint_obstruction_general_spec : ∃ n k,
+  ∃ (_ : Odd n) (_ : 3 ≤ k) (_ : k * (k - 1) + 2 ≤ n), True
+ErdosFaberLovasz.nonvac_intersecting_edges_lt_sq_of_gt_rank : ∃ V x x_1 H r,
+  ∃ (_ : 3 ≤ r) (_ : Fintype.card V = r * r),
+    ∃ e, ∃ (_ : e ∈ H.edges) (_ : r + 1 ≤ e.card), ∃ S, ∃ (_ : S ⊆ H.edges.erase e) (_ : ∀ f ∈ S, r ≤ f.card), True
+ErdosFaberLovasz.nonvac_affinePlane_chiPrime : ∃ V x x_1 H r,
+  ∃ (_ : 2 ≤ r) (_ : Fintype.card V = r * r) (_ : H.IsPairCovering) (_ : ∀ e ∈ H.edges, e.card = r), True
+ErdosFaberLovasz.nonvac_fano_sum_lineDegree_le : ∃ V x x_1 H,
+  ∃ (_ : ∀ e ∈ H.edges, e.card = 3), ∃ U F, ∃ (_ : ErdosFaberLovasz.IsFanoSubplane H U F), True
+ErdosFaberLovasz.nonvac_fano_subplane_degree_obstruction_n13 : ∃ V x x_1 H,
+  ∃ (_ : Fintype.card V = 13) (_ : ∀ e ∈ H.edges, e.card = 3),
+    ∃ U F, ∃ (_ : ErdosFaberLovasz.IsFanoSubplane H U F), ∃ S, ∃ (_ : S ⊆ H.edges) (_ : S.Nonempty), True
+ErdosFaberLovasz.nonvac_no_critical_hypergraph_on_succ : ∃ V x H S,
+  ∃ (hS : S ⊆ H.edges),
+    ∃ t,
+      ∃ (_ : 1 ≤ t) (_ : S.card = t + 1) (_ :
+        ∀ e ∈ S, ErdosFaberLovasz.EdgeColorable (H.restrict (S.erase e) ⋯) (t - 1)), True
+'ErdosFaberLovasz.emptyH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.singleEdgeH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.k3H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.k4H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.disj3H6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoLines7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoH7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoU13' depends on axioms: [propext, Quot.sound]
+'ErdosFaberLovasz.fanoLines13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.fanoH13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.k3H_not_edgeColorable_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.k3H_edgeColorable_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_LinearHypergraph_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_LinearHypergraph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_restrict_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_restrict_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_largeEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_largeEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_oddLargeEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_oddLargeEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_twoEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_twoEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_twoEdgeShadow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_twoEdgeShadow_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_largeSubhypergraph_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_largeSubhypergraph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_lineDegree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_lineDegree_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsPairCovering_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsPairCovering_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_uncoveredPairs_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_uncoveredPairs_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsSubtypeEdgeColoring_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_EdgeColorable_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_EdgeColorable_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_chiPrime_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_chiPrime_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsListEdgeColoring_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsListEdgeColoring_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ListEdgeColorable_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ListEdgeColorable_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsFanoSubplane_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsFanoSubplane_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.sanity_IsPaletteDisjointTwoStageColoring_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.sanity_blockFinset_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_blockFinset_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_hnkTwoEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_hnkTwoEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsHnk_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsHnk_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_hnkChiPrimeFormula_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_hnkChiPrimeFormula_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_disjoint4BlockEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_disjoint4BlockEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsDisjoint4BlocksSpace_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_h19_4cap4BlockEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsH19_4cap4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsH19_4cap4_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ag23Blocks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ag23Blocks_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ag23Color_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ag23Color_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsH13AG_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsH13AG_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ag23AvailColors_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_ag23AvailColors_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10Block_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10Block_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10Blocks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10Blocks_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10Aug_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10Aug_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsFournier10Space_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_IsFournier10Space_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10ResEdges_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.sanity_fournier10ResEdges_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_minRankR_colorable_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_minRankR_listEdgeColorable_of_ne_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_minRankFour_colorable_le_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_threeUniform_colorable_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_threeUniform_colorable_11_to_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_threeUniform_colorable_le_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_chiPrime_Hnk_spec' does not depend on any axioms
+'ErdosFaberLovasz.nonvac_chiPrime_Hnk_odd_boundary_jump_three_spec' depends on axioms: [propext]
+'ErdosFaberLovasz.nonvac_odd_block_extremality_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_disjoint4BlocksSpace_arbitrary_margin_spec' does not depend on any axioms
+'ErdosFaberLovasz.nonvac_two_stage_palette_disjoint_obstruction_general_spec' depends on axioms: [propext]
+'ErdosFaberLovasz.nonvac_intersecting_edges_lt_sq_of_gt_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_affinePlane_chiPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_fano_sum_lineDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosFaberLovasz.nonvac_fano_subplane_degree_obstruction_n13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosFaberLovasz.nonvac_no_critical_hypergraph_on_succ' depends on axioms: [propext, Classical.choice, Quot.sound]

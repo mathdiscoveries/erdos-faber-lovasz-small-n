@@ -1,0 +1,490 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.EdgeColorable",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ) =>\n  ∃ (c : ↥H.edges → Fin k), ErdosFaberLovasz.IsSubtypeEdgeColoring H k c"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsDisjoint4BlocksSpace",
+      "type": "ℕ → (n : ℕ) → ErdosFaberLovasz.LinearHypergraph (Fin n) → Prop",
+      "value": "fun (m n : ℕ) (H : ErdosFaberLovasz.LinearHypergraph (Fin n)) =>\n  H.edges =\n    ErdosFaberLovasz.disjoint4BlockEdges m n ∪\n      ErdosFaberLovasz.uncoveredPairs (ErdosFaberLovasz.disjoint4BlockEdges m n)"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsFanoSubplane",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset V → Finset (Finset V) → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (U : Finset V) (F : Finset (Finset V)) =>\n  U.card = 7 ∧ F ⊆ H.edges ∧ F.card = 7 ∧ ∀ e ∈ F, e ⊆ U ∧ e.card = 3"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsFournier10Space",
+      "type": "ErdosFaberLovasz.LinearHypergraph (Fin 10) → Prop",
+      "value": "fun (H : ErdosFaberLovasz.LinearHypergraph (Fin 10)) =>\n  H.edges = ErdosFaberLovasz.fournier10Blocks ∪ ErdosFaberLovasz.uncoveredPairs ErdosFaberLovasz.fournier10Blocks"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsH13AG",
+      "type": "ErdosFaberLovasz.LinearHypergraph (Fin 13) → Prop",
+      "value": "fun (H : ErdosFaberLovasz.LinearHypergraph (Fin 13)) =>\n  H.edges = ErdosFaberLovasz.ag23Blocks ∪ ErdosFaberLovasz.uncoveredPairs ErdosFaberLovasz.ag23Blocks"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsH19_4cap4",
+      "type": "ErdosFaberLovasz.LinearHypergraph (Fin 19) → Prop",
+      "value": "fun (H : ErdosFaberLovasz.LinearHypergraph (Fin 19)) =>\n  H.edges = ErdosFaberLovasz.h19_4cap4BlockEdges ∪ ErdosFaberLovasz.uncoveredPairs ErdosFaberLovasz.h19_4cap4BlockEdges"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsHnk",
+      "type": "(n : ℕ) → ℕ → ErdosFaberLovasz.LinearHypergraph (Fin n) → Prop",
+      "value": "fun (n k : ℕ) (H : ErdosFaberLovasz.LinearHypergraph (Fin n)) =>\n  H.edges = insert (ErdosFaberLovasz.blockFinset n k) (ErdosFaberLovasz.hnkTwoEdges n k)"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsListEdgeColoring",
+      "type": "{V : Type u_1} →\n  [inst : DecidableEq V] →\n    {α : Type u_2} → (H : ErdosFaberLovasz.LinearHypergraph V) → (Finset V → Finset α) → (↥H.edges → α) → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] {α : Type u_2} (H : ErdosFaberLovasz.LinearHypergraph V) (L : Finset V → Finset α)\n    (c : ↥H.edges → α) =>\n  (∀ (e : ↥H.edges), c e ∈ L ↑e) ∧ ∀ (e f : ↥H.edges), ↑e ≠ ↑f → (↑e ∩ ↑f).Nonempty → c e ≠ c f",
+      "value_typed": "fun {V : Type u_1} [DecidableEq V] {α : Type u_2} (H : ErdosFaberLovasz.LinearHypergraph V) (L : Finset V → Finset α)\n    (c : ↥H.edges → α) =>\n  (∀ (e : ↥H.edges), c e ∈ L (↑e : Finset V)) ∧\n    ∀ (e f : ↥H.edges), (↑e : Finset V) ≠ (↑f : Finset V) → ((↑e : Finset V) ∩ (↑f : Finset V)).Nonempty → c e ≠ c f"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring",
+      "type": "{V : Type u_1} →\n  [inst : DecidableEq V] → (H : ErdosFaberLovasz.LinearHypergraph V) → (k : ℕ) → (↥H.edges → Fin k) → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ) (c : ↥H.edges → Fin k) =>\n  ErdosFaberLovasz.IsSubtypeEdgeColoring H k c ∧ ∀ (e f : ↥H.edges), 3 ≤ (↑e).card → (↑f).card = 2 → c e ≠ c f",
+      "value_typed": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ) (c : ↥H.edges → Fin k) =>\n  ErdosFaberLovasz.IsSubtypeEdgeColoring H k c ∧\n    ∀ (e f : ↥H.edges), 3 ≤ (↑e : Finset V).card → (↑f : Finset V).card = 2 → c e ≠ c f"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.IsSubtypeEdgeColoring",
+      "type": "{V : Type u_1} →\n  [inst : DecidableEq V] → (H : ErdosFaberLovasz.LinearHypergraph V) → (k : ℕ) → (↥H.edges → Fin k) → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ) (c : ↥H.edges → Fin k) =>\n  ∀ (e f : ↥H.edges), ↑e ≠ ↑f → (↑e ∩ ↑f).Nonempty → c e ≠ c f",
+      "value_typed": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ) (c : ↥H.edges → Fin k) =>\n  ∀ (e f : ↥H.edges), (↑e : Finset V) ≠ (↑f : Finset V) → ((↑e : Finset V) ∩ (↑f : Finset V)).Nonempty → c e ≠ c f"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "edges",
+              "type": "Finset (Finset V)"
+            },
+            {
+              "binder": "explicit",
+              "name": "rank_ge_two",
+              "type": "∀ e ∈ edges, 2 ≤ e.card"
+            },
+            {
+              "binder": "explicit",
+              "name": "linear",
+              "type": "∀ e ∈ edges, ∀ f ∈ edges, e ≠ f → (e ∩ f).card ≤ 1"
+            }
+          ],
+          "name": "ErdosFaberLovasz.LinearHypergraph.mk",
+          "type": "{V : Type u_2} →\n  [inst : DecidableEq V] →\n    (edges : Finset (Finset V)) →\n      (∀ e ∈ edges, 2 ≤ e.card) →\n        (∀ e ∈ edges, ∀ f ∈ edges, e ≠ f → (e ∩ f).card ≤ 1) → ErdosFaberLovasz.LinearHypergraph V"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "edges",
+          "projection": "ErdosFaberLovasz.LinearHypergraph.edges",
+          "type": "Finset (Finset V)"
+        },
+        {
+          "binder": "explicit",
+          "name": "rank_ge_two",
+          "projection": "ErdosFaberLovasz.LinearHypergraph.rank_ge_two",
+          "type": "∀ e ∈ edges, 2 ≤ e.card"
+        },
+        {
+          "binder": "explicit",
+          "name": "linear",
+          "projection": "ErdosFaberLovasz.LinearHypergraph.linear",
+          "type": "∀ e ∈ edges, ∀ f ∈ edges, e ≠ f → (e ∩ f).card ≤ 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "ErdosFaberLovasz.LinearHypergraph",
+      "type": "(V : Type u_2) → [DecidableEq V] → Type u_2"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.IsPairCovering",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) =>\n  ∀ (u v : V), u ≠ v → ∃ e ∈ H.edges, u ∈ e ∧ v ∈ e"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.largeEdges",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) => {e ∈ H.edges | 3 ≤ e.card}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.LinearHypergraph.largeSubhypergraph.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V), H.largeSubhypergraph = H.restrict H.largeEdges ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.largeSubhypergraph",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ErdosFaberLovasz.LinearHypergraph V",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) => H.restrict H.largeEdges ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.lineDegree",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset V → ℕ",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (e : Finset V) =>\n  {f ∈ H.edges.erase e | (e ∩ f).Nonempty}.card"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.oddLargeEdges",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) => {e ∈ H.edges | 3 ≤ e.card ∧ Odd e.card}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.LinearHypergraph.restrict.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (S : Finset (Finset V)) (hS : S ⊆ H.edges), H.restrict S hS = { edges := S, rank_ge_two := ⋯, linear := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.restrict",
+      "type": "{V : Type u_1} →\n  [inst : DecidableEq V] →\n    (H : ErdosFaberLovasz.LinearHypergraph V) →\n      (S : Finset (Finset V)) → S ⊆ H.edges → ErdosFaberLovasz.LinearHypergraph V",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (S : Finset (Finset V))\n    (hS : S ⊆ H.edges) =>\n  { edges := S, rank_ge_two := ⋯, linear := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.LinearHypergraph.twoEdgeShadow.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V), H.twoEdgeShadow = H.restrict H.twoEdges ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.twoEdgeShadow",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ErdosFaberLovasz.LinearHypergraph V",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) => H.restrict H.twoEdges ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.LinearHypergraph.twoEdges",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → Finset (Finset V)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) => {e ∈ H.edges | e.card = 2}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.ListEdgeColorable",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) (k : ℕ) =>\n  ∀ (L : Finset V → Finset ℕ),\n    (∀ e ∈ H.edges, k ≤ (L e).card) → ∃ (c : ↥H.edges → ℕ), ErdosFaberLovasz.IsListEdgeColoring H L c"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.ag23AvailColors",
+      "type": "Finset (Fin 13) → Finset (Fin 13)",
+      "value": "fun (e : Finset (Fin 13)) =>\n  {c : Fin 13 | ∀ t ∈ ErdosFaberLovasz.ag23Blocks, (e ∩ t).Nonempty → ↑(ErdosFaberLovasz.ag23Color t) ≠ ↑c}",
+      "value_typed": "fun (e : Finset (Fin 13)) =>\n  {c : Fin 13 | ∀ t ∈ ErdosFaberLovasz.ag23Blocks, (e ∩ t).Nonempty → (↑(ErdosFaberLovasz.ag23Color t) : ℕ) ≠ (↑c : ℕ)}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.ag23Blocks.eq_1",
+          "statement": "ErdosFaberLovasz.ag23Blocks = {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}, {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, {0, 4, 8}, {1, 5, 6}, {2, 3, 7}, {0, 5, 7}, {1, 3, 8}, {2, 4, 6}}"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.ag23Blocks",
+      "type": "Finset (Finset (Fin 13))",
+      "value": "{{0, 1, 2}, {3, 4, 5}, {6, 7, 8}, {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, {0, 4, 8}, {1, 5, 6}, {2, 3, 7}, {0, 5, 7},\n  {1, 3, 8}, {2, 4, 6}}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.ag23Color.eq_1",
+          "statement": "∀ (t : Finset (Fin 13)), ErdosFaberLovasz.ag23Color t = if t ∈ {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}} then 0 else if t ∈ {{0, 3, 6}, {1, 4, 7}, {2, 5, 8}} then 1 else if t ∈ {{0, 4, 8}, {1, 5, 6}, {2, 3, 7}} then 2 else 3"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.ag23Color",
+      "type": "Finset (Fin 13) → Fin 4",
+      "value": "fun (t : Finset (Fin 13)) =>\n  if t ∈ {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}} then 0\n  else if t ∈ {{0, 3, 6}, {1, 4, 7}, {2, 5, 8}} then 1 else if t ∈ {{0, 4, 8}, {1, 5, 6}, {2, 3, 7}} then 2 else 3"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.blockFinset",
+      "type": "(n : ℕ) → ℕ → Finset (Fin n)",
+      "value": "fun (n k : ℕ) => {v : Fin n | ↑v < k}",
+      "value_typed": "fun (n k : ℕ) => {v : Fin n | (↑v : ℕ) < k}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.chiPrime",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → ErdosFaberLovasz.LinearHypergraph V → ℕ",
+      "value": "fun {V : Type u_1} [DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) =>\n  sInf {k : ℕ | ErdosFaberLovasz.EdgeColorable H k}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.disjoint4BlockEdges",
+      "type": "ℕ → (n : ℕ) → Finset (Finset (Fin n))",
+      "value": "fun (m n : ℕ) => Finset.image (fun (i : Fin m) => {v : Fin n | 4 * ↑i ≤ ↑v ∧ ↑v < 4 * ↑i + 4}) Finset.univ",
+      "value_typed": "fun (m n : ℕ) =>\n  Finset.image (fun (i : Fin m) => {v : Fin n | 4 * (↑i : ℕ) ≤ (↑v : ℕ) ∧ (↑v : ℕ) < 4 * (↑i : ℕ) + 4}) Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.fournier10Aug",
+      "type": "Fin 3 → Finset (Finset (Fin 10))",
+      "value": "fun (i : Fin 3) =>\n  if i = 0 then {{3, 6}, {4, 7}, {5, 8}} else if i = 1 then {{1, 6}, {2, 8}, {5, 9}} else {{0, 6}, {2, 7}, {4, 9}}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.fournier10Block.eq_1",
+          "statement": "∀ (i : Fin 3), ErdosFaberLovasz.fournier10Block i = if i = 0 then {0, 1, 2} else if i = 1 then {0, 3, 4} else {1, 3, 5}"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.fournier10Block",
+      "type": "Fin 3 → Finset (Fin 10)",
+      "value": "fun (i : Fin 3) => if i = 0 then {0, 1, 2} else if i = 1 then {0, 3, 4} else {1, 3, 5}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.fournier10Blocks",
+      "type": "Finset (Finset (Fin 10))",
+      "value": "{{0, 1, 2}, {0, 3, 4}, {1, 3, 5}}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.fournier10ResEdges",
+      "type": "ErdosFaberLovasz.LinearHypergraph (Fin 10) → Finset (Finset (Fin 10))",
+      "value": "fun (H : ErdosFaberLovasz.LinearHypergraph (Fin 10)) =>\n  H.twoEdges \\ (ErdosFaberLovasz.fournier10Aug 0 ∪ ErdosFaberLovasz.fournier10Aug 1 ∪ ErdosFaberLovasz.fournier10Aug 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErdosFaberLovasz.h19_4cap4BlockEdges.eq_1",
+          "statement": "ErdosFaberLovasz.h19_4cap4BlockEdges = {{0, 1, 2, 3}, {3, 4, 5, 6}}"
+        }
+      ],
+      "kind": "def",
+      "name": "ErdosFaberLovasz.h19_4cap4BlockEdges",
+      "type": "Finset (Finset (Fin 19))",
+      "value": "{{0, 1, 2, 3}, {3, 4, 5, 6}}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.hnkChiPrimeFormula",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (n k : ℕ) => if k = n then 1 else if Odd (n - k) ∨ Odd n ∧ Odd k ∧ k * (k - 2) + 3 ≤ n then n else n - 1"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.hnkTwoEdges",
+      "type": "(n : ℕ) → ℕ → Finset (Finset (Fin n))",
+      "value": "fun (n k : ℕ) => {p ∈ Finset.powersetCard 2 Finset.univ | ¬p ⊆ ErdosFaberLovasz.blockFinset n k}"
+    },
+    {
+      "kind": "def",
+      "name": "ErdosFaberLovasz.uncoveredPairs",
+      "type": "{V : Type u_1} → [DecidableEq V] → [Fintype V] → Finset (Finset V) → Finset (Finset V)",
+      "value": "fun {V : Type u_1} [DecidableEq V] [Fintype V] (L : Finset (Finset V)) =>\n  {p ∈ Finset.powersetCard 2 Finset.univ | ∀ e ∈ L, ¬p ⊆ e}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ErdosFaberLovasz.LinearHypergraph.restrict",
+      "details": [
+        "Finset.restrict"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.chiPrime",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.fano_sum_lineDegree_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.h13_ag_two_stage_barrier",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.hnkChiPrimeFormula",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.minRankR_colorable_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.no_critical_hypergraph_on_succ",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.odd_block_extremality_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ErdosFaberLovasz.affinePlane_chiPrime",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ}, 2 ≤ r → Fintype.card V = r * r → H.IsPairCovering → (∀ e ∈ H.edges, e.card = r) → ErdosFaberLovasz.chiPrime H = r + 1",
+      "statement_sha256": "98d8d3be40a3d231c9803e2ca4afcb82b2d7edc03819d9b4a0a823310000399d"
+    },
+    {
+      "name": "ErdosFaberLovasz.chiPrime_H19_4cap4_spec",
+      "statement": "∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin 19)), ErdosFaberLovasz.IsH19_4cap4 H ∧ H.IsPairCovering ∧ ErdosFaberLovasz.chiPrime H = 19",
+      "statement_sha256": "b1fedaa8999460d13690ba15e3ef71a786beef237337b91b93f1f00df00c7f64"
+    },
+    {
+      "name": "ErdosFaberLovasz.chiPrime_H19_4disj4_spec",
+      "statement": "∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin 19)), ErdosFaberLovasz.IsDisjoint4BlocksSpace 2 19 H ∧ H.IsPairCovering ∧ ErdosFaberLovasz.chiPrime H = 19",
+      "statement_sha256": "f753a97a092669286acb499baaf2c60465614fca19b1572ff657cf48dcf2aa23"
+    },
+    {
+      "name": "ErdosFaberLovasz.chiPrime_Hnk_odd_boundary_jump_three_spec",
+      "statement": "∀ {k : ℕ}, Odd k → 3 ≤ k → ∃ (H₁ : ErdosFaberLovasz.LinearHypergraph (Fin (k * (k - 2) + 2))) (H₂ : ErdosFaberLovasz.LinearHypergraph (Fin (k * (k - 2) + 4))), ErdosFaberLovasz.IsHnk (k * (k - 2) + 2) k H₁ ∧ ErdosFaberLovasz.IsHnk (k * (k - 2) + 4) k H₂ ∧ ErdosFaberLovasz.chiPrime H₁ = k * (k - 2) + 1 ∧ ErdosFaberLovasz.chiPrime H₂ = k * (k - 2) + 4 ∧ ErdosFaberLovasz.chiPrime H₂ - ErdosFaberLovasz.chiPrime H₁ = 3",
+      "statement_sha256": "20642ca41fdf757fb5c0ab7f7b275b6143cafd9d1c43b219b6a3178f6bf1e576"
+    },
+    {
+      "name": "ErdosFaberLovasz.chiPrime_Hnk_spec",
+      "statement": "∀ {n k : ℕ}, 3 ≤ n → 2 ≤ k → k ≤ n → ∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin n)), ErdosFaberLovasz.IsHnk n k H ∧ ∀ (H' : ErdosFaberLovasz.LinearHypergraph (Fin n)), ErdosFaberLovasz.IsHnk n k H' → ErdosFaberLovasz.chiPrime H' = ErdosFaberLovasz.hnkChiPrimeFormula n k",
+      "statement_sha256": "21c6e4040f2de541e2b00c589bafbdd56f14ed53b1db98b5d70cf4458efbdd56"
+    },
+    {
+      "name": "ErdosFaberLovasz.disjoint4BlocksSpace_arbitrary_margin_spec",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    have n := 8 * m + 3;\n    ∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin n)), ErdosFaberLovasz.IsDisjoint4BlocksSpace m n H ∧ H.IsPairCovering ∧ n ≤ ErdosFaberLovasz.chiPrime H ∧ ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 = 8 * m + 2 ∧ ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 = 9 * m + 2 ∧ ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.largeEdges.card + 2 - n = m - 1",
+      "statement_sha256": "deefad4e91c24bf3dad0f3e08608fb91df4ce013999630bc1740697e1052e920"
+    },
+    {
+      "name": "ErdosFaberLovasz.fano_subplane_degree_obstruction_n13",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V), Fintype.card V = 13 → (∀ e ∈ H.edges, e.card = 3) → ∀ {U : Finset V} {F : Finset (Finset V)}, ErdosFaberLovasz.IsFanoSubplane H U F → ∀ {S : Finset (Finset V)}, S ⊆ H.edges → S.Nonempty → (∀ e ∈ S, 13 ≤ {f ∈ S.erase e | (e ∩ f).Nonempty}.card) → False",
+      "statement_sha256": "e5a23300241de7495cc029094975a819d87fc8ab7d71453e69b84860bbf3f771"
+    },
+    {
+      "name": "ErdosFaberLovasz.fano_sum_lineDegree_le",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V), (∀ e ∈ H.edges, e.card = 3) → ∀ {U : Finset V} {F : Finset (Finset V)}, ErdosFaberLovasz.IsFanoSubplane H U F → ∑ ℓ ∈ F, H.lineDegree ℓ + 9 * {e ∈ H.edges \\ F | e ⊆ Finset.univ \\ U}.card ≤ 42 + 3 * (Fintype.card V - 7).choose 2",
+      "statement_sha256": "ba5d5998683321ac66689a8fc7132656be906918165c3a88b8e1ebd9afc7f329"
+    },
+    {
+      "name": "ErdosFaberLovasz.fournier10_cyclic_core_barrier",
+      "statement": "∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin 10)), ErdosFaberLovasz.IsFournier10Space H ∧ H.edges.card = 39 ∧ H.IsPairCovering ∧ (∀ (i : Fin 3), ErdosFaberLovasz.fournier10Aug i ⊆ H.twoEdges ∧ (ErdosFaberLovasz.fournier10Aug i).card = 3) ∧ Disjoint (ErdosFaberLovasz.fournier10Aug 0) (ErdosFaberLovasz.fournier10Aug 1) ∧ Disjoint (ErdosFaberLovasz.fournier10Aug 0) (ErdosFaberLovasz.fournier10Aug 2) ∧ Disjoint (ErdosFaberLovasz.fournier10Aug 1) (ErdosFaberLovasz.fournier10Aug 2) ∧ (∀ (i : Fin 3), ∀ e ∈ insert (ErdosFaberLovasz.fournier10Block i) (ErdosFaberLovasz.fournier10Aug i), ∀ f ∈ insert (ErdosFaberLovasz.fournier10Block i) (ErdosFaberLovasz.fournier10Aug i), e ≠ f → Disjoint e f) ∧ (∀ (i : Fin 3), ((insert (ErdosFaberLovasz.fournier10Block i) (ErdosFaberLovasz.fournier10Aug i)).biUnion id).card = 9) ∧ (ErdosFaberLovasz.fournier10ResEdges H).card = 27 ∧ (∀ (v : Fin 10), {e ∈ ErdosFaberLovasz.fournier10ResEdges H | v ∈ e}.card ≤ 7) ∧ {e ∈ ErdosFaberLovasz.fournier10ResEdges H | 7 ∈ e}.card = 7 ∧ {e ∈ ErdosFaberLovasz.fournier10ResEdges H | 8 ∈ e}.card = 7 ∧ {e ∈ ErdosFaberLovasz.fournier10ResEdges H | 9 ∈ e}.card = 7 ∧ {7, 8} ∈ ErdosFaberLovasz.fournier10ResEdges H ∧ {7, 9} ∈ ErdosFaberLovasz.fournier10ResEdges H ∧ {8, 9} ∈ ErdosFaberLovasz.fournier10ResEdges H",
+      "statement_sha256": "53d5490411adf933cda4d11799cba373c6daa7fdca71d24489d2f0126b0e5fdb"
+    },
+    {
+      "name": "ErdosFaberLovasz.h13_ag_two_stage_barrier",
+      "statement": "∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin 13)), ErdosFaberLovasz.IsH13AG H ∧ H.edges.card = 54 ∧ H.IsPairCovering ∧ (∀ t₁ ∈ ErdosFaberLovasz.ag23Blocks, ∀ t₂ ∈ ErdosFaberLovasz.ag23Blocks, t₁ ≠ t₂ → (t₁ ∩ t₂).Nonempty → ErdosFaberLovasz.ag23Color t₁ ≠ ErdosFaberLovasz.ag23Color t₂) ∧ {e ∈ H.twoEdges | (∃ u ∈ e, ↑u < 9) ∧ ∃ w ∈ e, 9 ≤ ↑w}.card = 36 ∧ (∀ e ∈ H.twoEdges, (∃ u ∈ e, ↑u < 9) → (∃ w ∈ e, 9 ≤ ↑w) → H.twoEdgeShadow.lineDegree e = 14 ∧ (ErdosFaberLovasz.ag23AvailColors e).card = 9 ∧ H.twoEdgeShadow.lineDegree e + 1 - (ErdosFaberLovasz.ag23AvailColors e).card = 6) ∧ {e ∈ H.twoEdges | ∀ w ∈ e, 9 ≤ ↑w}.card = 6 ∧ (∀ e ∈ H.twoEdges, (∀ w ∈ e, 9 ≤ ↑w) → H.twoEdgeShadow.lineDegree e = 22 ∧ (ErdosFaberLovasz.ag23AvailColors e).card = 13 ∧ H.twoEdgeShadow.lineDegree e + 1 - (ErdosFaberLovasz.ag23AvailColors e).card = 10) ∧ ErdosFaberLovasz.EdgeColorable H 13",
+      "statement_sha256": "8fe2fbd545b4201428a444bdda6e28aca2a56f0e22aed8ca271bef1e2fa905de",
+      "statement_typed": "∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin 13)), ErdosFaberLovasz.IsH13AG H ∧ H.edges.card = 54 ∧ H.IsPairCovering ∧ (∀ t₁ ∈ ErdosFaberLovasz.ag23Blocks, ∀ t₂ ∈ ErdosFaberLovasz.ag23Blocks, t₁ ≠ t₂ → (t₁ ∩ t₂).Nonempty → ErdosFaberLovasz.ag23Color t₁ ≠ ErdosFaberLovasz.ag23Color t₂) ∧ {e ∈ H.twoEdges | (∃ u ∈ e, (↑u : ℕ) < 9) ∧ ∃ w ∈ e, 9 ≤ (↑w : ℕ)}.card = 36 ∧ (∀ e ∈ H.twoEdges, (∃ u ∈ e, (↑u : ℕ) < 9) → (∃ w ∈ e, 9 ≤ (↑w : ℕ)) → H.twoEdgeShadow.lineDegree e = 14 ∧ (ErdosFaberLovasz.ag23AvailColors e).card = 9 ∧ H.twoEdgeShadow.lineDegree e + 1 - (ErdosFaberLovasz.ag23AvailColors e).card = 6) ∧ {e ∈ H.twoEdges | ∀ w ∈ e, 9 ≤ (↑w : ℕ)}.card = 6 ∧ (∀ e ∈ H.twoEdges, (∀ w ∈ e, 9 ≤ (↑w : ℕ)) → H.twoEdgeShadow.lineDegree e = 22 ∧ (ErdosFaberLovasz.ag23AvailColors e).card = 13 ∧ H.twoEdgeShadow.lineDegree e + 1 - (ErdosFaberLovasz.ag23AvailColors e).card = 10) ∧ ErdosFaberLovasz.EdgeColorable H 13"
+    },
+    {
+      "name": "ErdosFaberLovasz.intersecting_edges_lt_sq_of_gt_rank",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {r : ℕ}, 3 ≤ r → Fintype.card V = r * r → ∀ {e : Finset V}, e ∈ H.edges → r + 1 ≤ e.card → ∀ {S : Finset (Finset V)}, S ⊆ H.edges.erase e → (∀ f ∈ S, r ≤ f.card) → {f ∈ S | (e ∩ f).Nonempty}.card < r * r",
+      "statement_sha256": "9fd35c72d51cd29bcd03b7ad059479b5342381e801856ca6b4957e0fb2a15e68"
+    },
+    {
+      "name": "ErdosFaberLovasz.minRankFour_colorable_le_18",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ}, Fintype.card V = n → 1 ≤ n → n ≤ 18 → (∀ e ∈ H.edges, 4 ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n",
+      "statement_sha256": "fef8ed5afa08a307a533740dfe03075579dae4553f5609e88e4b9766a4d7c55a"
+    },
+    {
+      "name": "ErdosFaberLovasz.minRankR_colorable_le",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {r n : ℕ}, 3 ≤ r → Fintype.card V = n → 1 ≤ n → n ≤ r * r + r - 2 → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.EdgeColorable H n",
+      "statement_sha256": "2730ed008a37fec33f6fc9b13495535f95c22f711fe5d91cf6871c22057be462"
+    },
+    {
+      "name": "ErdosFaberLovasz.minRankR_listEdgeColorable_of_ne_sq",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {r n : ℕ}, 3 ≤ r → Fintype.card V = n → 1 ≤ n → n ≤ r * r + r - 2 → n ≠ r * r → (∀ e ∈ H.edges, r ≤ e.card) → ErdosFaberLovasz.ListEdgeColorable H n",
+      "statement_sha256": "e4934a7825277d7ab9b375b36b04a0b3b94072d84deafbf87fe64808565f0b52"
+    },
+    {
+      "name": "ErdosFaberLovasz.no_critical_hypergraph_on_succ",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (H : ErdosFaberLovasz.LinearHypergraph V) {S : Finset (Finset V)} (hS : S ⊆ H.edges) {t : ℕ}, 1 ≤ t → S.card = t + 1 → (∀ e ∈ S, ErdosFaberLovasz.EdgeColorable (H.restrict (S.erase e) ⋯) (t - 1)) → ErdosFaberLovasz.EdgeColorable (H.restrict S hS) (t - 1)",
+      "statement_sha256": "15fb53ac262451631ed46a7b66f519c5b1294041b92cd1358f418c919d0ee276"
+    },
+    {
+      "name": "ErdosFaberLovasz.odd_block_extremality_bound",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V), H.IsPairCovering → ∀ {n : ℕ}, Fintype.card V = n → Odd n → 3 ≤ n → ∑ e ∈ H.largeEdges, e.card * (e.card - 2) + H.oddLargeEdges.card + 2 ≤ n → ¬ErdosFaberLovasz.EdgeColorable H (n - 1)",
+      "statement_sha256": "7215126bf5a125a1b3a20a0caa52ac5f9abe80626868befef7b6417299cf57e2"
+    },
+    {
+      "name": "ErdosFaberLovasz.threeUniform_colorable_11_to_14",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ}, Fintype.card V = n → 11 ≤ n → n ≤ 14 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H n",
+      "statement_sha256": "08083b4f1e5ba3ef3bbbc0eca37496db9ed0a208a773b50f574dac6ed47f2a45"
+    },
+    {
+      "name": "ErdosFaberLovasz.threeUniform_colorable_le_10",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ}, Fintype.card V = n → 1 ≤ n → n ≤ 10 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H n",
+      "statement_sha256": "9ccdc99dd4e1a75c4595a29ba0a634de45ea0f5c6711fabccbe4ceebb6557992"
+    },
+    {
+      "name": "ErdosFaberLovasz.threeUniform_colorable_le_14",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (H : ErdosFaberLovasz.LinearHypergraph V) {n : ℕ}, Fintype.card V = n → 1 ≤ n → n ≤ 14 → (∀ e ∈ H.edges, e.card = 3) → ErdosFaberLovasz.EdgeColorable H n",
+      "statement_sha256": "fa4bc5b0d31d0fe81e795abf49e7de83a9e10db82d212fc898d5fdaf45be06ba"
+    },
+    {
+      "name": "ErdosFaberLovasz.two_stage_palette_disjoint_obstruction_general_spec",
+      "statement": "∀ {n k : ℕ}, Odd n → 3 ≤ k → k * (k - 1) + 2 ≤ n → ∃ (H : ErdosFaberLovasz.LinearHypergraph (Fin n)), ErdosFaberLovasz.IsHnk n k H ∧ ErdosFaberLovasz.chiPrime H.largeSubhypergraph + ErdosFaberLovasz.chiPrime H.twoEdgeShadow = n + 1 ∧ (∀ {c : ℕ} (col : ↥H.edges → Fin c), ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H c col → n + 1 ≤ c) ∧ ¬∃ (col : ↥H.edges → Fin n), ErdosFaberLovasz.IsPaletteDisjointTwoStageColoring H n col",
+      "statement_sha256": "acf1e888c1c44ed9169ebca6e7e8047a7e0f8fea2f9a9956a99d06ce483ac6cd"
+    }
+  ]
+}

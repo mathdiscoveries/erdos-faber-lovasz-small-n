@@ -24,6 +24,28 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states the compared statements of this package, and this Lean 4 formalization proves all 15 proved main results (20 compared theorems) unconditionally in the pure kernel. Conjecture 1 (unrestricted EFL for 13 <= n < N_0) remains open and is not claimed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/erdos-faber-lovasz-small-n."
+  - title: "A proof of the Erdős–Faber–Lovász conjecture"
+    authors:
+      - "D. Y. Kang"
+      - "T. Kelly"
+      - "D. Kühn"
+      - "A. Methuku"
+      - "D. Osthus"
+    id: "https://arxiv.org/abs/2101.04698"
+    type: paper
+    location: "Ann. of Math. (2) 198 (2023), no. 2, 537-618; arXiv:2101.04698"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source proving the Erdős–Faber–Lovász conjecture for all sufficiently large n (distinct from the companion paper)."
+  - title: "Erdős Problem #19 (Erdős–Faber–Lovász conjecture)"
+    authors:
+      - "T. F. Bloom"
+    id: "https://www.erdosproblems.com/19"
+    type: web discussion
+    location: "https://www.erdosproblems.com/19"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background problem record cataloging the Erdős–Faber–Lovász conjecture and its open finite-n range (distinct from the companion paper)."
 
 related_formalizations: []
 
